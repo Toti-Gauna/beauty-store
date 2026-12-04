@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ops hub — facelove (concept)</title>
+<meta name="theme-color" content="#140c16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="ops" class="ops">
+<main class="wrap">
+<section class="ops-hero">
+  <span class="eyebrow" style="color:var(--rose)">Ops hub · concept with sample data</span>
+  <h1 class="h1" style="margin-top:20px">Every job, <em class="it">every heartbeat.</em></h1>
+  <p class="lead" style="margin-top:24px;max-width:62ch">A single place to see whether the 34 jobs that connect Shopify, the warehouse, carrier tracking, Zendesk and Slack actually ran, and whether their numbers still agree. All data on this page is simulated.</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="panel" style="margin-bottom:12px"><h4>Services <span id="clock" style="color:#8f8196"></span></h4><div class="svcs" id="svcs"></div></div>
+<div class="opsgrid">
+  <div class="panel"><h4>Jobs <span><button class="fchip" style="height:30px;background:transparent;color:#eee;border-color:rgba(255,255,255,.15)" id="fAll">All</button> <button class="fchip" style="height:30px;background:transparent;color:#eee;border-color:rgba(255,255,255,.15)" id="fBad">Needs attention</button></span></h4>
+    <div class="tblwrap"><table class="jobs"><thead><tr><th>Job</th><th>Service</th><th>Status</th><th>Last run</th><th>Runs (24h)</th><th>Records</th></tr></thead><tbody id="jobs"></tbody></table></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+    <div class="panel"><h4>Job detail</h4><div class="detail" id="detail"></div></div>
+    <div class="panel"><h4>Reconciliation · last 24h</h4><div class="recon" id="recon"></div></div>
+  </div>
+</div>
+<div class="opsgrid" style="margin-top:12px">
+  <div class="panel"><h4>Live log <span class="stt ok"><i></i>streaming</span></h4><div class="log" id="log"></div></div>
+  <div class="panel"><h4>Dead letter queue <span id="dlqN"></span></h4><div class="dlq" id="dlq"></div></div>
+</div>
+<div class="why">
+  <div><b>Heartbeats, not hope</b><p>Each job reports start, finish and record count. A missing heartbeat raises an alert in Slack before a customer notices.</p></div>
+  <div><b>Numbers that must agree</b><p>Orders in Shopify, picks in the warehouse, scans from the carrier and tickets in Zendesk are reconciled. A gap points to the job that dropped data.</p></div>
+  <div><b>Safe replays</b><p>Failed events land in a dead letter queue with an idempotency key, so a replay never ships an order twice.</p></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/ops.js"></script>
+</body>
+</html>
