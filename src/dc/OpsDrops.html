@@ -1,5 +1,5 @@
 <div class="ai ai-drops">
-<div class="a-p ai-intro"><b>Drops are a demand test before they are a sale.</b><span>The waitlist count is <i class="ai-badge live">Live</i> from this browser. Units, dates and gift numbers are <i class="ai-badge demo">Demo data</i> for a concept store: nothing here is a real Facelove plan.</span></div>
+<div class="a-p ai-intro"><b>Drops are a demand test before they are a sale.</b><span>The waitlist count is <i class="ai-badge live">Live</i> from this browser. Units and dates are <i class="ai-badge demo">Concept</i> and gift numbers are <i class="ai-badge demo">Target</i> values for a concept store: nothing here is a real Facelove plan.</span></div>
 <div class="ai-dhero">
 <div class="ai-dcd"><span class="ai-k">Next drop · Holiday Glow Box</span><div class="ai-dnum"><sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div><b>{{ c.v }}</b><small>{{ c.l }}</small></div></sc-for></div><span class="ai-dsub">Tue 15 Dec · 12:00 Buenos Aires</span></div>
 <div class="ai-dk"><span class="ai-badge live">Live</span><b>{{ wlN }}</b><small>{{ wlTxt }}</small></div>
@@ -14,7 +14,7 @@
 <div class="a-p"><div class="a-ph"><div><h3>Launch rules</h3><p class="ai-why">Demo toggles: they change this screen only.</p></div></div>
 <sc-for list="{{ rules }}" as="r" hint-placeholder-count="2"><button class="{{ r.cls }}" onClick="{{ r.flip }}" aria-pressed="{{ r.on }}"><span>{{ r.t }}</span><i></i></button></sc-for>
 <div class="ai-tg ai-cap"><span>Limit per order</span><div><button onClick="{{ capDn }}" aria-label="Fewer">−</button><b>{{ capTxt }}</b><button onClick="{{ capUp }}" aria-label="More">+</button></div></div></div>
-<div class="a-p"><div class="a-ph"><div><h3>Gift season</h3><p class="ai-why">What we would watch from the gifts page and the wrap option in the bag.</p></div></div>
+<div class="a-p"><div class="a-ph"><div><h3>Gift season targets</h3><p class="ai-why">Goals we would hold the gifts page and the gift box to.</p></div></div>
 <div class="ai-dgift"><sc-for list="{{ gifts }}" as="g" hint-placeholder-count="4"><div><span class="ai-badge demo">{{ g.s }}</span><b>{{ g.v }}</b><small>{{ g.l }}</small></div></sc-for></div></div>
 </div>
 </div>

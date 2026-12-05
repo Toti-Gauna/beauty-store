@@ -1,6 +1,7 @@
 <div class="fl night cg {{ rootCls }}" data-ch="night">
 <div class="grain" aria-hidden="true"></div>
 <dc-import name="Header" active="club" hint-size="100%,108px"></dc-import>
+<main id="main" tabindex="-1">
 
 <section class="club-hero">
 <div style="position:absolute;inset:0;opacity:.6;pointer-events:none"><dc-import name="Silk" palette="{{ silkPal }}" speed="{{ 0.5 }}" hint-size="100%,100%"></dc-import></div>
@@ -9,7 +10,7 @@
 <h1 data-split class="h1" style="margin-top:18px;color:#fff">Play, glow,<br><em>get rewarded.</em></h1>
 <p class="lead" style="margin-top:22px">Every order, review, game and daily check-in fills your points ring. Three tiers, an advent calendar and five short games. All values here are concept values.</p>
 <div class="cl-pts">
-<div class="prog-ring" aria-label="{{ ringTxt }}"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"></circle><circle cx="90" cy="90" r="80" fill="none" stroke="#c9a7ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="{{ ringOff }}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"></circle></svg><div><div><div class="n">{{ ptsShown }}</div><div class="mono" style="font-size:10px;letter-spacing:.14em;color:#c9a7ff;margin-top:6px">LOVEPOINTS</div></div></div></div>
+<div class="prog-ring" aria-label="{{ ringTxt }}"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"></circle><circle cx="90" cy="90" r="80" fill="none" stroke="#c9a7ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="{{ ringOff }}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"></circle></svg><div><div><div class="n">{{ ptsShown }}</div><div class="mono" style="font-size:12px;letter-spacing:.14em;color:#c9a7ff;margin-top:6px">LOVEPOINTS</div></div></div></div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <div class="mono" style="font-size:12px;color:rgba(246,238,247,.75)">{{ toNext }}</div>
 <div class="row gap8 wrapf"><button class="btn gold" onClick="{{ checkIn }}">{{ checkTxt }}</button><a class="btn ghost" style="color:#fff" href="#games">Play a game</a></div>
@@ -19,7 +20,7 @@
 <div style="position:relative;z-index:1">
 <div class="tcard {{ tierCls }}" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}">
 <div class="row" style="justify-content:space-between;align-items:flex-start"><span class="logo" style="font-size:24px">face<i>love</i><b></b></span><div class="chipg"></div></div>
-<div><div class="mono" style="font-size:11px;letter-spacing:.14em;opacity:.75">LOVEPOINTS MEMBER</div><div class="tier">{{ tierName }}</div></div>
+<div><div class="mono" style="font-size:12px;letter-spacing:.14em;opacity:.75">LOVEPOINTS MEMBER</div><div class="tier">{{ tierName }}</div></div>
 <div class="row" style="justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:12px;letter-spacing:.1em"><span>DEMO MEMBER<br>FL 0412 2026</span><span style="text-align:right">{{ tierPerk }}</span></div>
 </div>
 <div class="cl-tierpick"><sc-for list="{{ tierBtns }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.name }}</button></sc-for></div>
@@ -36,7 +37,7 @@
 <section class="wrap cl-sec">
 <div class="sec-head"><div><span class="eyebrow" style="color:#c9a7ff">Tiers</span><h2 data-split class="h2" style="margin-top:16px;color:#fff">Pearl, Lilac, <em>Plum.</em></h2></div><p class="lead">Your tier follows the points you earned in the last 12 months. Moving up never takes perks away mid-year.</p></div>
 <div class="tiers">
-<sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3"><div class="{{ t.cls }}"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:11px;letter-spacing:.14em;color:#c9a7ff">{{ t.range }}</span><span class="mono" style="font-size:11px">{{ t.you }}</span></div><div style="font-family:var(--serif);font-style:italic;font-weight:300;font-size:52px;letter-spacing:-.03em;line-height:1">{{ t.name }}</div><ul><sc-for list="{{ t.perks }}" as="p" hint-placeholder-count="4"><li>{{ p }}</li></sc-for></ul></div></sc-for>
+<sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3"><div class="{{ t.cls }}"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:12px;letter-spacing:.14em;color:#c9a7ff">{{ t.range }}</span><span class="mono" style="font-size:12px">{{ t.you }}</span></div><div style="font-family:var(--serif);font-style:italic;font-weight:300;font-size:52px;letter-spacing:-.03em;line-height:1">{{ t.name }}</div><ul><sc-for list="{{ t.perks }}" as="p" hint-placeholder-count="4"><li>{{ p }}</li></sc-for></ul></div></sc-for>
 </div>
 <div class="row" style="justify-content:space-between;margin-top:56px;flex-wrap:wrap;gap:12px"><h3 class="h3" style="color:#fff">Spend your points</h3><span class="mono mute" style="font-size:12px">Concept rewards · nothing is charged or shipped</span></div>
 <div class="cl-shop">
@@ -58,7 +59,7 @@
 <section class="wrap cl-sec">
 <div class="sec-head"><div><span class="eyebrow" style="color:#c9a7ff">Achievements</span><h2 data-split class="h2" style="margin-top:16px;color:#fff">Medals you <em>actually earn.</em></h2></div><p class="lead">They unlock from your real results in this concept: your last order and your best score in each game, saved on this device.</p></div>
 <div class="medals">
-<sc-for list="{{ medals }}" as="m" hint-placeholder-count="6"><a class="{{ m.cls }}" href="{{ m.href }}"><i>{{ m.g }}</i><b style="color:#f6eef7;font-size:14px">{{ m.name }}</b><span>{{ m.req }}</span><span class="mono" style="font-size:10px;color:#c9a7ff">{{ m.state }}</span></a></sc-for>
+<sc-for list="{{ medals }}" as="m" hint-placeholder-count="6"><a class="{{ m.cls }}" href="{{ m.href }}"><i>{{ m.g }}</i><b style="color:#f6eef7;font-size:14px">{{ m.name }}</b><span>{{ m.req }}</span><span class="mono" style="font-size:12px;color:#c9a7ff">{{ m.state }}</span></a></sc-for>
 </div>
 </section>
 
@@ -81,11 +82,12 @@
 <div class="cl-ref">
 <div><span class="eyebrow" style="color:#c9a7ff">Refer a friend · concept</span><h2 data-split class="h2" style="margin-top:16px;color:#fff;font-size:clamp(38px,4.4vw,72px)">Give $10, <em>get 200.</em></h2><p class="lead" style="margin-top:16px">Your friend gets $10 off a first order. You get 200 points when it ships. No codes are live in this concept.</p>
 <div class="cl-code"><span>IGNACIO-LOVE</span><button class="btn gold" style="min-height:42px" onClick="{{ copy }}">{{ copyTxt }}</button></div>
-<div class="mono mute" style="font-size:11px;margin-top:14px">{{ refTxt }}</div></div>
-<div class="cl-share"><div class="row" style="justify-content:space-between"><span class="logo" style="font-size:20px">face<i>love</i><b></b></span><span class="mono" style="font-size:10px">A GIFT FOR YOU</span></div><img src="assets/img/everlove_0_front.webp" alt="Everlove Mascara"><div><div style="font-family:var(--serif);font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.05">$10 off your <em>first glow</em></div><div class="mono" style="font-size:10px;margin-top:8px;opacity:.7">FROM A FRIEND · CONCEPT PREVIEW</div></div></div>
+<div class="mono mute" style="font-size:12px;margin-top:14px">{{ refTxt }}</div></div>
+<div class="cl-share"><div class="row" style="justify-content:space-between"><span class="logo" style="font-size:20px">face<i>love</i><b></b></span><span class="mono" style="font-size:12px">A GIFT FOR YOU</span></div><img src="assets/img/everlove_0_front.webp" alt="Everlove Mascara"><div><div style="font-family:var(--serif);font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.05">$10 off your <em>first glow</em></div><div class="mono" style="font-size:12px;margin-top:8px;opacity:.7">FROM A FRIEND · CONCEPT PREVIEW</div></div></div>
 </div>
 </section>
 
+</main>
 <dc-import name="Footer" hint-size="100%,800px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <div class="concept"><b>●</b> Unofficial concept by Ignacio Gauna<span class="lg"> · not affiliated with Facelove</span></div>

@@ -4,86 +4,72 @@
 
 Live: https://toti-gauna.github.io/beauty-store/
 
-A full storefront reimagined for [facelove-cosmetics.com](https://facelove-cosmetics.com), told in the same design language as my
-[Glofy concept](https://github.com/Toti-Gauna/Glofy-demo): paper, ink and a lilac glow, a floating capsule header, heavy display type with
-serif italics, chaptered sections, a pinned product rail, stacked routine steps and live demos that run in the browser.
+A full storefront and ops panel reimagined for [facelove-cosmetics.com](https://facelove-cosmetics.com): paper, ink and a lilac
+glow, a floating capsule header, heavy display type with serif italics, and a vanity mirror as the signature image.
 
-Prices, review counts and shade names are the ones listed on the original store in December 2026. Product images are 3D renders made for this concept.
+Product names, prices, real Shopify handles and official product wording come from the original store, checked on 5 December 2026
+(`src/data/catalog.js`). Review texts and review counts stay on the original store; product pages link to them. Product images are 3D
+renders made for this concept. Every page is `noindex`, and each product page points its canonical URL at the real product.
 
 ## Pages
 
 | Page | What it shows |
 | --- | --- |
-| `index.html` | Cyber Monday loader, hero with 360° products (user-controlled, no autoplay), shop by concern, featured offers, best sellers, shade finder promo, kinetic type band, new launch, collections, routine builder, story, reviews, club band, newsletter, mission |
-| `shop.html` | All products with the original store's nine sort orders, filters, compare (up to 3) and quick view |
-| `product.html` | 360° viewer, shade picker that opens on your shade finder match, highlights, every shade painted on five skin tones (illustration), accordions, an illustrated try-on studio with a before/after split |
-| `cart.html`, `checkout.html` | Bag page with routine discount, concept coupon `CONCEPT10`, three-step checkout that never asks for card data, confirmation with tracking |
-| `account.html` | Order tracking with route map, rebuy reminders, favorites, gift studio, preferences |
-| `help.html` | Help center FAQ and a beauty advisor that answers from a fixed, honest list |
-| `club.html` + five `play-*.html` games | Lovepoints club, advent calendar, medals unlocked by real scores, Lash Ninja, Match the Glow, Scratch & Glow, Lash Lift, Shade Drop |
-| `gifts.html` | Limited drops with countdown, gift finder, ready-to-give sets, gift card preview |
-| `ops.html` | Ops panel with demo data: to-do list by urgency, KPIs, orders, stock cover, segments, campaign builder with live pop-up preview, review moderation, support inbox with drafted replies, 34 job heartbeats, dead-letter queue, roles and audit log |
+| `index.html` | Vanity-mirror hero, live shade finder, best sellers, shop by concern, a 360° Everlove spotlight turned by the scroll, gifts and drops, ratings, story |
+| `shop.html` | All ten products with sort, filters, compare (up to 3) and quick view |
+| `product-<id>.html` | One static page per product with its own title, description, preview image and structured data. 360° viewer, shades, swatches, how to use, try-on, a link to the real reviews |
+| `cart.html`, `checkout.html` | Bag with routine discount and the concept code `CONCEPT10`, three-step checkout that never asks for card data. An empty bag never reaches the checkout |
+| `gifts.html` | Concept drops with countdown and waitlist, a three-tap gift finder, sets and a gift card preview |
+| `account.html`, `help.html` | Orders, favourites and preferences on this device; help center whose advisor also answers from the knowledge base |
+| `club.html` + `play-*.html` | Lovepoints club and five short games, kept out of the main navigation |
+| `ops.html` | Ops panel (see below) |
 
-## Art direction
+## Ops panel
 
-- **Signature (Vanity layer, `src/styles/vanity.css`)**: an arched vanity mirror with warm bulbs that switch on one by one, pearlescent shimmer on the serif italics and buttons, glass reflections under the products, arched mirror windows inside every card and on the product stage, a warm light that follows the cursor across dark sections, and a fine film grain. A tapered, hand-drawn liner stroke paints itself under the italic word of every title, product photos get a round loupe on hover, and the Club and the five games use the same night palette (lilac and pearl, no gold).
+- **Structure**: sidebar grouped by job (Overview, Commerce, Growth, Care, System) that collapses to an icon rail; ⌘K jumps to modules,
+  runs actions and answers questions from the knowledge base with its source, or says no approved source covers it.
+- **Knowledge RAG**: retrieval runs in the browser (BM25 over 14 documents, `src/dc/ragcore.js`). Three live evaluations:
+  a core set (100% hit@3), a paraphrase set written to avoid the documents' words (25% hit@3, the honest limit of keyword search and the
+  reason to add embeddings), and out-of-scope traps (all refused).
+  Generation runs on a server: `server/answer-worker.js` is a Cloudflare Worker that sends the retrieved chunks to Claude, requires a
+  citation for every answer and returns "not covered" otherwise. The API key stays in the worker. Build with `VITE_RAG_ENDPOINT` to turn it on;
+  without it the panel says that answers are quoted from the sources.
+- **Video studio**: a brief becomes a five-scene plan with Higgsfield prompts, an ElevenLabs voice-over and the MCP calls Claude would make,
+  as a dry run, plus a slot for a real spot made with the same flow (`public/assets/studio/real-output.mp4`).
+- **Drops & gifts, Impact**: concept units and dates, the live waitlist count from this device, and targets with how each would be measured.
+  The panel claims no results: there is no real store behind it.
 
-- **Palette**: paper `#f3f0ec`, ink `#151217`, slate `#2b2430` and a lilac glow `#c9a7ff` that echoes the packaging.
-- **Type**: Inter Tight 800 for display, Instrument Serif italics for the accents, JetBrains Mono for chapter labels. All self-hosted with Fontsource.
-- **Home**: a hero over a turning sphere of dots in five skin tones (`Orb`, canvas), a ticker band, a statement that lights up word by word,
-  a pinned horizontal rail of all ten products, a concern list with a pointer preview, four stacked routine steps, a live shade match,
-  a pinned **spotlight** where Everlove turns 720° as you scroll while the copy moves through formula, ritual and the three shades
-  (the background goes from night to slate to pearl), review counts over a 360° render, kinetic product words, a glow club band and the story.
-- **Swatches**: `scripts/make-swatches.py` renders a cream swipe or a pencil/mascara stroke for every shade (numpy + Pillow). They are illustrations of the shade colours and are labelled as such.
+## Shopify
 
-## Shade finder
-
-Four questions (skin tone, undertone, hair colour, lash look) suggest a starting shade of Changing Foundation Stick, BrowGenius and Everlove. The match is saved on the device and carried into every product page and the try-on studio. It is a starting point from the shade names, not a colour-science match, and the UI says so.
-
-## Gifts and limited drops
-
-`gifts.html`: three limited drops proposed from real products (Holiday Glow Box, a Royal Blue edition of Everlove, the Autumn Edit in a
-holiday sleeve) with a live countdown to a concept date, demo stock and a "Notify me" list saved on the device; a three-tap gift finder over
-the real catalogue; the ready-to-give bundles; a gift card preview; and a free gift box and note that can be switched on in the bag.
-Drops, their prices and the date are concept proposals and are labelled as such.
-
-## Ops panel: Impact, Knowledge RAG, Video studio, Drops & gifts
-
-- **Structure**: the sidebar is grouped by job (Overview, Commerce, Growth, Care, System), collapses to an icon rail, and every module opens
-  with a breadcrumb, today's date and its group. The ⌘K bar jumps to modules, runs actions and, when you type a question, answers it from the
-  knowledge base with its source, or says plainly that no approved source covers it.
-- **Drops & gifts**: a countdown to the next drop, the waitlist count from this device (*Live*), units and sell-out revenue (*Concept*), the
-  five-step launch path, demo launch rules (early email, Club early access, limit per order) and the gift-season numbers to watch.
-
-- **Impact**: one job and one number per feature (RAG, video studio, limited drops, gifts). Each number is badged *Live* (computed in the
-  browser now) or *Demo data* (what we would track, with how it would be measured).
-- **Knowledge RAG** (`src/dc/ragcore.js`): 14 documents written from this concept's own pages, chunked and indexed with BM25 in the browser.
-  Answers are extractive with numbered citations, out-of-scope questions are refused instead of guessed, and a 12-question eval set reports
-  hit rate at 3 and MRR live. In production Claude writes the reply from the same chunks.
-- **Video studio**: a brief (product, format, angle, voice) becomes a five-scene plan with Higgsfield prompts, an ElevenLabs voice-over and the
-  exact MCP tool calls Claude would make, as a dry run. It shows the server-side sketch for the Claude API MCP connector with the hosted
-  Higgsfield (`https://mcp.higgsfield.ai/mcp`) and ElevenLabs (`https://api.elevenlabs.io/v1/mcp`) servers. Nothing is called from the browser.
-
-## Motion
-
-GSAP, ScrollTrigger and SplitText with Lenis smooth scrolling: a pearl iris page transition that opens from the exact point you clicked and
-lifts away like a lid on the next page (with the destination's name), split-line headings, staggered reveals,
-count-up figures, a hero that swipes its swatches in and follows the pointer with depth, scroll-parallax swatches, a scroll-scrubbed footer wordmark,
-magnetic icons, a contextual cursor label and scroll progress. All of it switches off with "reduce motion" or the store's comfort mode.
+The real store runs on Shopify. `src/lib/shopify.ts` is a Storefront API adapter: it maps a shade to a variant through the product's real
+handle, creates a cart and returns Shopify's hosted checkout URL. It is off unless `VITE_SHOPIFY_DOMAIN` and
+`VITE_SHOPIFY_STOREFRONT_TOKEN` are set; with them, "Place order" hands the bag to Shopify's own checkout.
 
 ## How it is built
 
-- **Vite + TypeScript**, multi-page, static build deployed by GitHub Actions to Pages.
-- **Design to code**: every screen was designed as a Design Component artboard on a design canvas. `scripts/import-canvas.py` turned each artboard into
-  a template (`src/dc/*.html`) and a logic class (`src/dc/*.js`). `src/runtime/dc.ts` is a ~200-line runtime that parses the templates
-  (`{{ holes }}`, `<sc-for>`, `<sc-if>`, `<dc-import>`) and renders them with **Preact**, so the design and the site share one source.
-- **Motion layer** (`src/motion`) sits on top of the components and only adds classes, transforms and its own overlays, so a re-render always wins.
-- State lives in `localStorage` (bag, favorites, club, last order, best scores) and travels between pages with window events.
+- **Vite + TypeScript + Preact**, multi-page static build. A Vite plugin writes the per-product pages after the build.
+- **Why a small custom runtime** (`src/runtime/dc.ts`): every screen started as an artboard on a design canvas, and the runtime renders those
+  templates (`{{ holes }}`, `<sc-for>`, `<sc-if>`, `<dc-import>`) with Preact so design and site share one source. The trade-off is weaker
+  tooling: templates are not type-checked. For the real store I would build on Shopify (theme sections or Hydrogen) instead.
+- **One catalog** in `src/data/catalog.js`; every page, the ops panel and the build read from it.
+- **Motion** (`src/motion`): GSAP and ScrollTrigger for reveals, the spotlight and a short page transition (none between product, bag and
+  checkout). Smooth scrolling only on storytelling pages. Everything stops with "reduce motion" or comfort mode.
+- **State** lives in `localStorage` and travels between pages with window events.
+
+## Quality
+
+- `npm test`: data checks (catalog, no unverified claims or copied review counts, knowledge base evaluations) and end-to-end tests in
+  Chrome (product URLs, empty-bag guard, a full purchase, the ops command bar, and zero serious or critical axe violations on nine pages).
+- `npm run check`: Prettier and the TypeScript check. CI runs check, build and tests before every deploy.
+- `scripts/prune-css.py` removes selectors whose classes no longer exist in the source (631 removed in the last pass, verified by
+  pixel comparison of every page).
+- Measured on a throttled phone (4× CPU, 1.6 Mbps): home LCP about 2.2 s; the orb is a still frame on touch and low-power devices.
 
 ```bash
 npm install
 npm run dev      # local server
 npm run build    # typecheck + production build in dist/
+npm test         # needs Chrome (CHROME_PATH, default /usr/bin/google-chrome) and a build
 ```
 
 © 2026 Ignacio Gauna. Facelove is a trademark of its owner; this project is a non-commercial portfolio concept.

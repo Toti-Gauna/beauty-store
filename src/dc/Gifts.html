@@ -1,5 +1,6 @@
 <div class="fl gl {{ rootCls }}">
 <dc-import name="Header" active="gifts" hint-size="100%,96px"></dc-import>
+<main id="main" tabindex="-1">
 
 <section class="wrap gl-ph">
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Gifts and limited</b></nav><span class="mono">Free gift box in the bag · concept</span></div>
@@ -30,7 +31,7 @@
 <sc-for list="{{ qs }}" as="g" hint-placeholder-count="3"><div class="gl-q light"><span class="mono">{{ g.label }}</span><div class="gl-opts"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}">{{ o.name }}</button></sc-for></div></div></sc-for>
 </div>
 <div class="gl-gf-r"><span class="mono">Our picks {{ resFor }}</span>
-<div class="gl-gf-res"><sc-for list="{{ res }}" as="r" hint-placeholder-count="3"><article class="{{ r.cls }}"><div class="gl-rc-h"><a href="product.html" onClick="{{ r.view }}"><b>{{ r.name }}</b><span>{{ r.why }}</span></a><span class="mono">{{ r.n }}</span></div><a class="gl-rc-v" href="product.html" onClick="{{ r.view }}" aria-label="{{ r.name }}"><img src="{{ r.img }}" alt=""></a><div class="gl-rc-f"><div class="gl-rc-pr"><b>{{ r.price }}</b><s>{{ r.was }}</s></div><button class="gl-add" onClick="{{ r.add }}" aria-label="Add {{ r.name }}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div></article></sc-for></div>
+<div class="gl-gf-res"><sc-for list="{{ res }}" as="r" hint-placeholder-count="3"><article class="{{ r.cls }}"><div class="gl-rc-h"><a href="{{ r.href }}" onClick="{{ r.view }}"><b>{{ r.name }}</b><span>{{ r.why }}</span></a><span class="mono">{{ r.n }}</span></div><a class="gl-rc-v" href="{{ r.href }}" onClick="{{ r.view }}" aria-label="{{ r.name }}"><img src="{{ r.img }}" alt=""></a><div class="gl-rc-f"><div class="gl-rc-pr"><b>{{ r.price }}</b><s>{{ r.was }}</s></div><button class="gl-add" onClick="{{ r.add }}" aria-label="Add {{ r.name }}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div></article></sc-for></div>
 </div>
 </div>
 </section>
@@ -38,7 +39,7 @@
 <section class="wrap gl-sec" aria-label="Ready-to-give sets">
 <div class="gl-chap"><span>(04) Ready-to-give sets</span><span>From the original store</span></div>
 <h2 class="gl-h2">Already <em>wrapped up.</em></h2>
-<div class="gl-sets"><sc-for list="{{ sets }}" as="x" hint-placeholder-count="3"><article class="{{ x.cls }}"><div class="gl-set-v"><img src="{{ x.img }}" alt=""></div><div class="gl-set-b"><span class="gl-tag">{{ x.save }}</span><a href="product.html" onClick="{{ x.view }}"><b>{{ x.name }}</b></a><span>{{ x.sub }}</span><div class="gl-rc-f"><div class="gl-rc-pr"><b>{{ x.price }}</b><s>{{ x.was }}</s></div><button class="gl-add" onClick="{{ x.add }}" aria-label="Add {{ x.name }}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div></div></article></sc-for></div>
+<div class="gl-sets"><sc-for list="{{ sets }}" as="x" hint-placeholder-count="3"><article class="{{ x.cls }}"><div class="gl-set-v"><img src="{{ x.img }}" alt=""></div><div class="gl-set-b"><span class="gl-tag">{{ x.save }}</span><a href="{{ x.href }}" onClick="{{ x.view }}"><b>{{ x.name }}</b></a><span>{{ x.sub }}</span><div class="gl-rc-f"><div class="gl-rc-pr"><b>{{ x.price }}</b><s>{{ x.was }}</s></div><button class="gl-add" onClick="{{ x.add }}" aria-label="Add {{ x.name }}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div></div></article></sc-for></div>
 </section>
 
 <section class="wrap gl-sec" id="giftcard" aria-label="Gift card">
@@ -57,6 +58,7 @@
 <div class="gl-wrapband"><div><span class="mono">(06) Every order</span><h2 class="gl-h2">Free gift box <em>and a note.</em></h2><p>Switch on "Make it a gift" in your bag and write a note. The box goes in free.</p></div><a class="gl-cta" href="cart.html">Open your bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div>
 </section>
 
+</main>
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 </div>

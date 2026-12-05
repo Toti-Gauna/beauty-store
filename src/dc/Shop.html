@@ -1,5 +1,6 @@
 <div class="fl gl {{ rootCls }}">
 <dc-import name="Header" active="{{ hdActive }}" hint-size="100%,96px"></dc-import>
+<main id="main" tabindex="-1">
 
 <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ true }}">
 <section class="wrap gl-ph">
@@ -17,9 +18,9 @@
 <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div class="gl-empty"><b>Nothing matches these filters.</b><button class="gl-cta" onClick="{{ clearAll }}">Clear filters<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div></sc-if>
 <div class="gl-pgrid"><sc-for list="{{ items }}" as="p" hint-placeholder-count="9"><article class="{{ p.cls }}">
 <div class="gl-pc-h"><span class="mono">{{ p.n }}</span><sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ true }}"><span class="gl-tag">{{ p.tag }}</span></sc-if><button class="{{ p.favCls }}" onClick="{{ p.fav }}" aria-label="{{ p.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
-<a class="gl-pc-v" href="product.html" onClick="{{ p.view }}" aria-label="{{ p.name }}"><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"></a>
+<a class="gl-pc-v" href="{{ p.href }}" onClick="{{ p.view }}" aria-label="{{ p.name }}"><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"></a>
 <div class="gl-pc-tools"><button class="{{ p.cmpCls }}" onClick="{{ p.cmp }}" aria-pressed="{{ p.cmpP }}"><i>{{ p.cmpMark }}</i>Compare</button><button class="qv-b" onClick="{{ p.qv }}">Quick view</button></div>
-<div class="gl-pc-b"><a href="product.html" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span></div>
+<div class="gl-pc-b"><a href="{{ p.href }}" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span></div>
 <div class="gl-pc-f"><div><div class="gl-rc-pr"><b>{{ p.price }}</b><s>{{ p.was }}</s></div><span class="gl-rc-s"><span class="swr"><sc-for list="{{ p.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for></span>{{ p.swTxt }}<sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"> · ★ {{ p.revN }}</sc-if></span></div><button class="gl-add" onClick="{{ p.add }}" aria-label="Add {{ p.name }} to bag"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div>
 </article></sc-for></div>
 </section>
@@ -29,37 +30,37 @@
 <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
 <section class="wrap gl-ph">
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Your bag</b></nav><span class="mono">Nothing is charged in this concept</span></div>
-<div class="gl-chap"><span>(01) Your bag</span><span>{{ countN }} products</span></div>
+<div class="gl-chap"><span>(01) Your bag</span><span>{{ countTxt }}</span></div>
 <h1 class="gl-h2 xl">Your <em>bag</em><i class="gl-dot"></i></h1>
 </section>
-<section class="wrap gl-cart cart">
+<section class="{{ cartCls }}">
 <div class="gl-cart-l">
-<div class="gl-routine"><div class="gl-routine-t"><span class="mono">Routine · {{ kindsTxt }}</span><b>{{ routineTag }}</b><span>{{ bagMsg }}</span></div><div class="gl-routine-seg"><sc-for list="{{ bagSeg }}" as="g" hint-placeholder-count="3"><i class="{{ g.cls }}"></i></sc-for></div></div>
+<sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}"><div class="gl-routine"><div class="gl-routine-t"><span class="mono">Routine · {{ kindsTxt }}</span><b>{{ routineTag }}</b><span>{{ bagMsg }}</span></div><div class="gl-routine-seg"><sc-for list="{{ bagSeg }}" as="g" hint-placeholder-count="3"><i class="{{ g.cls }}"></i></sc-for></div></div></sc-if>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2"><div class="gl-line cart-l"><div class="gl-line-v"><img src="{{ l.img }}" alt=""></div><div class="gl-line-m"><b>{{ l.name }}</b><span>{{ l.sub }}</span><sc-if value="{{ l.multi }}" hint-placeholder-val="{{ true }}"><select class="gl-pill-sel" value="{{ l.shade }}" onChange="{{ l.setShade }}" aria-label="Shade"><sc-for list="{{ l.shades }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></sc-if><sc-if value="{{ l.single }}" hint-placeholder-val="{{ false }}"><span class="mono">{{ l.shade }}</span></sc-if></div><div class="gl-line-q"><div class="step gl-step-pill"><button onClick="{{ l.dec }}" aria-label="One less">−</button><b>{{ l.q }}</b><button onClick="{{ l.inc }}" aria-label="One more">+</button></div><button class="gl-tl" onClick="{{ l.rm }}">Remove</button></div><span class="gl-line-p">{{ l.total }}</span></div></sc-for>
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="gl-empty"><b>Your bag is empty.</b><a class="gl-cta" href="shop.html">Shop best sellers<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div></sc-if>
-<div class="gl-giftbox"><button class="{{ giftCls }}" onClick="{{ toggleGift }}" aria-pressed="{{ giftP }}"><span class="gl-gift-ic">✦</span><span><b>Make it a gift</b><small>Gift box and a handwritten-style note, free · concept</small></span><i class="gl-switch"></i></button>
+<sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}"><div class="gl-giftbox"><button class="{{ giftCls }}" onClick="{{ toggleGift }}" aria-pressed="{{ giftP }}"><span class="gl-gift-ic">✦</span><span><b>Make it a gift</b><small>Gift box and a handwritten-style note, free · concept</small></span><i class="gl-switch"></i></button>
 <sc-if value="{{ giftOn }}" hint-placeholder-val="{{ false }}"><label class="gl-giftmsg"><span class="mono">Your note · {{ giftLeft }} left</span><textarea value="{{ giftMsg }}" onChange="{{ setGiftMsg }}" placeholder="Happy birthday, Mom. Love your face, love yourself." rows="3"></textarea></label></sc-if></div>
-<div class="gl-club-note"><span class="mono">Facelove club</span>This order adds <b>{{ pts }} Lovepoints</b> to your demo profile. <a class="gl-tl" href="club.html">See the club</a></div>
-<div class="gl-chap" style="margin-top:40px"><span>(02) Complete your routine</span><span>Add in one tap</span></div>
+<div class="gl-club-note"><span class="mono">Facelove club</span>This order adds <b>{{ pts }} Lovepoints</b> to your demo profile. <a class="gl-tl" href="club.html">See the club</a></div></sc-if>
+<div class="gl-chap" style="margin-top:40px"><span>{{ upsTitle }}</span><span>Add in one tap</span></div>
 <div class="gl-ups"><sc-for list="{{ ups }}" as="u" hint-placeholder-count="5"><div class="gl-up"><div class="gl-up-v"><img src="{{ u.img }}" alt=""><button class="gl-add sm" onClick="{{ u.add }}" aria-label="{{ u.aria }}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div><b>{{ u.name }}</b><span>{{ u.price }}</span></div></sc-for></div>
 </div>
-<aside class="gl-cart-r cart-side">
+<sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}"><aside class="gl-cart-r cart-side">
 <div class="gl-sum">
 <span class="mono">Order summary</span>
-<div class="gl-sum-rows"><div><span>Subtotal · {{ countN }} products</span><span class="num">{{ sub }}</span></div>
+<div class="gl-sum-rows"><div><span>Subtotal · {{ countTxt }}</span><span class="num">{{ sub }}</span></div>
 <sc-if value="{{ hasRoutine }}" hint-placeholder-val="{{ false }}"><div class="ok"><span>Routine −10% · concept</span><span class="num">−{{ rdisc }}</span></div></sc-if>
 <sc-if value="{{ hasCode }}" hint-placeholder-val="{{ false }}"><div class="ok"><span>CONCEPT10 · concept</span><span class="num">−{{ cdisc }}</span></div></sc-if>
 <sc-if value="{{ giftOn }}" hint-placeholder-val="{{ false }}"><div class="ok"><span>Gift box and note</span><span class="num">Free</span></div></sc-if>
 <div><span>Shipping</span><span class="num">Free</span></div></div>
 <div class="gl-sum-t"><span class="mono">Total</span><b class="price">{{ total }}</b></div>
 <button class="gl-cta block btn" onClick="{{ toCheckout }}" disabled="{{ empty }}">Continue to checkout<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button>
-<div class="gl-code"><input id="cpn" value="{{ code }}" onChange="{{ setCode }}" placeholder="Code · try CONCEPT10" aria-label="Discount code"><button class="btn line" onClick="{{ apply }}">Apply</button></div>
-<span class="{{ codeMsgCls }} gl-codemsg">{{ codeMsg }}</span>
-<div class="xpress"><span>Shop Pay · PayPal · Apple Pay</span><small>Express checkout sits here on the real store. Not active in this concept.</small></div>
+<sc-if value="{{ codeOpen }}" hint-placeholder-val="{{ false }}"><div class="gl-code"><input id="cpn" value="{{ code }}" onChange="{{ setCode }}" placeholder="Code · try CONCEPT10" aria-label="Discount code"><button class="btn line" onClick="{{ apply }}">Apply</button></div>
+<span class="{{ codeMsgCls }} gl-codemsg">{{ codeMsg }}</span></sc-if><sc-if value="{{ codeClosed }}" hint-placeholder-val="{{ true }}"><button class="gl-tl gl-codeq" onClick="{{ openCode }}">Have a code?</button></sc-if>
+
 <p class="mono gl-fine">Totals are recalculated on the server in a real store. Nothing is charged here.</p>
 </div>
-<a class="gl-playcard" href="play-match.html"><span class="mono">One free play</span><b>Win a reward for this order in <em>Match the Glow.</em></b><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
-</aside>
+
+</aside></sc-if>
 </section>
 </sc-if>
 
@@ -68,7 +69,7 @@
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><button onClick="{{ backCart }}">Your bag</button><i></i><b>Checkout</b></nav><span class="mono">Card details are never asked</span></div>
 <div class="gl-chap"><span>(02) Checkout</span><span>Three steps</span></div>
 <h1 class="gl-h2 xl">Almost <em>yours</em><i class="gl-dot"></i></h1>
-<div class="gl-seg dark" role="tablist" aria-label="Checkout steps"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.go }}"><small>{{ t.n }}</small>{{ t.name }}</button></sc-for></div>
+<nav class="gl-seg dark" aria-label="Checkout steps"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.go }}" aria-current="{{ t.cur }}"><small>{{ t.n }}</small>{{ t.name }}</button></sc-for></nav>
 </section>
 <section class="wrap gl-cart cart">
 <div class="gl-form cell">
@@ -97,12 +98,14 @@
 <h2 class="gl-h3">Review</h2>
 <div class="gl-review"><div><span class="mono">Ship to</span><p>{{ shipTo }}</p><button class="gl-tl" onClick="{{ edit0 }}">Edit</button></div><div><span class="mono">Payment</span><p>{{ payName }} · disabled in concept</p><button class="gl-tl" onClick="{{ edit1 }}">Edit</button></div></div>
 <button class="{{ termsCls }}" style="margin-top:18px" onClick="{{ toggleTerms }}" aria-pressed="{{ termsP }}"><i>{{ termsMark }}</i>I understand this is a concept and no order is real.</button>
-<div class="gl-ctas" style="margin-top:20px"><button class="gl-cta ghost" onClick="{{ back }}">Back</button><button class="gl-cta grow btn" onClick="{{ place }}" disabled="{{ noPlace }}">Place concept order · {{ total }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div>
+<p class="gl-policy">Shipping is free on every order. Delivery times and returns follow the <a href="https://facelove-cosmetics.com/policies/shipping-policy" target="_blank" rel="noopener">shipping policy</a> and <a href="https://facelove-cosmetics.com/policies/refund-policy" target="_blank" rel="noopener">refund policy</a> of the original store.</p>
+<sc-if value="{{ hasHandoff }}" hint-placeholder-val="{{ false }}"><p class="gl-policy" role="status">{{ handoff }}</p></sc-if>
+<div class="gl-ctas" style="margin-top:20px"><button class="gl-cta ghost" onClick="{{ back }}">Back</button><button class="gl-cta grow btn" onClick="{{ place }}" disabled="{{ noPlace }}">{{ placeTxt }} · {{ total }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div>
 </sc-if>
 </div>
 <aside class="gl-cart-r">
 <div class="gl-sum">
-<span class="mono">Order summary · {{ countN }} products</span>
+<span class="mono">Order summary · {{ countTxt }}</span>
 <div class="gl-sum-lines"><sc-for list="{{ lines }}" as="l" hint-placeholder-count="2"><div><span class="mini"><img src="{{ l.img }}" alt=""><b>{{ l.q }}</b></span><span class="grow">{{ l.name }}<small>{{ l.shade }}</small></span><span class="num">{{ l.total }}</span></div></sc-for></div>
 <div class="gl-sum-rows"><div><span>Subtotal</span><span class="num">{{ sub }}</span></div><sc-if value="{{ hasRoutine }}" hint-placeholder-val="{{ false }}"><div class="ok"><span>Routine −10%</span><span class="num">−{{ rdisc }}</span></div></sc-if><sc-if value="{{ hasCode }}" hint-placeholder-val="{{ false }}"><div class="ok"><span>CONCEPT10</span><span class="num">−{{ cdisc }}</span></div></sc-if><sc-if value="{{ giftOn }}" hint-placeholder-val="{{ false }}"><div class="ok"><span>Gift box and note</span><span class="num">Free</span></div></sc-if><div><span>Shipping</span><span class="num">Free</span></div></div>
 <div class="gl-sum-t"><span class="mono">Total</span><b class="price">{{ total }}</b></div>
@@ -129,7 +132,7 @@
 <div class="qv"><div class="gl-qv-v"><img src="{{ qv.img }}" alt=""></div>
 <div class="gl-qv-b"><span class="mono">{{ qv.cat }}</span><h2 class="gl-h3">{{ qv.name }}</h2><span class="gl-qv-s">{{ qv.sub }}</span><span class="stars"><i>{{ qv.stars }}</i>{{ qv.rev }}</span><div class="gl-rc-pr"><b>{{ qv.price }}</b><s>{{ qv.was }}</s></div>
 <div class="opts"><sc-for list="{{ qv.shades }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" onClick="{{ s.pick }}"><span class="bar" style="background: {{ s.hex }}"></span>{{ s.name }}</button></sc-for></div>
-<div class="gl-ctas" style="margin-top:14px"><button class="gl-cta btn" onClick="{{ qv.add }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-cta ghost" href="product.html" onClick="{{ qv.view }}">Full details</a></div></div></div></div>
+<div class="gl-ctas" style="margin-top:14px"><button class="gl-cta btn" onClick="{{ qv.add }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-cta ghost" href="{{ qv.href }}" onClick="{{ qv.view }}">Full details</a></div></div></div></div>
 </sc-if>
 
 <sc-if value="{{ cmpModal }}" hint-placeholder-val="{{ false }}">
@@ -138,6 +141,7 @@
 <div style="overflow:auto;padding:8px 22px 22px"><div class="cmpg" style="grid-template-columns: 150px repeat({{ cmpN }}, minmax(0,1fr))"><sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="7"><span class="mono">{{ r.k }}</span><sc-for list="{{ r.v }}" as="c" hint-placeholder-count="2"><span>{{ c }}</span></sc-for></sc-for></div></div></div>
 </sc-if>
 
+</main>
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 </div>

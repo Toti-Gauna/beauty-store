@@ -1,5 +1,6 @@
 <div class="fl gl {{ rootCls }}">
 <dc-import name="Header" active="help" hint-size="100%,108px"></dc-import>
+<main id="main" tabindex="-1">
 <section class="wrap gl-ph">
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Help center</b></nav><span class="mono">Help center · about us · contact</span></div>
 <div class="gl-chap"><span>(01) Help</span><span>Answers in plain words</span></div>
@@ -21,9 +22,10 @@
 </div>
 <div class="row gap8 wrapf" style="padding:10px 14px;border-top:1px solid var(--line)"><sc-for list="{{ sugg }}" as="g" hint-placeholder-count="6"><button class="chip" onClick="{{ g.ask }}" style="text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12.5px">{{ g.t }}</button></sc-for></div>
 <form class="row gap8" style="padding:12px 14px;border-top:1px solid var(--line)" onSubmit="{{ send }}"><input class="inp" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Ask about lashes, brows, skin, gifts or orders" aria-label="Message"><button class="btn" type="submit">Send</button></form>
-<p class="mute" style="font-size:11.5px;margin:0;padding:0 14px 12px">Answers come from a fixed list written for this concept: product names, prices and store policies. No medical advice.</p>
+<p class="mute" style="font-size:12px;margin:0;padding:0 14px 12px">Answers come from a fixed list written for this concept: product names, prices and store policies. No medical advice.</p>
 </aside>
 </section>
+</main>
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <div class="concept"><b>■</b> Unofficial concept by Ignacio Gauna · not affiliated with Facelove</div>

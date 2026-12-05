@@ -1,14 +1,15 @@
 <div class="ai">
 <div class="a-g4 ai-kpis">
-<div class="a-p ai-k"><span class="ai-badge live">Live · computed now</span><b>{{ hit }}</b><span>Retrieval hit rate at 3</span><small>{{ nq }} test questions written with the docs</small></div>
-<div class="a-p ai-k"><span class="ai-badge live">Live · computed now</span><b>{{ mrr }}</b><span>Mean reciprocal rank</span><small>1.00 means the right doc ranks first</small></div>
+<div class="a-p ai-k"><span class="ai-badge live">Live · computed now</span><b>{{ hit }}</b><span>Hit@3 · core set</span><small>{{ nq }} questions written with the docs, MRR {{ mrr }}</small></div>
+<div class="a-p ai-k"><span class="ai-badge live">Live · computed now</span><b>{{ hardHit }}</b><span>Hit@3 · paraphrases</span><small>{{ hardN }} questions that avoid the docs' words. Keyword search misses synonyms</small></div>
+<div class="a-p ai-k"><span class="ai-badge live">Live · computed now</span><b>{{ trapOk }}</b><span>Out-of-scope questions refused</span><small>{{ trapN }} traps, from a yacht price to a medical question</small></div>
 <div class="a-p ai-k"><span class="ai-badge live">Live</span><b>{{ ms }}</b><span>Last retrieval time</span><small>BM25 over {{ chunks }} chunks from {{ docs }} docs, in your browser</small></div>
-<div class="a-p ai-k"><span class="ai-badge demo">Demo data</span><b>38%</b><span>Tickets answered without an agent</span><small>How we'd measure: resolved with no human reply, 30 days</small></div>
+</div>
 </div>
 <div class="ai-g">
 <div class="a-p ai-chat">
-<div class="a-ph"><h3>Ask the knowledge base</h3><span class="a-tag">Grounded · cites sources</span></div>
-<div class="ai-msgs" aria-live="polite"><sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2"><div class="{{ m.cls }}"><p>{{ m.text }}</p><sc-if value="{{ m.hasCites }}" hint-placeholder-val="{{ false }}"><div class="ai-cites"><sc-for list="{{ m.cites }}" as="c" hint-placeholder-count="2"><span>[{{ c.n }}] {{ c.title }} · {{ c.src }}</span></sc-for></div></sc-if></div></sc-for></div>
+<div class="a-ph"><h3>Ask the knowledge base</h3><span class="a-tag">Grounded · cites sources</span></div><p class="ai-why">{{ genTxt }}</p>
+<div class="ai-msgs" aria-live="polite"><sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2"><div class="{{ m.cls }}"><sc-if value="{{ m.hasHow }}" hint-placeholder-val="{{ false }}"><span class="ai-how">{{ m.how }}</span></sc-if><p>{{ m.text }}</p><sc-if value="{{ m.hasCites }}" hint-placeholder-val="{{ false }}"><div class="ai-cites"><sc-for list="{{ m.cites }}" as="c" hint-placeholder-count="2"><span>[{{ c.n }}] {{ c.title }} · {{ c.src }}</span></sc-for></div></sc-if></div></sc-for></div>
 <div class="ai-sugg"><sc-for list="{{ sugg }}" as="s" hint-placeholder-count="6"><button onClick="{{ s.go }}">{{ s.t }}</button></sc-for></div>
 <div class="ai-in"><input value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onKey }}" placeholder="Type a customer question…" aria-label="Question"><button class="a-btn pri" onClick="{{ send }}">Ask</button></div>
 <p class="ai-note">Extractive answer built in the browser from the top chunks. In production, Claude writes the reply from these same chunks and cites them; anything not in the knowledge base is escalated, never guessed.</p>
@@ -22,7 +23,7 @@
 <ol class="ai-pipe"><li><b>Index</b> help center, product pages and policies, chunked by section</li><li><b>Retrieve</b> hybrid search (keywords + embeddings), top 8</li><li><b>Rerank</b> to the best 3, drop anything below a score floor</li><li><b>Generate</b> with Claude, citations required, temperature low</li><li><b>Guardrails</b> no medical claims, no invented policy, escalate allergies</li><li><b>Measure</b> eval set from real tickets, deflection, handle time, CSAT</li></ol></div>
 </div>
 </div>
-<div class="a-p"><div class="a-ph"><h3>Retrieval eval · {{ nq }} questions</h3><span class="a-tag">Hit@3 {{ hit }} · MRR {{ mrr }}</span></div>
-<div class="ai-evt"><sc-for list="{{ evRows }}" as="r" hint-placeholder-count="12"><div class="{{ r.cls }}"><span>{{ r.q }}</span><span>{{ r.got }}</span><b>{{ r.rank }}</b></div></sc-for></div>
+<div class="a-p"><div class="a-ph"><h3>Retrieval eval · core, paraphrases and traps</h3><span class="a-tag">Core {{ hit }} · paraphrases {{ hardHit }} · traps {{ trapOk }}</span></div><p class="ai-why">The paraphrase set exists to find failures. Its misses are why production would add embeddings next to BM25 (hybrid search) before trusting answers.</p>
+<div class="ai-evt"><sc-for list="{{ evRows }}" as="r" hint-placeholder-count="24"><div class="{{ r.cls }}"><span>{{ r.q }}</span><span>{{ r.got }}</span><b>{{ r.rank }}</b></div></sc-for></div>
 <p class="ai-note">A small set written alongside the documents, so a perfect score is expected. A real eval set would come from past support tickets.</p></div>
 </div>

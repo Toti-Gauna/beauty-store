@@ -1,19 +1,20 @@
 <div class="fl light" style="background:none;min-height:0">
+<a class="skip" href="#main">Skip to content</a>
 <div class="{{ fixCls }} gl-fix">
 <header class="hd gl-hd">
 <div class="gl-cap">
-<a href="index.html" class="gl-brand" aria-label="facelove home"><span>facelove<i></i></span><sup>concept</sup></a>
+<a href="index.html" class="gl-brand" aria-label="facelove home"><span>facelove<i></i></span></a><a class="gl-concept" href="#concept" title="Unofficial concept by Ignacio Gauna. Not Facelove. Nothing is charged.">concept</a>
 <nav class="nav gl-nav" aria-label="Main">
 <button class="{{ shopCls }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaP }}">Shop<span class="chev"></span></button>
 <button class="nav-sf" onClick="{{ openFinder }}">Shade finder</button>
 <sc-for list="{{ links }}" as="l" hint-placeholder-count="3"><a class="{{ l.cls }}" href="{{ l.href }}" onClick="{{ l.go }}">{{ l.label }}</a></sc-for>
 </nav>
 <div class="gl-hr">
-<button class="gl-chip" onClick="{{ openFinder }}" title="Shade finder"><span class="gl-dots"><sc-for list="{{ chipDots }}" as="d" hint-placeholder-count="3"><i style="background: {{ d }}"></i></sc-for></span><span class="gl-chip-t">{{ chipTxt }}</span></button>
+<sc-if value="{{ hasMatch }}" hint-placeholder-val="{{ false }}"><button class="gl-chip" onClick="{{ openFinder }}" title="Your saved shades"><span class="gl-dots"><sc-for list="{{ chipDots }}" as="d" hint-placeholder-count="3"><i style="background: {{ d }}"></i></sc-for></span><span class="gl-chip-t">{{ chipTxt }}</span></button></sc-if>
 <button class="gl-ib srch" onClick="{{ openSearch }}" aria-label="Search the store"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg></button>
 <button class="gl-ib hide-m" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}" aria-label="Larger text and calmer motion" title="Larger text, calmer motion"><span class="gl-aa">{{ aa }}</span></button>
 <a class="gl-ib hide-m" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg><sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}"><span class="dot">{{ favCount }}</span></sc-if></a>
-<button class="{{ bagCls }}" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><span class="lx-bag-t">Bag</span><span class="lx-bag-n">{{ countN }}</span></button>
+<button class="{{ bagCls }}" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><span class="lx-bag-t">Bag</span><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span class="lx-bag-n">{{ countN }}</span></sc-if></button>
 <button class="ib mburger gl-menu" aria-label="Open menu" onClick="{{ openMenu }}"><i></i></button>
 </div>
 </div>
@@ -35,7 +36,7 @@
 <div style="overflow:auto;padding:18px;display:flex;flex-direction:column;gap:18px">
 <sc-if value="{{ noQ }}" hint-placeholder-val="{{ true }}"><div class="col gap8"><span class="lbl">Popular searches</span><div class="row gap8 wrapf"><sc-for list="{{ popular }}" as="p" hint-placeholder-count="5"><button class="chip" onClick="{{ p.use }}">{{ p.t }}</button></sc-for></div></div>
 <sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}"><div class="col gap8"><span class="lbl">Recent</span><div class="row gap8 wrapf"><sc-for list="{{ recent }}" as="p" hint-placeholder-count="3"><button class="chip" onClick="{{ p.use }}">{{ p.t }}</button></sc-for></div></div></sc-if></sc-if>
-<div class="col gap4"><span class="lbl">{{ resTitle }}</span><sc-for list="{{ results }}" as="r" hint-placeholder-count="4"><a class="{{ r.cls }}" href="product.html" onClick="{{ r.go }}"><img src="{{ r.img }}" alt=""><span><b style="font-weight:600">{{ r.name }}</b><br><span class="mute" style="font-size:13px">{{ r.sub }}</span></span><span class="price" style="font-size:22px">{{ r.price }}</span></a></sc-for><sc-if value="{{ noRes }}" hint-placeholder-val="{{ false }}"><div class="empty">Nothing for “{{ q }}”. Try mascara, brows or foundation.</div></sc-if></div>
+<div class="col gap4"><span class="lbl">{{ resTitle }}</span><sc-for list="{{ results }}" as="r" hint-placeholder-count="4"><a class="{{ r.cls }}" href="{{ r.href }}" onClick="{{ r.go }}"><img src="{{ r.img }}" alt=""><span><b style="font-weight:600">{{ r.name }}</b><br><span class="mute" style="font-size:13px">{{ r.sub }}</span></span><span class="price" style="font-size:22px">{{ r.price }}</span></a></sc-for><sc-if value="{{ noRes }}" hint-placeholder-val="{{ false }}"><div class="empty">Nothing for “{{ q }}”. Try mascara, brows or foundation.</div></sc-if></div>
 </div>
 </div>
 </sc-if>
@@ -45,7 +46,7 @@
 <aside class="sheet" role="dialog" aria-label="Your bag">
 <div class="sheet-h"><span class="h3">Your bag <span class="mono mute" style="font-size:12px">· {{ countTxt }}</span></span><button class="btn line xs" onClick="{{ closeAll }}">Close</button></div>
 <div class="sheet-b">
-<div class="cell" style="padding:12px 14px;margin-bottom:12px"><div class="row between"><span class="lbl">Bag status</span><span class="num" style="font-size:11px">{{ bagPct }}%</span></div><div class="seg" style="margin:10px 0"><sc-for list="{{ bagSeg }}" as="g" hint-placeholder-count="3"><i class="{{ g.cls }}"></i></sc-for></div><div class="row gap8 wrapf"><span class="tag ok">✓ Free shipping</span><span class="{{ routineCls }}">{{ routineTag }}</span></div><p style="margin:8px 0 0;font-size:13.5px">{{ bagMsg }}</p></div>
+<div class="cell" style="padding:12px 14px;margin-bottom:12px"><div class="row between"><span class="lbl">Bag status</span><span class="num" style="font-size:12px">{{ bagPct }}%</span></div><div class="seg" style="margin:10px 0"><sc-for list="{{ bagSeg }}" as="g" hint-placeholder-count="3"><i class="{{ g.cls }}"></i></sc-for></div><div class="row gap8 wrapf"><span class="tag ok">✓ Free shipping</span><span class="{{ routineCls }}">{{ routineTag }}</span></div><p style="margin:8px 0 0;font-size:13.5px">{{ bagMsg }}</p></div>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2"><div class="bag-line"><img src="{{ l.img }}" alt=""><div class="col gap4" style="min-width:0"><b style="font-weight:600;font-size:14.5px">{{ l.name }}</b><span class="mute" style="font-size:12.5px">{{ l.shade }}</span><div class="row gap12" style="margin-top:4px"><div class="step" style="height:36px"><button onClick="{{ l.dec }}" aria-label="One less">−</button><b>{{ l.q }}</b><button onClick="{{ l.inc }}" aria-label="One more">+</button></div><button class="rm" onClick="{{ l.rm }}">Remove</button></div></div><span class="price" style="font-size:20px">{{ l.total }}</span></div></sc-for>
 <sc-if value="{{ bagEmpty }}" hint-placeholder-val="{{ false }}"><div class="empty"><p style="margin:0 0 14px">Your bag is empty.</p><a class="btn sm" href="shop.html">Shop best sellers</a></div></sc-if>
 </div>
@@ -73,7 +74,7 @@
 <a class="{{ bShop }}" href="shop.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Shop</a>
 <button class="mid" onClick="{{ openSearch }}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>Search</button>
 <button onClick="{{ bFinder }}"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"></circle><circle cx="16" cy="12" r="4"></circle></svg>Shades</button>
-<a class="{{ bAcc }}" href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Account</a>
+<button class="bn-bag" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>Bag<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><b class="bn-n">{{ countN }}</b></sc-if></button>
 </nav>
 <dc-import name="ShadeFinder"></dc-import>
 </div>

@@ -1,5 +1,6 @@
 <div class="fl gl lx {{ rootCls }}">
 <dc-import name="Header" active="product" hint-size="100%,96px"></dc-import>
+<main id="main" tabindex="-1">
 
 <section class="wrap gl-ph gl-pdp" style="padding-top:18px">
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="shop.html" onClick="{{ toCat }}">{{ p.cat }}</a><i></i><b>{{ p.name }}</b></nav><span class="mono">{{ p.eyebrow }}</span></div>
@@ -17,7 +18,7 @@
 <div class="gl-buy">
 <div class="gl-buy-h"><h1 class="gl-h2 gl-pname">{{ p.name }}<i class="gl-dot"></i></h1><button class="{{ favCls }}" onClick="{{ toggleFav }}" aria-pressed="{{ favP }}" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
 <p class="gl-lead">{{ p.sub }}</p>
-<sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"><a class="stars gl-rv" href="#reviews"><i>★★★★★</i>{{ p.revTxt }} reviews on the original store</a></sc-if>
+<a class="stars gl-rv" href="#reviews"><sc-if value="{{ hasRating }}" hint-placeholder-val="{{ true }}"><i>★★★★★</i></sc-if>{{ rateTxt }}</a>
 <div class="gl-buy-pr"><b>{{ p.priceTxt }}</b><sc-if value="{{ p.hasWas }}" hint-placeholder-val="{{ true }}"><s>{{ p.wasTxt }}</s><span class="gl-tag">Save {{ p.save }}%</span></sc-if></div>
 <ul class="gl-hl"><sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3"><li>{{ h.t }}</li></sc-for></ul>
 <div class="gl-buy-card">
@@ -78,8 +79,8 @@
 <section class="wrap gl-sec" id="reviews" aria-label="Reviews">
 <div class="gl-chap"><span>(06) Reviews</span><span>On the original store</span></div>
 <div class="gl-revg">
-<div><h2 class="gl-h2">{{ revTitle }} <em>on the original store.</em></h2><p class="gl-lead" style="margin-top:18px">{{ revLead }}</p></div>
-<div class="gl-st light"><div><b class="gl-num">{{ revBig }}</b><span>This product<small>{{ revSub }}</small></span></div><div><b class="gl-num">4,624</b><span>Most reviewed<small>Changing Foundation Stick</small></span></div><a href="help.html"><b>Ask</b><span>Beauty advisor<small>Answers in plain words</small></span></a></div>
+<div><h2 class="gl-h2">Real reviews live <em>on the original store.</em></h2><p class="gl-lead" style="margin-top:18px">Review texts belong to the people who wrote them, so this concept does not copy them or their counts. Read them where they were written.</p><a class="gl-cta" href="{{ storeHref }}" target="_blank" rel="noopener" style="margin-top:22px">Read the reviews on facelove-cosmetics.com<span class="ar"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"></path></svg></span></a></div>
+<div class="gl-st light"><div><b>{{ revBig }}</b><span>Rating<small>{{ revSub }}</small></span></div><a href="{{ storeHref }}" target="_blank" rel="noopener"><b>Shop</b><span>The real product<small>facelove-cosmetics.com</small></span></a><a href="help.html"><b>Ask</b><span>Beauty advisor<small>Answers in plain words</small></span></a></div>
 </div>
 </section>
 
@@ -99,6 +100,7 @@
 <button class="gl-cta btn" style="margin-top:14px" onClick="{{ closeAll }}">Back to the studio<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div></div>
 </sc-if>
 
+</main>
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}"><img class="flyer" src="{{ flyImg }}" alt="" style="left: {{ flyX }}px; top: {{ flyY }}px; transform: scale({{ flyS }})"></sc-if>

@@ -6,13 +6,13 @@
 <div class="gl-ft-form"><input type="email" placeholder="Your email for tips and launches" aria-label="Email" value="{{ email }}" onChange="{{ onEmail }}"><button onClick="{{ sub }}">{{ subTxt }}</button></div>
 <sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><p class="gl-ft-err">That email does not look right.</p></sc-if>
 <p class="mono gl-ft-note">Concept form · nothing is sent</p></div>
-<div><h4 class="mono">Shop</h4><ul><sc-for list="{{ shop }}" as="l" hint-placeholder-count="7"><li><a href="{{ l.h }}" onClick="{{ l.go }}">{{ l.t }}</a></li></sc-for></ul></div>
-<div><h4 class="mono">Help</h4><ul><sc-for list="{{ help }}" as="l" hint-placeholder-count="7"><li><a href="{{ l.h }}">{{ l.t }}</a></li></sc-for></ul></div>
-<div><h4 class="mono">Concept by</h4><ul><li><b>Ignacio Gauna</b></li><li class="gl-ft-sub">Senior AI Fullstack Engineer</li><li><a href="https://www.linkedin.com/in/ignacio-emanuel-gauna" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/Toti-Gauna/beauty-store" target="_blank" rel="noopener">Source on GitHub ↗</a></li><li><a href="ops.html">Ops panel demo</a></li></ul>
+<div><h2 class="mono gl-ft-h">Shop</h2><ul><sc-for list="{{ shop }}" as="l" hint-placeholder-count="7"><li><a href="{{ l.h }}" onClick="{{ l.go }}">{{ l.t }}</a></li></sc-for></ul></div>
+<div><h2 class="mono gl-ft-h">Help</h2><ul><sc-for list="{{ help }}" as="l" hint-placeholder-count="7"><li><a href="{{ l.h }}">{{ l.t }}</a></li></sc-for></ul></div>
+<div><h2 class="mono gl-ft-h">Concept by</h2><ul><li><b>Ignacio Gauna</b></li><li class="gl-ft-sub">Senior AI Fullstack Engineer</li><li><a href="https://www.linkedin.com/in/ignacio-emanuel-gauna" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/Toti-Gauna/beauty-store" target="_blank" rel="noopener">Source on GitHub ↗</a></li><li><a href="ops.html">Ops panel demo</a></li></ul>
 <div class="gl-ft-mk"><label class="mono">Market<select aria-label="Country and currency" onChange="{{ pickMk }}" value="{{ mk }}"><sc-for list="{{ markets }}" as="m" hint-placeholder-count="8"><option value="{{ m.v }}">{{ m.t }}</option></sc-for></select></label></div></div>
 </div>
 <div class="gl-ft-pay mono" aria-label="Payment methods shown on the original store"><sc-for list="{{ pays }}" as="p" hint-placeholder-count="13"><span>{{ p }}</span></sc-for></div>
 </div>
 <div class="ft-word gl-ft-word" aria-hidden="true">facelove<i></i></div>
-<p class="mono gl-ft-legal wrap">Unofficial concept by Ignacio Gauna. Not Facelove's website, not affiliated with or endorsed by Facelove Cosmetics. Prices, review counts and shade names as listed on facelove-cosmetics.com in December 2026. Product images are 3D renders and swatches are illustrations made for this concept. Nothing is charged and no order is real.</p>
+<p class="mono gl-ft-legal wrap" id="concept">Unofficial concept by Ignacio Gauna. Not Facelove's website, not affiliated with or endorsed by Facelove Cosmetics, and nothing is ever charged. Names, prices, handles and official product wording as listed on facelove-cosmetics.com on 5 December 2026; reviews stay on the original store. Product images are 3D renders and swatches are illustrations. Drops, dates, stock and every number in the ops panel are concept or target values.</p>
 </footer>

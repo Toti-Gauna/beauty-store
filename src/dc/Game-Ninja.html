@@ -1,10 +1,11 @@
 <div class="fl night" data-ch="night">
 <dc-import name="Header" active="club" hint-size="100%,108px"></dc-import>
+<main id="main" tabindex="-1">
 <section class="gpage" aria-label="Lash Ninja game">
 <canvas ref="{{ setCv }}" onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerCancel="{{ pUp }}" onPointerLeave="{{ pUp }}" aria-label="Game area. Swipe across pearls, petals, serum drops and products. Avoid the dark clumps."></canvas>
 <div class="g-hud">
 <div class="grp"><span class="g-name">Lash Ninja</span><div class="g-stat"><span>SCORE</span><b>{{ score }}</b></div><div class="g-stat"><span>BEST</span><b>{{ best }}</b></div></div>
-<div class="grp"><div class="lives" aria-label="{{ livesTxt }}"><sc-for list="{{ lives }}" as="l" hint-placeholder-count="3"><i class="{{ l }}"></i></sc-for></div>
+<div class="grp"><div class="lives" role="img" aria-label="{{ livesTxt }}"><sc-for list="{{ lives }}" as="l" hint-placeholder-count="3"><i class="{{ l }}"></i></sc-for></div>
 <div class="ring" aria-label="{{ timeTxt }}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"></circle><circle cx="32" cy="32" r="28" fill="none" stroke="#c9a7ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="{{ ringOff }}"></circle></svg><b>{{ secs }}</b></div></div>
 </div>
 <sc-for list="{{ pops }}" as="p" hint-placeholder-count="0"><div class="pop" style="left: {{ p.x }}px; top: {{ p.y }}px">{{ p.t }}</div></sc-for>
@@ -16,7 +17,7 @@
 <p>Swipe the Everlove wand across pearls, petals, serum drops and products. Three or more in one stroke is a golden combo. Dark clumps cost a life.</p>
 <div class="rules"><span>Pearl +10</span><span>Product +25</span><span>Combo ×3 bonus</span><span>3 lives</span></div>
 <button class="btn gold" onClick="{{ start }}">Play <span class="arr">→</span></button>
-<a class="mono" style="color:#a99bb0;font-size:11px" href="club.html">Back to the club</a>
+<a class="mono" style="color:#a99bb0;font-size:12px" href="club.html">Back to the club</a>
 </div></div>
 </sc-if>
 <sc-if value="{{ ended }}" hint-placeholder-val="{{ false }}">
@@ -30,4 +31,5 @@
 </sc-if>
 <div class="g-foot"><span>One rewarded game per day. No purchase needed to play. Concept rewards only.</span><a href="club.html">Lovepoints club →</a></div>
 </section>
+</main>
 </div>

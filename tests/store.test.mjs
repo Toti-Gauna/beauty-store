@@ -1,0 +1,114 @@
+// End-to-end checks on the built site (run `npm run build` first). Chrome path: CHROME_PATH.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { startSite, open, wait } from './helpers.mjs';
+import { CATALOG } from '../src/data/catalog.js';
+
+let site;
+before(async () => {
+  site = await startSite();
+});
+after(async () => {
+  await site?.close();
+});
+
+test('every product has its own page, title and heading', async () => {
+  const p = await site.page();
+  for (const prod of CATALOG) {
+    await open(p, site.base + 'product-' + prod.id + '.html');
+    assert.equal(await p.title(), prod.name + ' · facelove concept');
+    assert.equal(await p.$eval('.gl-buy h1', e => e.textContent.trim()), prod.name);
+  }
+  await open(p, site.base + 'product.html?p=dream-primer');
+  assert.equal(await p.$eval('.gl-buy h1', e => e.textContent.trim()), 'Dream Skin Primer');
+  const html = readFileSync('dist/product-everlove.html', 'utf8');
+  assert.match(html, /"@type":"Product"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/facelove-cosmetics\.com\/products\//);
+  assert.deepEqual(p.errors, []);
+});
+
+test('an empty bag never reaches the checkout', async () => {
+  const p = await site.page();
+  await open(p, site.base + 'checkout.html');
+  assert.match(p.url(), /cart\.html$/);
+  assert.equal(await p.$('.gl-cart-r'), null, 'no order summary for an empty bag');
+});
+
+test('purchase: three products, routine discount, code, three steps, confirmation', async () => {
+  const p = await site.page();
+  await open(p, site.base + 'index.html');
+  const adds = await p.$$('.gl-best-g .gl-add');
+  for (const i of [0, 1, 3]) {
+    await adds[i].click();
+    await wait(250);
+  }
+  await open(p, site.base + 'cart.html');
+  const total = () => p.$eval('.gl-sum-t .price', e => e.textContent.trim());
+  assert.equal(await total(), '$78.30', 'Everlove + Foundation Stick + Shine & Define, minus 10%');
+  await p.click('.gl-codeq');
+  await wait(200);
+  await p.type('#cpn', 'concept10');
+  await p.click('.gl-code .btn');
+  await wait(300);
+  assert.equal(await total(), '$70.47');
+  await p.click('.gl-sum .gl-cta');
+  await p.waitForSelector('#em', { timeout: 5000 });
+  await p.type('#em', 'ana@example.com');
+  await p.type('#fn', 'Ana');
+  await p.type('#ad', '12 Rose St');
+  await p.type('#cy', 'Austin');
+  await p.type('#zp', '78701');
+  await p.click('.gl-form .gl-cta.block');
+  await wait(300);
+  await p.click('.gl-form .gl-cta.grow');
+  await wait(300);
+  await p.click('.gl-form .gl-terms');
+  await wait(100);
+  await p.click('.gl-form .gl-cta.grow');
+  await wait(600);
+  assert.match(await p.$eval('body', e => e.innerText), /FL-\d{4}/);
+  assert.deepEqual(p.errors, []);
+});
+
+test('ops panel: grouped navigation, drops module and grounded answers in the command bar', async () => {
+  const p = await site.page();
+  await open(p, site.base + 'ops.html');
+  assert.equal(await p.$$eval('.a-ng', e => e.length), 5);
+  await p.evaluate(() =>
+    [...document.querySelectorAll('.a-nav button')].find(b => b.textContent.includes('Drops')).click()
+  );
+  await wait(400);
+  assert.ok(await p.$('.ai-drops'));
+  await p.click('.a-k');
+  await wait(200);
+  await p.type('.a-pal input', 'how long do returns take?');
+  await wait(300);
+  assert.ok(await p.$('.a-pal-ans:not(.no)'), 'answer from the knowledge base');
+  await p.evaluate(() => {
+    const i = document.querySelector('.a-pal input');
+    i.value = '';
+    i.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await p.type('.a-pal input', 'price of a yacht in monaco?');
+  await wait(300);
+  assert.ok(await p.$('.a-pal-ans.no'), 'honest refusal');
+  assert.deepEqual(p.errors, []);
+});
+
+test('accessibility: no critical or serious axe violations on the main pages', async () => {
+  const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+  const p = await site.page();
+  const bad = [];
+  for (const page of ['index', 'shop', 'product-everlove', 'cart', 'gifts', 'account', 'help', 'club', 'ops']) {
+    await open(p, site.base + page + '.html');
+    await p.evaluate(axe);
+    const v = await p.evaluate(async () =>
+      (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations
+        .filter(x => x.impact === 'critical' || x.impact === 'serious')
+        .map(x => x.id + ' x' + x.nodes.length)
+    );
+    if (v.length) bad.push(page + ': ' + v.join(', '));
+  }
+  assert.deepEqual(bad, []);
+});

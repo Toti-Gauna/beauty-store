@@ -37,8 +37,12 @@
 </div>
 <div class="a-g2">
 <div class="a-p"><div class="a-ph"><h3>Render queue</h3><span class="ai-badge demo">Demo data</span></div><div class="ai-queue"><sc-for list="{{ queue }}" as="q" hint-placeholder-count="4"><div class="{{ q.cls }}"><span>{{ q.t }}</span><b>{{ q.st }}</b><small>{{ q.when }}</small></div></sc-for></div></div>
-<div class="a-p"><div class="a-ph"><h3>Impact of the studio</h3><span class="ai-badge demo">Demo data</span></div>
-<div class="ai-mini"><div><b>3.1×</b><span>More ad variations a week</span></div><div><b>2 days → 3 h</b><span>Brief to first cut</span></div><div><b>+0.8 pt</b><span>Hook rate (3 s views)</span></div><div><b>2.4 vs 1.7</b><span>ROAS vs control ads</span></div></div>
+<div class="a-p ai-real"><div class="a-ph"><h3>Real output</h3><span class="ai-badge demo">Made outside this panel</span></div>
+<video src="assets/studio/real-output.mp4" controls playsinline preload="metadata" onLoadedData="{{ vidOk }}" onError="{{ vidErr }}" class="{{ vidCls }}"></video>
+<sc-if value="{{ vidOff }}" hint-placeholder-val="{{ true }}"><p class="ai-why">Not attached yet. A spot made with this exact flow (Claude brief, Higgsfield shots, ElevenLabs voice) goes in public/assets/studio/real-output.mp4 and plays here. The plan above is a dry run; this slot is where the real result is shown, so nobody has to take the plan on trust.</p></sc-if>
+</div>
+<div class="a-p"><div class="a-ph"><h3>What the studio has to prove</h3><span class="ai-badge demo">Targets</span></div>
+<div class="ai-mini"><div><b>3×</b><span>Target: ad variations a week</span></div><div><b>Under 1 day</b><span>Target: brief to first cut</span></div><div><b>+1 pt</b><span>Target: hook rate (3 s views)</span></div><div><b>Above control</b><span>Target: ROAS against old-style ads</span></div></div>
 <p class="ai-note">How we'd measure: a holdout of ads made the old way, same budget and audience for 14 days; hook rate and ROAS from the ad platform, time from the queue log.</p></div>
 </div>
 </div>

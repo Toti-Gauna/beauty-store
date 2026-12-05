@@ -1,10 +1,11 @@
 <div class="fl gl {{ rootCls }}">
 <dc-import name="Header" active="account" hint-size="100%,108px"></dc-import>
+<main id="main" tabindex="-1">
 <section class="wrap gl-ph">
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Your account</b></nav><span class="mono">Demo profile · saved on this device</span></div>
 <div class="gl-chap"><span>(01) Your account</span><span>Orders · rebuy · favorites · gifts</span></div>
 <div class="acc-top" style="margin-top:18px">
-<div><h1 class="gl-h2 xl">Hello, <em>beautiful</em><i class="gl-dot"></i></h1></div>
+<div><h1 class="gl-h2 xl">Welcome <em>back</em><i class="gl-dot"></i></h1></div>
 <a class="mcard" href="club.html"><span class="logo" style="font-size:20px">face<i>love</i><b></b></span><span class="lbl" style="color:var(--ink)">Lovepoints · {{ tier }}</span><span class="price" style="font-size:40px">{{ pts }} pts</span><span class="lbl">{{ toNext }}</span></a>
 </div>
 <div class="cells" style="margin-top:22px"><sc-for list="{{ stats }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="text-align:left"><span class="lbl">{{ c.k }}</span><span class="big">{{ c.v }}</span><span class="mute" style="font-size:13px">{{ c.d }}</span></button></sc-for></div>
@@ -17,7 +18,7 @@
 <div class="cell accent-top">
 <div class="cell-h"><span class="lbl">Order {{ orderNo }}</span><span class="{{ stTag }}">{{ stName }}</span></div>
 <div class="trk">
-<div class="trk-map"><svg viewBox="0 0 840 360" role="img" aria-label="Route from the warehouse to your address"><g stroke="#5b2a5e" stroke-opacity=".08" fill="none"><path d="M0 80 Q200 50 420 100 T840 70"></path><path d="M0 200 Q260 160 480 220 T840 190"></path><path d="M0 300 Q220 270 460 320 T840 280"></path><path d="M160 0 Q130 180 190 360"></path><path d="M440 0 Q480 170 420 360"></path><path d="M700 0 Q660 190 720 360"></path></g><path d="M140 270 C 300 100, 520 330, 700 110" stroke="#5b2a5e" stroke-opacity=".12" stroke-width="10" fill="none" stroke-linecap="round"></path><path d="M140 270 C 300 100, 520 330, 700 110" stroke="#5b2a5e" stroke-width="2.5" fill="none" stroke-dasharray="6 8"></path><rect x="128" y="258" width="24" height="24" fill="#241726"></rect><text x="140" y="312" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#241726" letter-spacing="2">WAREHOUSE</text><rect x="688" y="98" width="24" height="24" fill="#e7b7c4" stroke="#241726" stroke-width="2"></rect><text x="700" y="150" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#241726" letter-spacing="2">YOU</text><circle r="10" fill="#e8d3a0" stroke="#241726" stroke-width="3" cx="{{ dotX }}" cy="{{ dotY }}"></circle></svg></div>
+<div class="trk-map"><svg viewBox="0 0 840 360" role="img" aria-label="Route from the warehouse to your address"><g stroke="#5b2a5e" stroke-opacity=".08" fill="none"><path d="M0 80 Q200 50 420 100 T840 70"></path><path d="M0 200 Q260 160 480 220 T840 190"></path><path d="M0 300 Q220 270 460 320 T840 280"></path><path d="M160 0 Q130 180 190 360"></path><path d="M440 0 Q480 170 420 360"></path><path d="M700 0 Q660 190 720 360"></path></g><path d="M140 270 C 300 100, 520 330, 700 110" stroke="#5b2a5e" stroke-opacity=".12" stroke-width="10" fill="none" stroke-linecap="round"></path><path d="M140 270 C 300 100, 520 330, 700 110" stroke="#5b2a5e" stroke-width="2.5" fill="none" stroke-dasharray="6 8"></path><rect x="128" y="258" width="24" height="24" fill="#241726"></rect><text x="140" y="312" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#241726" letter-spacing="2">WAREHOUSE</text><rect x="688" y="98" width="24" height="24" fill="#e7b7c4" stroke="#241726" stroke-width="2"></rect><text x="700" y="150" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#241726" letter-spacing="2">YOU</text><circle r="10" fill="#c9a7ff" stroke="#241726" stroke-width="3" cx="{{ dotX }}" cy="{{ dotY }}"></circle></svg></div>
 <div class="col gap12" style="padding:18px">
 <div class="tl"><sc-for list="{{ tl }}" as="t" hint-placeholder-count="5"><div class="{{ t.cls }}"><i>{{ t.mark }}</i><span>{{ t.name }}<small>{{ t.sub }}</small></span><span class="t">{{ t.when }}</span></div></sc-for></div>
 <div class="row gap8 wrapf"><button class="btn sm" onClick="{{ advance }}" disabled="{{ atEnd }}">Simulate next scan</button><button class="btn line sm" onClick="{{ resetTrk }}">Reset</button></div>
@@ -38,7 +39,7 @@
 
 <sc-if value="{{ tFavs }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ noFavs }}" hint-placeholder-val="{{ false }}"><div class="empty"><p class="h3" style="margin:0 0 8px">No favorites yet.</p><p style="margin:0 0 16px">Tap the heart on any product to save it here.</p><a class="btn sm" href="shop.html">Browse all products</a></div></sc-if>
-<div class="pgrid g3"><sc-for list="{{ favs }}" as="p" hint-placeholder-count="2"><article class="pc"><div class="cell-h"><span class="lbl">{{ p.cat }}</span><button class="rm-x" onClick="{{ p.rm }}">Remove</button></div><a class="ped" href="product.html" onClick="{{ p.view }}" style="aspect-ratio:1/1;border-bottom:1px solid var(--line)"><img class="p" src="{{ p.img }}" alt="{{ p.name }}"><span class="shelf"></span></a><div class="pb"><span class="nm">{{ p.name }}</span><span class="pr"><span class="price">{{ p.price }}</span></span><button class="btn sm" onClick="{{ p.add }}">+ Add to bag</button></div></article></sc-for></div>
+<div class="pgrid g3"><sc-for list="{{ favs }}" as="p" hint-placeholder-count="2"><article class="pc"><div class="cell-h"><span class="lbl">{{ p.cat }}</span><button class="rm-x" onClick="{{ p.rm }}">Remove</button></div><a class="ped" href="{{ p.href }}" onClick="{{ p.view }}" style="aspect-ratio:1/1;border-bottom:1px solid var(--line)"><img class="p" src="{{ p.img }}" alt="{{ p.name }}"><span class="shelf"></span></a><div class="pb"><span class="nm">{{ p.name }}</span><span class="pr"><span class="price">{{ p.price }}</span></span><button class="btn sm" onClick="{{ p.add }}">+ Add to bag</button></div></article></sc-for></div>
 </sc-if>
 
 <sc-if value="{{ tGift }}" hint-placeholder-val="{{ false }}">
@@ -62,6 +63,7 @@
 </sc-if>
 </div>
 </section>
+</main>
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <div class="concept"><b>■</b> Unofficial concept by Ignacio Gauna · demo profile</div>

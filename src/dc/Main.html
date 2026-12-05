@@ -1,9 +1,9 @@
 <div class="fl gl {{ rootCls }}">
-<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><dc-import name="Loader" on-done="{{ loaded }}" hint-size="100%,100%"></dc-import></sc-if>
 <dc-import name="Header" active="home" hint-size="100%,96px"></dc-import>
+<main id="main" tabindex="-1">
 
 <section class="gl-hero hero" aria-label="Featured">
-<div class="gl-meta wrap"><span class="mono">(01) Makeup for mature skin</span><span class="mono hide-s">Cyber Monday · up to 60% off</span><span class="mono"><i class="gl-pip"></i>Unofficial concept · not Facelove</span></div>
+<div class="gl-meta wrap"><span class="mono">(01) Makeup for mature skin</span><span class="mono hide-s">Holiday sale · up to 60% off</span><span class="mono"><i class="gl-pip"></i>Unofficial concept · not Facelove</span></div>
 <div class="gl-hero-in wrap">
 <h1 class="gl-h1"><span class="ln">Love your</span><span class="ln"><em>face,</em> love</span><span class="ln">yourself<i class="gl-dot"></i></span></h1>
 <div class="gl-mirror" aria-hidden="true">
@@ -14,14 +14,14 @@
 <span class="gl-mirror-shine"></span>
 <div class="gl-mirror-shelf"></div>
 <img class="gl-mp p2" src="assets/img/everlove_0_front.webp" alt="">
-<img class="gl-mp p1" src="assets/img/foundation-stick_1_front.webp" alt="">
+<img class="gl-mp p1" src="assets/img/foundation-stick_1_front.webp" alt="" fetchpriority="high">
 <img class="gl-mp p3" src="assets/img/browgenius_2_front.webp" alt="">
 <span class="gl-pin p1"><i style="background:#ecd0bd"></i><b>Fair / Light</b></span>
 <span class="gl-pin p2"><i style="background:#d2a184"></i><b>Natural / Medium</b></span>
 <span class="gl-pin p3"><i style="background:#9a6646"></i><b>Bronze / Caramel</b></span>
 </div>
 </div>
-<div class="gl-chipcard"><span class="gl-av"><img src="assets/img/everlove_0_front.webp" alt=""></span><span class="gl-av"><img src="assets/img/foundation-stick_1_front.webp" alt=""></span><span class="gl-av"><img src="assets/img/browgenius_2_front.webp" alt=""></span><b class="gl-cycle"><span>Every skin tone</span><span>Smudge-proof volume</span><span>Free shipping</span></b></div>
+<div class="gl-chipcard"><span class="gl-av"><img src="assets/img/everlove_0_front.webp" alt=""></span><span class="gl-av"><img src="assets/img/foundation-stick_1_front.webp" alt=""></span><span class="gl-av"><img src="assets/img/browgenius_2_front.webp" alt=""></span><b class="gl-cycle"><span>Adapts to your skin tone</span><span>No clumps, no irritation</span><span>Free shipping, every order</span></b></div>
 </div>
 </div>
 <div class="gl-hero-f wrap">
@@ -31,38 +31,40 @@
 </div>
 </section>
 
-<div class="gl-mq" aria-hidden="true"><div class="gl-mq-r"><span>Everlove Mascara</span><i></i><em>Smudge-proof volume</em><i></i><span>Foundation Stick</span><i></i><em>Made for mature skin</em><i></i><span>BrowGenius</span><i></i><em>Five brow shades</em><i></i><span>Free shipping</span><i></i><em>Every order</em><i></i><span>Everlove Mascara</span><i></i><em>Smudge-proof volume</em><i></i><span>Foundation Stick</span><i></i><em>Made for mature skin</em><i></i><span>BrowGenius</span><i></i><em>Five brow shades</em><i></i><span>Free shipping</span><i></i><em>Every order</em><i></i></div></div>
-
-<section class="wrap gl-sec gl-idea-sec" aria-label="Our idea">
-<div class="gl-chap"><span>(02) The idea</span><span>Why it works</span></div>
-<p class="gl-idea"><sc-for list="{{ gIdea }}" as="w" hint-placeholder-count="30"><span class="{{ w.cls }}">{{ w.t }} </span></sc-for></p>
+<section class="gl-dark gl-match" id="match" aria-label="Find your shade">
+<div class="wrap gl-sec">
+<div class="gl-chap"><span>(02) Shade finder</span><span>Live in your browser</span></div>
+<div class="gl-match-g">
+<div class="gl-match-l">
+<h2 class="gl-h2">Tell us your skin. <em>Watch it match.</em></h2>
+<p class="gl-lead">Four answers pick a starting shade of the Foundation Stick, BrowGenius and Everlove. Nothing leaves your browser.</p>
+<sc-for list="{{ gQs }}" as="g" hint-placeholder-count="4"><div class="gl-q"><span class="mono">{{ g.label }}</span><div class="gl-opts" role="radiogroup" aria-label="{{ g.label }}"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="5"><button class="{{ o.cls }}" role="radio" aria-checked="{{ o.sel }}" onClick="{{ o.pick }}"><i style="background: {{ o.hex }}"></i>{{ o.name }}</button></sc-for></div></div></sc-for>
+</div>
+<div class="gl-match-r">
+<div class="gl-arm" style="--skin: {{ gArm }}"><sc-for list="{{ gRes }}" as="r" hint-placeholder-count="3"><img src="{{ r.sw }}" alt=""></sc-for><span class="mono">Illustration on your tone</span></div>
+<div class="gl-res"><sc-for list="{{ gRes }}" as="r" hint-placeholder-count="3"><a class="gl-res-i" href="{{ r.href }}" onClick="{{ r.view }}"><img src="{{ r.img }}" alt=""><span><span class="mono">{{ r.k }}</span><b>{{ r.name }}</b><span class="gl-res-s"><i style="background: {{ r.hex }}"></i>{{ r.shade }}</span></span><span class="gl-res-p">{{ r.price }}</span></a></sc-for></div>
+<div class="gl-ctas"><button class="gl-cta glow" onClick="{{ gAddAll }}">Add all three · {{ gResTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><button class="gl-cta ghost" onClick="{{ gSave }}">{{ gSaveTxt }}</button></div>
+<p class="mono gl-fine">A starting point from your answers, not a guarantee · colours vary by screen</p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="wrap gl-sec gl-teasers" aria-label="Limited drops and gifts">
-<a class="gl-teaser dark" href="gifts.html#limited"><span class="mono">Limited drop · Dec 15 · concept</span><b>Holiday Glow Box.<br><em>Three icons, once.</em></b><img src="assets/img/back-to-basics_0_front.webp" alt=""><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
-<a class="gl-teaser glow" href="gifts.html#finder"><span class="mono">Gifts · free box and note</span><b>Who is it for?<br><em>Three taps to a gift.</em></b><img src="assets/img/daily-trio_0_front.webp" alt=""><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
-</section>
-
-<section class="gl-rail-sec" id="best" aria-label="Best sellers">
-<div class="gl-rail-pin">
-<div class="gl-rail-track">
-<div class="gl-rail-intro">
+<section class="wrap gl-sec gl-best" id="best" aria-label="Best sellers"><span id="routine"></span>
+<div class="gl-best-h">
 <div class="gl-chap"><span>(03) Best sellers</span><span>Ten products</span></div>
 <h2 class="gl-h2">Ten products. <em>One</em> routine.</h2>
-<p class="gl-lead">Keep scrolling. Every card is a product from the original store, with its real price and review count.</p>
+<p class="gl-lead">Every card is a product from the original store at its real price. Any three different products take 10% off in the bag.</p>
 <a class="gl-cta ghost" href="shop.html" onClick="{{ shopAll }}">Shop all<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
 </div>
-<sc-for list="{{ gRail }}" as="c" hint-placeholder-count="10"><article class="{{ c.cls }}">
-<div class="gl-rc-h"><a href="product.html" onClick="{{ c.view }}"><b>{{ c.name }}</b><span>{{ c.sub }}</span></a><span class="mono">{{ c.n }}</span></div>
-<a class="gl-rc-v" href="product.html" onClick="{{ c.view }}" aria-label="{{ c.name }}"><img src="{{ c.img }}" alt="{{ c.name }}"></a>
+<div class="gl-best-g"><sc-for list="{{ gRail }}" as="c" hint-placeholder-count="10"><article class="{{ c.cls }}">
+<div class="gl-rc-h"><a href="{{ c.href }}" onClick="{{ c.view }}"><b>{{ c.name }}</b><span>{{ c.sub }}</span></a><span class="mono">{{ c.n }}</span></div>
+<a class="gl-rc-v" href="{{ c.href }}" onClick="{{ c.view }}" aria-label="{{ c.name }}"><img src="{{ c.img }}" alt="{{ c.name }}"></a>
 <div class="gl-rc-f">
 <div><div class="gl-rc-pr"><b>{{ c.price }}</b><s>{{ c.was }}</s><sc-if value="{{ c.hasSave }}" hint-placeholder-val="{{ true }}"><span class="gl-tag">{{ c.save }}</span></sc-if></div><span class="gl-rc-s"><span class="swr"><sc-for list="{{ c.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for></span>{{ c.shadesTxt }} · {{ c.rev }}</span></div>
 <button class="gl-add" onClick="{{ c.add }}" aria-label="Add {{ c.name }} to bag"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
 </div>
-</article></sc-for>
-</div>
-<div class="gl-rail-prog"><i></i></div>
-</div>
+</article></sc-for></div>
 </section>
 
 <section class="wrap gl-sec" aria-label="Shop by concern">
@@ -75,73 +77,37 @@
 <div class="gl-turn-in">
 <span class="gl-turn-word" aria-hidden="true">Everlove</span>
 <div class="gl-turn-top"><span class="gl-turn-k"><i class="gl-turn-dot"></i>Spotlight · turn it with your scroll</span><span class="gl-turn-n"><b class="gl-turn-i">01</b> / 03</span></div>
-<div class="gl-turn-stage"><div class="gl-turn-halo" aria-hidden="true"></div><div class="gl-turn-spr" style="background-image:url(assets/spin/everlove.webp)" role="img" aria-label="Everlove Mascara, rotating as you scroll"></div><span class="gl-turn-deg" aria-hidden="true">000°</span></div>
+<div class="gl-turn-stage"><div class="gl-turn-halo" aria-hidden="true"></div><div class="gl-turn-spr" data-bg="assets/spin/everlove.webp" role="img" aria-label="Everlove Mascara, rotating as you scroll"></div><span class="gl-turn-deg" aria-hidden="true">000°</span></div>
 <div class="gl-turn-copy">
-<article class="gl-turn-c on"><span class="gl-turn-ck">01 · The formula</span><h3>Made for <em>thinner,</em> mature lashes.</h3><p>A lightweight mascara that coats the small corner lashes without making them stiff.</p></article>
-<article class="gl-turn-c"><span class="gl-turn-ck">02 · The ritual</span><h3>Wiggle at the root. <em>Sweep</em> up and out.</h3><p>One coat for every day. A second coat on the outer corners when you want more.</p></article>
-<article class="gl-turn-c"><span class="gl-turn-ck">03 · Three shades</span><h3>Intense Black, Balm Brown, <em>Royal Blue.</em></h3><div class="gl-turn-sw"><sc-for list="{{ turnSw }}" as="w" hint-placeholder-count="3"><figure><img src="{{ w.img }}" alt="" loading="lazy"><figcaption><i style="{{ w.dot }}"></i>{{ w.name }}</figcaption></figure></sc-for></div></article>
+<article class="gl-turn-c on"><span class="gl-turn-ck">01 · The formula</span><h3>For lashes that have <em>changed</em> with age.</h3><p>Lifts and defines thinning lashes. Never stiff or flaky.</p></article>
+<article class="gl-turn-c"><span class="gl-turn-ck">02 · The ritual</span><h3>Wiggle from the base. <em>Build</em> while wet.</h3><p>Use the tip of the brush for lower and corner lashes.</p></article>
+<article class="gl-turn-c"><span class="gl-turn-ck">03 · Shades</span><h3>Intense Black, Balm Brown, <em>Royal Blue.</em></h3><div class="gl-turn-sw"><sc-for list="{{ turnSw }}" as="w" hint-placeholder-count="3"><figure><img src="{{ w.img }}" alt="" loading="lazy"><figcaption><i style="{{ w.dot }}"></i>{{ w.name }}</figcaption></figure></sc-for></div></article>
 </div>
-<div class="gl-turn-buy"><div class="gl-turn-pr"><b>$29</b><s>$60</s><small>559 reviews on the original store</small></div><button class="gl-cta glow" onClick="{{ turnAdd }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-turn-more" href="product.html" onClick="{{ turnPdp }}">See every detail →</a></div>
+<div class="gl-turn-buy"><div class="gl-turn-pr"><b>$29</b><s>$60</s><small>Rated 4.8 on facelove-cosmetics.com</small></div><button class="gl-cta glow" onClick="{{ turnAdd }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-turn-more" href="product-everlove.html" onClick="{{ turnPdp }}">See every detail →</a></div>
 <div class="gl-turn-bar" aria-hidden="true"><i></i></div>
 </div>
 </section>
 
-<section class="wrap gl-sec" id="routine" aria-label="Your routine">
-<div class="gl-chap"><span>(05) Your routine</span><span>Four steps</span></div>
-<h2 class="gl-h2">Prep. Glow. Define. <em>Lift.</em></h2>
-<p class="gl-lead" style="margin-top:18px">Three different products in the bag take 10% off in this concept.</p>
-<div class="gl-steps"><sc-for list="{{ gSteps }}" as="t" hint-placeholder-count="4"><article class="{{ t.cls }}">
-<div class="gl-step-l"><span class="gl-step-n">{{ t.n }}</span><span class="mono">{{ t.k }}</span></div>
-<div class="gl-step-m"><h3>{{ t.name }}</h3><p>{{ t.txt }}</p><div class="gl-chips"><sc-for list="{{ t.chips }}" as="c" hint-placeholder-count="3"><span>{{ c }}</span></sc-for></div>
-<div class="gl-step-a"><button class="gl-cta" onClick="{{ t.add }}">Add · {{ t.price }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-tl" href="product.html" onClick="{{ t.view }}">View product</a></div></div>
-<div class="gl-step-v"><img src="{{ t.img }}" alt="{{ t.name }}"></div>
-</article></sc-for></div>
+<section class="wrap gl-sec gl-teasers" aria-label="Limited drops and gifts">
+<div class="gl-chap" style="grid-column:1/-1"><span>(05) Gifts and drops</span><span>Holiday 2026</span></div>
+<a class="gl-teaser dark" href="gifts.html#limited"><span class="mono">Limited drop · Dec 15 · concept</span><b>Holiday Glow Box.<br><em>Three icons, once.</em></b><img src="assets/img/back-to-basics_0_front.webp" alt=""><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+<a class="gl-teaser glow" href="gifts.html#finder"><span class="mono">Gifts · free box and note</span><b>Who is it for?<br><em>Three taps to a gift.</em></b><img src="assets/img/daily-trio_0_front.webp" alt=""><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
 </section>
 
-<section class="gl-dark gl-match" id="match" aria-label="Find your shade">
+<section class="gl-dark gl-stats" aria-label="Ratings on the original store">
 <div class="wrap gl-sec">
-<div class="gl-chap"><span>(06) Shade finder</span><span>Live in your browser</span></div>
-<div class="gl-match-g">
-<div class="gl-match-l">
-<h2 class="gl-h2">Tell us your skin. <em>Watch it match.</em></h2>
-<p class="gl-lead">Four answers pick a starting shade of the Foundation Stick, BrowGenius and Everlove. Nothing leaves your browser.</p>
-<sc-for list="{{ gQs }}" as="g" hint-placeholder-count="4"><div class="gl-q"><span class="mono">{{ g.label }}</span><div class="gl-opts" role="radiogroup" aria-label="{{ g.label }}"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="5"><button class="{{ o.cls }}" role="radio" aria-checked="{{ o.sel }}" onClick="{{ o.pick }}"><i style="background: {{ o.hex }}"></i>{{ o.name }}</button></sc-for></div></div></sc-for>
-</div>
-<div class="gl-match-r">
-<div class="gl-arm" style="--skin: {{ gArm }}"><sc-for list="{{ gRes }}" as="r" hint-placeholder-count="3"><img src="{{ r.sw }}" alt=""></sc-for><span class="mono">Illustration on your tone</span></div>
-<div class="gl-res"><sc-for list="{{ gRes }}" as="r" hint-placeholder-count="3"><a class="gl-res-i" href="product.html" onClick="{{ r.view }}"><img src="{{ r.img }}" alt=""><span><span class="mono">{{ r.k }}</span><b>{{ r.name }}</b><span class="gl-res-s"><i style="background: {{ r.hex }}"></i>{{ r.shade }}</span></span><span class="gl-res-p">{{ r.price }}</span></a></sc-for></div>
-<div class="gl-ctas"><button class="gl-cta glow" onClick="{{ gAddAll }}">Add all three · {{ gResTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><button class="gl-cta ghost" onClick="{{ gSave }}">{{ gSaveTxt }}</button></div>
-<p class="mono gl-fine">A starting point from your answers, not a guarantee · colours vary by screen</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="gl-dark gl-stats" aria-label="Reviews on the original store">
-<div class="wrap gl-sec">
-<div class="gl-chap"><span>(07) Loved on the original store</span><span>Review counts</span></div>
+<div class="gl-chap"><span>(06) Loved on the original store</span><span>Ratings, 5 Dec 2026</span></div>
 <div class="gl-stats-g">
-<div class="gl-stats-v"><div class="gl-ring"></div><div class="spinbox"><dc-import name="Spin" src="assets/spin/foundation-stick.webp" auto="{{ true }}" label="Changing Foundation Stick, 360 degree view. Drag to turn." hint-size="100%,100%"></dc-import></div><span class="mono gl-capt">Drag to turn · concept render</span></div>
+<div class="gl-stats-v"><div class="gl-ring"></div><div class="spinbox"><dc-import name="Spin" src="assets/spin/foundation-stick.webp" lazy="{{ true }}" auto="{{ true }}" label="Changing Foundation Stick, 360 degree view. Drag to turn." hint-size="100%,100%"></dc-import></div><span class="mono gl-capt">Drag to turn · concept render</span></div>
 <div class="gl-stats-r"><h2 class="gl-h2">Closer than <em>you think.</em></h2>
-<div class="gl-st"><sc-for list="{{ gStats }}" as="x" hint-placeholder-count="4"><a href="product.html" onClick="{{ x.go }}"><b class="gl-num">{{ x.n }}</b><span>{{ x.name }}<small>reviews</small></span></a></sc-for><div><b>Free</b><span>Shipping<small>on every order</small></span></div></div>
+<div class="gl-st"><sc-for list="{{ gStats }}" as="x" hint-placeholder-count="4"><a href="{{ x.href }}" onClick="{{ x.go }}"><b>{{ x.n }}</b><span>{{ x.name }}<small>{{ x.s }}</small></span></a></sc-for><div><b>Free</b><span>Shipping<small>on every order</small></span></div></div>
 <p class="mono gl-fine">Counts as listed on facelove-cosmetics.com, December 2026. The review texts stay with their writers.</p></div>
 </div>
 </div>
 </section>
 
-<section class="gl-kin" aria-hidden="true"><div class="gl-kin-r"><sc-for list="{{ gKin }}" as="k" hint-placeholder-count="10"><span class="{{ k.cls }}">{{ k.t }}</span></sc-for></div><div class="gl-kin-r r2"><sc-for list="{{ gKin }}" as="k" hint-placeholder-count="10"><span class="{{ k.cls }}">{{ k.t }}</span></sc-for></div></section>
-
-<section class="gl-glowband" aria-label="Club and games">
-<div class="wrap gl-sec">
-<div class="gl-chap"><span>(08) Facelove club · concept</span><span>Play and save</span></div>
-<h2 class="gl-h2 xl">Play. Glow.<br>Get <em>rewarded.</em></h2>
-<div class="gl-ticks"><span>Lovepoints on every order</span><span>Five short games</span><span>Advent calendar</span><span>Medals for real scores</span></div>
-<div class="gl-glow-f"><p>Flip the cards and find three of a kind, like the pop-up on the real store. All values are concept values.</p><div class="gl-ctas"><a class="gl-cta" href="play-match.html">Play Match the Glow<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a><a class="gl-cta ghost" href="club.html">Open the club</a></div></div>
-</div>
-</section>
-
 <section class="wrap gl-sec gl-story" id="story" aria-label="Our story">
-<div class="gl-chap"><span>(09) Our story</span><span>facce + love</span></div>
+<div class="gl-chap"><span>(07) Our story</span><span>facce + love</span></div>
 <div class="gl-story-g">
 <h2 class="gl-h2">Beauty has no <em>expiration date.</em></h2>
 <div><p class="gl-lead">The name joins facce, Italian for faces, with love. Facelove makes makeup for mature skin, lashes and eyes: comfortable to wear, easy to use, and made to bring out natural beauty rather than chase youth.</p>
@@ -149,6 +115,7 @@
 </div>
 </section>
 
+</main>
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}"><img class="flyer" src="{{ flyImg }}" alt="" style="left: {{ flyX }}px; top: {{ flyY }}px; transform: scale({{ flyS }})"></sc-if>

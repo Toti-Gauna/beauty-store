@@ -15,7 +15,6 @@ import { h, render } from 'preact';
 import './dc/ShadeFinder.js';
 import './dc/Header.js';
 import './dc/Footer.js';
-import './dc/Loader.js';
 import './dc/Spin.js';
 import './dc/Silk.js';
 import './dc/Orb.js';

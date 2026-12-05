@@ -8,10 +8,17 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:data": "node --test tests/data.test.mjs",
+    "format": "prettier --write \"src/**/*.{js,ts,css}\" \"tests/**/*.mjs\" \"server/**/*.js\" vite.config.ts",
+    "check": "prettier --check \"src/**/*.{js,ts,css}\" \"tests/**/*.mjs\" \"server/**/*.js\" vite.config.ts && tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "axe-core": "^4.14.1",
+    "prettier": "^3.10.2",
+    "puppeteer-core": "^25.19.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   },
