@@ -4,6 +4,9 @@ import './styles/components.css';
 import './styles/motion.css';
 import './styles/refine.css';
 import './styles/atelier.css';
+import './styles/glow.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource-variable/inter-tight/wght.css';
@@ -14,6 +17,7 @@ import './dc/Footer.js';
 import './dc/Loader.js';
 import './dc/Spin.js';
 import './dc/Silk.js';
+import './dc/Orb.js';
 import { startMotion } from './motion';
 
 const pages: Record<string, () => Promise<{ default: any }>> = {

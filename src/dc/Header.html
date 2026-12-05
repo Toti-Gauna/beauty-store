@@ -1,32 +1,24 @@
 <div class="fl light" style="background:none;min-height:0">
-<div class="{{ fixCls }}">
-<div class="lx-bar" role="region" aria-label="Store notices">
-<button class="lx-bar-a" onClick="{{ msgPrev }}" aria-label="Previous notice"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg></button>
-<p class="lx-bar-m" aria-live="polite"><span class="{{ msgCls }}">{{ msg.t }}<sc-if value="{{ msg.finder }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openFinder }}">Find your shade</button></sc-if><sc-if value="{{ msg.shop }}" hint-placeholder-val="{{ false }}"><a href="shop.html" onClick="{{ shopAll }}">Shop now</a></sc-if></span></p>
-<button class="lx-bar-a" onClick="{{ msgNext }}" aria-label="Next notice"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></svg></button>
-<span class="lx-bar-r">Unofficial concept · <button onClick="{{ reset }}">Reset demo</button></span>
-</div>
-<header class="hd lx-hd">
-<div class="wrap lx-hd-in">
-<div class="lx-hd-l">
-<button class="ib mburger" aria-label="Open menu" onClick="{{ openMenu }}"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"></path></svg></button>
-<nav class="nav lx-nav" aria-label="Main">
+<div class="{{ fixCls }} gl-fix">
+<header class="hd gl-hd">
+<div class="gl-cap">
+<a href="index.html" class="gl-brand" aria-label="facelove home"><span>facelove<i></i></span><sup>concept</sup></a>
+<nav class="nav gl-nav" aria-label="Main">
 <button class="{{ shopCls }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaP }}">Shop<span class="chev"></span></button>
-<button class="nav-sf" onClick="{{ openFinder }}">{{ finderTxt }}</button>
+<button class="nav-sf" onClick="{{ openFinder }}">Shade finder</button>
 <sc-for list="{{ links }}" as="l" hint-placeholder-count="3"><a class="{{ l.cls }}" href="{{ l.href }}" onClick="{{ l.go }}">{{ l.label }}</a></sc-for>
 </nav>
-</div>
-<a href="index.html" class="logo lx-logo" aria-label="facelove home">face<i>love</i><b></b></a>
-<div class="lx-hd-r">
-<button class="lx-srch srch" onClick="{{ openSearch }}" aria-label="Search the store"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><span>Search</span></button>
-<button class="ib lx-aa hide-m" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}" aria-label="Larger text and calmer motion" title="Larger text, calmer motion">{{ aa }}</button>
-<a class="ib hide-m" href="account.html" onClick="{{ goFavs }}" aria-label="Favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}"><span class="dot">{{ favCount }}</span></sc-if></a>
-<a class="ib hide-m" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<div class="gl-hr">
+<button class="gl-chip" onClick="{{ openFinder }}" title="Shade finder"><span class="gl-dots"><sc-for list="{{ chipDots }}" as="d" hint-placeholder-count="3"><i style="background: {{ d }}"></i></sc-for></span><span class="gl-chip-t">{{ chipTxt }}</span></button>
+<button class="gl-ib srch" onClick="{{ openSearch }}" aria-label="Search the store"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg></button>
+<button class="gl-ib hide-m" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}" aria-label="Larger text and calmer motion" title="Larger text, calmer motion"><span class="gl-aa">{{ aa }}</span></button>
+<a class="gl-ib hide-m" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg><sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}"><span class="dot">{{ favCount }}</span></sc-if></a>
 <button class="{{ bagCls }}" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><span class="lx-bag-t">Bag</span><span class="lx-bag-n">{{ countN }}</span></button>
+<button class="ib mburger gl-menu" aria-label="Open menu" onClick="{{ openMenu }}"><i></i></button>
 </div>
 </div>
 <sc-if value="{{ mega }}" hint-placeholder-val="{{ false }}">
-<div class="mega lx-mega" role="region" aria-label="Shop menu"><div class="wrap lx-mega-in">
+<div class="mega gl-mega" role="region" aria-label="Shop menu"><div class="gl-mega-in">
 <div class="lx-mcol"><span class="lbl">Shop by concern</span><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="lx-mi" href="shop.html" onClick="{{ c.go }}"><span>{{ c.name }}</span><small>{{ c.sub }}</small></a></sc-for><button class="lx-tlink" onClick="{{ openFinder }}">Find your shade <span class="arr">→</span></button></div>
 <sc-for list="{{ megaCols }}" as="c" hint-placeholder-count="3"><div class="lx-mcol"><span class="lbl">{{ c.title }}</span><sc-for list="{{ c.items }}" as="m" hint-placeholder-count="4"><a class="lx-mi" href="{{ m.href }}" onClick="{{ m.go }}"><span>{{ m.name }}</span><small>{{ m.sub }}</small></a></sc-for><a class="lx-tlink" href="shop.html" onClick="{{ c.all }}">Shop all {{ c.title }} <span class="arr">→</span></a></div></sc-for>
 <a class="lx-mfeat" href="shop.html" onClick="{{ shopAll }}"><span class="lx-mfeat-v"><img src="assets/img/back-to-basics_0_front.webp" alt=""></span><span class="lbl">Cyber Monday</span><span class="lx-mfeat-t">Up to <em>60% off</em></span><span class="lx-mfeat-s">Bundles and best sellers, free shipping on every order.</span></a>

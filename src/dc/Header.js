@@ -16,6 +16,7 @@ class Component extends DCLogic {
   }
   read(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   componentDidMount() {
+    this.onMatch = () => this.forceUpdate(); window.addEventListener('fl:match', this.onMatch);
     this.onCart = () => { this.setState({ cart: this.read('fl3_cart', []), bump: true }); clearTimeout(this.bt); this.bt = setTimeout(() => this.setState({ bump: false }), 600); };
     this.onFav = () => this.setState({ favs: this.read('fl3_favs', []) });
     this.onOpen = e => { const d = e && e.detail; if (d === 'bag') this.setState({ bag: true, mega: false, search: false }); if (d === 'search') this.setState({ search: true, q: '' }); };
@@ -53,6 +54,8 @@ class Component extends DCLogic {
       msg: { t: msgCur.t, finder: !!msgCur.finder, shop: !!msgCur.shop }, msgCls: 'lx-msg k' + (s.mi % 2),
       msgPrev: () => { clearInterval(this.mt); this.setState({ mi: (s.mi + MSG.length - 1) % MSG.length }); }, msgNext: () => { clearInterval(this.mt); this.setState({ mi: (s.mi + 1) % MSG.length }); },
       countN: String(count),
+      chipDots: (() => { const m = this.read('fl3_match', null), FS = ['#ecd0bd', '#d2a184', '#9a6646'], BG = ['#c7a47a', '#8c6649', '#4e3427', '#7c7a7e', '#1c1a1d'], EV = ['#18141a', '#5a3a2c', '#24357a']; return m ? [FS[m['foundation-stick']] || FS[1], BG[m.browgenius] || BG[1], EV[m.everlove] || EV[0]] : ['#ecd0bd', '#d2a184', '#9a6646']; })(),
+      chipTxt: this.read('fl3_match', null) ? 'Your shades' : 'Find your shade',
       fixCls: 'hfix' + (s.up ? ' up' : ''), tick,
       reset: () => { ['fl3_cart', 'fl3_favs', 'fl3_club', 'fl3_lastorder', 'fl3_recent', 'fl3_best_ninja', 'fl3_best_match', 'fl3_best_scratch', 'fl3_best_lift', 'fl3_best_drop'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); this.saveCart([]); this.setState({ favs: [], recent: [], menu: false }); window.dispatchEvent(new CustomEvent('fl:favs')); },
       shopCls: (a === 'shop' || a === 'product' ? 'on' : '') + (s.mega ? ' open' : ''), megaP: s.mega ? 'true' : 'false', mega: s.mega,

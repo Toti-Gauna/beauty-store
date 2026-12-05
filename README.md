@@ -4,10 +4,9 @@
 
 Live: https://toti-gauna.github.io/beauty-store/
 
-A full storefront reimagined for [facelove-cosmetics.com](https://facelove-cosmetics.com): the structure and copy of the original store
-(Cyber Monday offer, "Save %" products with review counts, our story, newsletter, mission) in an editorial "atelier" art direction:
-porcelain and ink with an aubergine accent, Instrument Serif display type over Inter Tight, tonal product tiles, textured swatches
-and a WebGL silk hero.
+A full storefront reimagined for [facelove-cosmetics.com](https://facelove-cosmetics.com), told in the same design language as my
+[Glofy concept](https://github.com/Toti-Gauna/Glofy-demo): paper, ink and a lilac glow, a floating capsule header, heavy display type with
+serif italics, chaptered sections, a pinned product rail, stacked routine steps and live demos that run in the browser.
 
 Prices, review counts and shade names are the ones listed on the original store in December 2026. Product images are 3D renders made for this concept.
 
@@ -26,10 +25,12 @@ Prices, review counts and shade names are the ones listed on the original store 
 
 ## Art direction
 
-- **Palette**: porcelain `#f4efe9`, ink `#1e1719`, aubergine `#4a2346`, four tonal tiles (oat, blush, mist, sand) that sit behind the lilac packaging.
-- **Type**: Instrument Serif for display and prices, Inter Tight for everything you read, both self-hosted with Fontsource.
-- **Swatches**: `scripts/make-swatches.py` renders a cream swipe or a pencil/mascara stroke for every shade (numpy + Pillow: noise-displaced edges, drag striations, a height map lit for gloss). They are illustrations of the shade colours and are labelled as such.
-- **Layout**: centred-logo header with a rotating notice bar, edge-to-edge hero, product cards with quick add, split feature sections, a five-skin-tone shade band, a dark club band and a footer that ends in the wordmark.
+- **Palette**: paper `#f3f0ec`, ink `#151217`, slate `#2b2430` and a lilac glow `#c9a7ff` that echoes the packaging.
+- **Type**: Inter Tight 800 for display, Instrument Serif italics for the accents, JetBrains Mono for chapter labels. All self-hosted with Fontsource.
+- **Home**: a hero over a turning sphere of dots in five skin tones (`Orb`, canvas), a ticker band, a statement that lights up word by word,
+  a pinned horizontal rail of all ten products, a concern list with a pointer preview, four stacked routine steps, a live shade match,
+  review counts over a 360° render, kinetic product words, a glow club band and the story.
+- **Swatches**: `scripts/make-swatches.py` renders a cream swipe or a pencil/mascara stroke for every shade (numpy + Pillow). They are illustrations of the shade colours and are labelled as such.
 
 ## Shade finder
 
