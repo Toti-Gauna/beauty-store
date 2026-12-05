@@ -256,6 +256,18 @@ function tickerSpeed() {
 
 /* ---------- Glow home: pinned rail, lit words, stacked steps, list preview, kinetic rows ---------- */
 function glow() {
+  // a warm light follows the cursor on dark sections
+  if (fine) document.querySelectorAll<HTMLElement>('.gl-dark, .gl-limited').forEach(sec => {
+    sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(); sec.style.setProperty('--lx', (e.clientX - r.left) + 'px'); sec.style.setProperty('--ly', (e.clientY - r.top) + 'px'); sec.style.setProperty('--lo', '1'); });
+    sec.addEventListener('pointerleave', () => sec.style.setProperty('--lo', '0'));
+  });
+  // the mirror tilts a little toward the pointer
+  const mir = document.querySelector<HTMLElement>('.gl-mirror-frame');
+  if (mir && fine) {
+    const rx = gsap.quickTo(mir, 'rotationX', { duration: 1, ease: 'power3' }), ry = gsap.quickTo(mir, 'rotationY', { duration: 1, ease: 'power3' });
+    gsap.set(mir, { transformPerspective: 1200 });
+    addEventListener('pointermove', e => { ry((e.clientX / innerWidth - .5) * 8); rx(-(e.clientY / innerHeight - .5) * 6); }, { passive: true });
+  }
   const desk = matchMedia('(min-width: 861px)').matches;
   // pinned horizontal product rail
   const sec = document.querySelector<HTMLElement>('.gl-rail-sec'), track = sec?.querySelector<HTMLElement>('.gl-rail-track'), bar = sec?.querySelector<HTMLElement>('.gl-rail-prog i');

@@ -61,7 +61,10 @@ class Component extends DCLogic {
     const skin = tint ? mix(base, tint, 0.12) : base;
     const words = 'Beauty doesn\'t come with an expiration date. We make makeup for lashes, skin and brows that have changed: | easy to use | and made to bring out natural beauty, at every age.'.split(' ');
     let hi = false; const idea = []; words.forEach(w => { if (w === '|') { hi = !hi; return; } idea.push({ t: w, cls: 'w' + (hi ? ' hi' : '') + (/expiration|date\./.test(w) ? ' s' : '') }); });
+    const bulbs = []; { const W = 1, H = 4 / 3, r = .455, cx = .5, cy = .5, n = 11; for (let i = 0; i < n; i++) { const t = Math.PI - i * Math.PI / (n - 1); bulbs.push([cx + r * Math.cos(t), cy - r * Math.sin(t)]); } [.66, .82, .98, 1.14].forEach(y => { bulbs.unshift([cx - r, y]); bulbs.push([cx + r, y]); }); }
+    const gBulbs = bulbs.map((b, i) => ({ st: 'left:' + (b[0] * 100).toFixed(2) + '%;top:' + (b[1] / (4 / 3) * 100).toFixed(2) + '%;animation-delay:' + (0.9 + i * 0.07).toFixed(2) + 's,' + (2.4 + (i % 5) * 0.37).toFixed(2) + 's' }));
     return {
+      gBulbs,
       gRail: rail, gRows: rows, gSteps: steps, gIdea: idea,
       gQs: [grp('s', SK, 'Skin tone'), grp('u', UN, 'Undertone'), grp('h', HA, 'Hair colour'), grp('l', LA, 'Lash look')],
       gRes: res, gArm: skin, gResTotal: money(by['foundation-stick'].price + by.browgenius.price + by.everlove.price),

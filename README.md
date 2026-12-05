@@ -26,6 +26,8 @@ Prices, review counts and shade names are the ones listed on the original store 
 
 ## Art direction
 
+- **Signature (Vanity layer, `src/styles/vanity.css`)**: an arched vanity mirror with warm bulbs that switch on one by one, pearlescent shimmer on the serif italics and buttons, glass reflections under the products, arched mirror windows inside every card and on the product stage, a warm light that follows the cursor across dark sections, and a fine film grain.
+
 - **Palette**: paper `#f3f0ec`, ink `#151217`, slate `#2b2430` and a lilac glow `#c9a7ff` that echoes the packaging.
 - **Type**: Inter Tight 800 for display, Instrument Serif italics for the accents, JetBrains Mono for chapter labels. All self-hosted with Fontsource.
 - **Home**: a hero over a turning sphere of dots in five skin tones (`Orb`, canvas), a ticker band, a statement that lights up word by word,

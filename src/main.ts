@@ -5,6 +5,7 @@ import './styles/motion.css';
 import './styles/refine.css';
 import './styles/atelier.css';
 import './styles/glow.css';
+import './styles/vanity.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/instrument-serif/latin-400.css';
