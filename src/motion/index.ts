@@ -68,8 +68,8 @@ function curtainIn() {
   gsap.set(bars, { scaleY: 1, transformOrigin: '50% 100%' });
   gsap.set(c, { autoAlpha: 1 });
   gsap.timeline({ delay: 0.05 })
-    .to(c.querySelector('.pt-l'), { autoAlpha: 0, y: -16, duration: 0.3 })
-    .to(bars, { scaleY: 0, duration: 0.7, ease: 'expo.inOut', stagger: 0.06 }, 0.1)
+    .to(c.querySelector('.pt-l'), { autoAlpha: 0, y: -12, duration: 0.18 })
+    .to(bars, { scaleY: 0, duration: 0.42, ease: 'expo.inOut', stagger: 0.03 }, 0.04)
     .set(c, { autoAlpha: 0 });
 }
 function links() {
@@ -93,8 +93,7 @@ function links() {
     gsap.set(c, { autoAlpha: 1 });
     gsap.set(c.querySelector('.pt-l'), { autoAlpha: 0, y: 16 });
     gsap.timeline({ onComplete: () => { location.href = url.href; } })
-      .fromTo(bars, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.55, ease: 'expo.inOut', stagger: 0.05 })
-      .to(c.querySelector('.pt-l'), { autoAlpha: 1, y: 0, duration: 0.25 }, '-=0.15');
+      .fromTo(bars, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.32, ease: 'expo.in', stagger: 0.025 });
   });
   window.addEventListener('pageshow', e => { if ((e as PageTransitionEvent).persisted) gsap.set('.pt', { autoAlpha: 0 }); });
 }
@@ -161,7 +160,7 @@ function tilt(el: HTMLElement) {
   const rx = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3' });
   const ry = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3' });
   gsap.set(el, { transformPerspective: 1000 });
-  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 6); rx(-((e.clientY - r.top) / r.height - 0.5) * 6); });
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 3); rx(-((e.clientY - r.top) / r.height - 0.5) * 3); });
   el.addEventListener('pointerleave', () => { rx(0); ry(0); });
 }
 
@@ -224,16 +223,16 @@ function cursor() {
   document.addEventListener('pointerleave', () => c.classList.remove('on'));
 }
 function magnets() {
-  const sel = '.btn, .bagb, .ib, .fav, .up-add';
+  const sel = '.bagb, .ib, .up-add';
   document.addEventListener('pointermove', e => {
     const el = (e.target as HTMLElement).closest?.(sel) as HTMLElement | null;
     if (!el || el.closest('.sheet, .modal, .a-drawer')) return;
     const r = el.getBoundingClientRect();
-    gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.28, duration: 0.4, ease: 'power3.out' });
+    gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.12, y: (e.clientY - r.top - r.height / 2) * 0.16, duration: 0.4, ease: 'power3.out' });
   }, { passive: true });
   document.addEventListener('pointerout', e => {
     const el = (e.target as HTMLElement).closest?.(sel) as HTMLElement | null;
-    if (el && !el.contains(e.relatedTarget as Node)) gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.45)' });
+    if (el && !el.contains(e.relatedTarget as Node)) gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'power3.out' });
   });
 }
 function tickerSpeed() {

@@ -15,14 +15,18 @@ Prices, review counts and shade names are the ones listed on the original store 
 
 | Page | What it shows |
 | --- | --- |
-| `index.html` | Cyber Monday loader, hero carousel with 360° products, featured offers, best sellers, kinetic type band, new launch, collections, routine builder, story, reviews, club band, newsletter, mission |
+| `index.html` | Cyber Monday loader, hero with 360° products (user-controlled, no autoplay), shop by concern, featured offers, best sellers, shade finder promo, kinetic type band, new launch, collections, routine builder, story, reviews, club band, newsletter, mission |
 | `shop.html` | All products with the original store's nine sort orders, filters, compare (up to 3) and quick view |
-| `product.html` | 360° viewer, shade picker, payment rows, accordions, an illustrated try-on studio with a before/after split |
+| `product.html` | 360° viewer, shade picker that opens on your shade finder match, highlights, every shade painted on five skin tones (illustration), accordions, an illustrated try-on studio with a before/after split |
 | `cart.html`, `checkout.html` | Bag page with routine discount, concept coupon `CONCEPT10`, three-step checkout that never asks for card data, confirmation with tracking |
 | `account.html` | Order tracking with route map, rebuy reminders, favorites, gift studio, preferences |
 | `help.html` | Help center FAQ and a beauty advisor that answers from a fixed, honest list |
 | `club.html` + five `play-*.html` games | Lovepoints club, advent calendar, medals unlocked by real scores, Lash Ninja, Match the Glow, Scratch & Glow, Lash Lift, Shade Drop |
 | `ops.html` | Ops panel with demo data: to-do list by urgency, KPIs, orders, stock cover, segments, campaign builder with live pop-up preview, review moderation, support inbox with drafted replies, 34 job heartbeats, dead-letter queue, roles and audit log |
+
+## Shade finder
+
+Four questions (skin tone, undertone, hair colour, lash look) suggest a starting shade of Changing Foundation Stick, BrowGenius and Everlove. The match is saved on the device and carried into every product page and the try-on studio. It is a starting point from the shade names, not a colour-science match, and the UI says so.
 
 ## Motion
 

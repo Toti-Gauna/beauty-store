@@ -23,7 +23,7 @@ class Component extends DCLogic {
     const k = Date.now() + Math.random(); this.setState(s => ({ toasts: s.toasts.concat([{ k, img: p[2], title: 'Back in your bag', sub: p[0] + ' · ' + shade }]) })); setTimeout(() => this.setState(s => ({ toasts: s.toasts.filter(t => t.k !== k) })), 2400);
   }
   renderVals() {
-    const s = this.state, money = v => '$' + Number(v).toFixed(2);
+    const s = this.state, money = (v => '$' + (Math.round(Number(v) * 100) % 100 ? Number(v).toFixed(2) : String(Math.round(Number(v)))));
     const names = ['Order placed', 'Packed', 'Shipped', 'Out for delivery', 'Delivered'], when = ['Dec 2 · 10:14', 'Dec 2 · 17:40', 'Dec 3 · 09:05', 'Dec 4 · 08:30', 'Dec 4 · est.'];
     const bx = (t, a, b, c, d) => Math.pow(1 - t, 3) * a + 3 * Math.pow(1 - t, 2) * t * b + 3 * (1 - t) * t * t * c + t * t * t * d, k = s.step / 4;
     const lines = s.last && Array.isArray(s.last.lines) && s.last.lines.length ? s.last.lines.filter(l => this.P[l.id]) : [{ id: 'everlove', shade: 'Intense Black', q: 1 }, { id: 'browgenius', shade: 'Dark Brown', q: 1 }];

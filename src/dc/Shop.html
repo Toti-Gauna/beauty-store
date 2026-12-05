@@ -48,17 +48,19 @@
 <div class="ups"><sc-for list="{{ ups }}" as="u" hint-placeholder-count="5"><div class="up"><div class="ped" style="aspect-ratio:1/1"><img class="p" src="{{ u.img }}" alt="" style="height:78%;margin-top:8%"><button class="up-add" onClick="{{ u.add }}" aria-label="{{ u.aria }}">+</button></div><b style="font-size:14px;font-weight:600">{{ u.name }}</b><span class="mute" style="font-size:13px">{{ u.price }}</span></div></sc-for></div>
 </div>
 <div class="col gap12 cart-side">
-<div class="cell night-card"><span class="spark">✦</span><div><b>You have a Try your luck play.</b><span>Win before you pay and the reward goes on this order. Concept.</span></div><a class="btn gold sm" href="play-match.html">Play</a></div>
-<div class="cell" style="padding:16px"><div class="fld"><label for="cpn">Have a code?</label><div class="row gap8"><input id="cpn" class="inp" value="{{ code }}" onChange="{{ setCode }}" placeholder="CONCEPT10" style="text-transform:uppercase"><button class="btn line" onClick="{{ apply }}">Apply</button></div><span class="{{ codeMsgCls }}">{{ codeMsg }}</span></div></div>
 <div class="cell accent-top" style="padding:20px">
 <div class="sum"><div><span class="mute">Subtotal ({{ countN }} products)</span><span class="num">{{ sub }}</span></div>
 <sc-if value="{{ hasRoutine }}" hint-placeholder-val="{{ false }}"><div style="color:var(--ok)"><span>Routine −10% · concept</span><span class="num">−{{ rdisc }}</span></div></sc-if>
 <sc-if value="{{ hasCode }}" hint-placeholder-val="{{ false }}"><div style="color:var(--ok)"><span>CONCEPT10 · concept</span><span class="num">−{{ cdisc }}</span></div></sc-if>
 <div><span class="mute">Shipping</span><span class="num">Free</span></div></div>
 <div class="row between" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);align-items:flex-end"><span class="lbl">Total</span><span class="price" style="font-size:46px">{{ total }}</span></div>
-<p class="mute" style="font-size:12.5px;margin:6px 0 14px">On a real store the total is recalculated on the server. Nothing is charged in this concept.</p>
-<button class="btn block" onClick="{{ toCheckout }}" disabled="{{ empty }}">🔒 Continue to checkout</button>
-<a class="link" href="shop.html" style="display:block;text-align:center;margin-top:14px">Keep shopping</a>
+<button class="btn block" style="margin-top:14px" onClick="{{ toCheckout }}" disabled="{{ empty }}">Continue to checkout</button>
+<div class="xpress" aria-label="Express checkout placeholder"><span>Shop Pay · PayPal · Apple Pay</span><small>Express checkout sits here on the real store. Not active in this concept.</small></div>
+<p class="mute" style="font-size:13px;margin:12px 0 0">Totals are recalculated on the server in a real store. Nothing is charged here.</p>
+</div>
+<div class="cell" style="padding:16px"><div class="fld"><label for="cpn">Have a code?</label><div class="row gap8"><input id="cpn" class="inp" value="{{ code }}" onChange="{{ setCode }}" placeholder="CONCEPT10" style="text-transform:uppercase"><button class="btn line" onClick="{{ apply }}">Apply</button></div><span class="{{ codeMsgCls }}">{{ codeMsg }}</span></div></div>
+<a class="link" href="shop.html" style="display:block;text-align:center;margin:4px 0 6px">Keep shopping</a>
+<div class="cell night-card mini"><span class="spark">✦</span><div><b>One free play waiting.</b><span>Win a reward for this order in Match the Glow. Concept.</span></div><a class="btn gold sm" href="play-match.html">Play</a></div>
 </div>
 </div>
 </div>

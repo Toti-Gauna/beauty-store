@@ -9,18 +9,20 @@
 <a href="index.html" class="logo" aria-label="facelove home">face<i>love</i><b></b></a>
 <nav class="nav" aria-label="Main">
 <button class="{{ shopCls }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaP }}">Shop<span class="chev"></span></button>
+<button class="nav-sf" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i>{{ finderTxt }}</button>
 <sc-for list="{{ links }}" as="l" hint-placeholder-count="5"><a class="{{ l.cls }}" href="{{ l.href }}" onClick="{{ l.go }}">{{ l.label }}</a></sc-for>
 </nav>
 <span class="sp"></span>
 <button class="srch" onClick="{{ openSearch }}" aria-label="Search the store"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><span>Mascara, foundation…</span><span class="kbd">/</span></button>
-<button class="ib hide-m" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}" aria-label="Larger text and less motion" title="Comfort mode"><span style="font-family:var(--serif);font-size:19px">{{ aa }}</span></button>
+<button class="ib hide-m" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}" aria-label="Larger text and less motion" title="Larger text, calmer motion"><span style="font-family:var(--sans);font-weight:600;font-size:15px">{{ aa }}</span></button>
 <a class="ib hide-m" href="account.html" onClick="{{ goFavs }}" aria-label="Favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}"><span class="dot">{{ favCount }}</span></sc-if></a>
 <a class="ib hide-m" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
 <button class="{{ bagCls }}" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>{{ countTxt }}</span></button>
 </div>
 <sc-if value="{{ mega }}" hint-placeholder-val="{{ false }}">
 <div class="mega" role="region" aria-label="Shop menu"><div class="wrap"><div class="mega-in">
-<sc-for list="{{ megaCols }}" as="c" hint-placeholder-count="4"><div><span class="lbl">{{ c.title }} · {{ c.n }}</span><sc-for list="{{ c.items }}" as="m" hint-placeholder-count="3"><a class="mi" href="{{ m.href }}" onClick="{{ m.go }}"><img src="{{ m.img }}" alt=""><span>{{ m.name }}<small>{{ m.sub }}</small></span></a></sc-for><sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><p class="mute" style="font-size:13.5px;margin:6px 0 0">The original store has a Lips collection. It is not part of this concept yet.</p></sc-if><a class="link" style="margin-top:auto;padding-top:10px" href="shop.html" onClick="{{ c.all }}">See {{ c.title }}</a></div></sc-for>
+<div class="mega-con"><span class="lbl">Shop by concern</span><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="mc" href="shop.html" onClick="{{ c.go }}"><b>{{ c.name }}</b><small>{{ c.sub }}</small></a></sc-for><button class="btn line sm" style="margin-top:auto" onClick="{{ openFinder }}">Find your shades</button></div>
+<sc-for list="{{ megaCols }}" as="c" hint-placeholder-count="4"><div><span class="lbl">{{ c.title }} · {{ c.n }}</span><sc-for list="{{ c.items }}" as="m" hint-placeholder-count="3"><a class="mi" href="{{ m.href }}" onClick="{{ m.go }}"><img src="{{ m.img }}" alt=""><span>{{ m.name }}<small>{{ m.sub }}</small></span></a></sc-for><a class="link" style="margin-top:auto;padding-top:10px" href="shop.html" onClick="{{ c.all }}">See {{ c.title }}</a></div></sc-for>
 <a class="feat" href="shop.html" onClick="{{ shopAll }}" style="padding:26px 22px;display:flex;flex-direction:column;gap:8px"><img src="assets/img/daily-trio_0_front.webp" alt=""><span class="eyebrow" style="position:relative">Cyber Monday</span><span class="serif" style="font-size:40px;line-height:1;position:relative">Up to <em style="color:var(--champ)">60% off</em></span><span style="position:relative;font-size:13.5px;color:var(--night-mute);max-width:24ch">Bundles and best sellers. Free shipping on every order.</span><span class="btn gold sm" style="align-self:flex-start;position:relative;margin-top:8px">Shop all products</span></a>
 </div></div></div>
 </sc-if>
@@ -63,7 +65,7 @@
 <div class="sheet-bg" onClick="{{ closeAll }}"></div>
 <aside class="sheet left" role="dialog" aria-label="Menu">
 <div class="sheet-h"><span class="logo" style="font-size:26px">face<i>love</i><b></b></span><button class="btn line xs" onClick="{{ closeAll }}">Close</button></div>
-<div class="sheet-b mmenu"><sc-for list="{{ mlinks }}" as="l" hint-placeholder-count="8"><a href="{{ l.href }}" onClick="{{ l.go }}">{{ l.label }}<small>{{ l.k }}</small></a></sc-for>
+<div class="sheet-b mmenu"><button class="mm-sf" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span><b>{{ finderTxt }}</b><small>Four questions, three matched shades</small></span></button><sc-for list="{{ mlinks }}" as="l" hint-placeholder-count="8"><a href="{{ l.href }}" onClick="{{ l.go }}">{{ l.label }}<small>{{ l.k }}</small></a></sc-for>
 <div class="row gap8 wrapf" style="margin-top:18px"><button class="chip" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}">Comfort mode · {{ comfortTxt }}</button><button class="chip" onClick="{{ reset }}">Reset demo</button></div></div>
 </aside>
 </sc-if>
@@ -72,7 +74,8 @@
 <a class="{{ bHome }}" href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg>Home</a>
 <a class="{{ bShop }}" href="shop.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Shop</a>
 <button class="mid" onClick="{{ openSearch }}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>Search</button>
-<a class="{{ bClub }}" href="club.html"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>Club</a>
+<button onClick="{{ bFinder }}"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"></circle><circle cx="16" cy="12" r="4"></circle></svg>Shades</button>
 <a class="{{ bAcc }}" href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Account</a>
 </nav>
+<dc-import name="ShadeFinder"></dc-import>
 </div>

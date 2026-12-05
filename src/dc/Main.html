@@ -30,6 +30,11 @@
 </div>
 </section>
 
+<section class="wrap sec concern-sec" aria-label="Shop by concern">
+<div class="sec-head"><div><span class="eyebrow">Shop by concern</span><h2 data-split class="h2" style="margin-top:14px">Start with <em>what changed.</em></h2></div><p class="lead">Lashes, skin, brows and lids change with time. Pick what you want to work on and we show the products made for it.</p></div>
+<div class="concerns"><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="concern" href="shop.html" onClick="{{ c.go }}"><span class="cn-n">{{ c.n }}</span><span class="cn-t">{{ c.name }}</span><span class="cn-s">{{ c.sub }}</span><span class="cn-i"><sc-for list="{{ c.imgs }}" as="i" hint-placeholder-count="2"><img src="{{ i }}" alt=""></sc-for></span><span class="cn-f">{{ c.count }} <span class="arr">→</span></span></a></sc-for></div>
+</section>
+
 <section class="wrap sec" data-tint="#f6f1f3" aria-label="Featured products">
 <div class="feat2"><sc-for list="{{ feats }}" as="f" hint-placeholder-count="2"><article class="cell feat">
 <div class="cell-h"><span class="lbl">{{ f.cat }}</span><span class="tag save">Save {{ f.save }}%</span></div>
@@ -55,6 +60,19 @@
 </article></sc-for></div>
 </section>
 
+<section class="wrap sec" data-tint="#f7efe9" aria-label="Shade finder">
+<div class="sfp">
+<div class="sfp-t">
+<span class="eyebrow">Shade finder</span>
+<h2 data-split class="h2" style="margin-top:16px">Your shades, <em>in four questions.</em></h2>
+<p class="lead" style="margin-top:16px">Skin tone, undertone, hair colour and the lash look you like. We suggest a foundation, brow and mascara shade, and keep them selected on every product page.</p>
+<div class="row gap8 wrapf" style="margin-top:24px"><button class="btn" onClick="{{ openFinder }}">Find my shades</button><a class="btn line" href="product.html" onClick="{{ fsView }}">See the swatches</a></div>
+<p class="mute" style="font-size:14px;margin:16px 0 0">About 30 seconds. Saved on this device only.</p>
+</div>
+<div class="sfp-v" aria-label="Illustration: the three Foundation Stick shades on five skin tones"><sc-for list="{{ sfTones }}" as="t" hint-placeholder-count="5"><div class="tone" style="--skin: {{ t.skin }}"><span class="smear" style="--c: {{ t.hex }}"></span><span class="tn">{{ t.name }}</span></div></sc-for><span class="sfp-l">Illustration · not a photo</span></div>
+</div>
+</section>
+
 <section class="kinetic" aria-hidden="true">
 <div class="kt-row"><span>Love your face</span><i>✦</i><span class="o">love yourself</span><i>✦</i><span>Love your face</span><i>✦</i><span class="o">love yourself</span><i>✦</i></div>
 <div class="kt-row r2"><span class="o">Beauty has no</span><span class="e">expiration date</span><i>✦</i><span class="o">Beauty has no</span><span class="e">expiration date</span><i>✦</i></div>
@@ -75,7 +93,7 @@
 </section>
 
 <section class="wrap sec" aria-label="Shop by collection">
-<div class="sec-head"><div><span class="eyebrow">Shop by collection</span><h2 data-split class="h2" style="margin-top:14px">Eyes, face, <em>lips.</em></h2></div><p class="lead">The same collections as the original store, plus the bundles that save the most.</p></div>
+<div class="sec-head"><div><span class="eyebrow">Shop by collection</span><h2 data-split class="h2" style="margin-top:14px">Eyes, face, <em>bundles.</em></h2></div><p class="lead">The same collections as the original store, plus the bundles that save the most.</p></div>
 <div class="colls"><sc-for list="{{ colls }}" as="c" hint-placeholder-count="4"><a class="cell coll" href="shop.html" onClick="{{ c.go }}">
 <div class="cell-h"><span class="lbl">{{ c.n }}</span><span class="lbl">{{ c.count }}</span></div>
 <div class="ped coll-v"><span class="bar"></span><sc-for list="{{ c.imgs }}" as="i" hint-placeholder-count="3"><img class="p" src="{{ i }}" alt=""></sc-for><sc-if value="{{ c.none }}" hint-placeholder-val="{{ false }}"><span class="soon">On the original store</span></sc-if><span class="shelf"></span></div>

@@ -21,7 +21,7 @@ class Component extends DCLogic {
     ];
     this.by = {}; this.P.forEach(p => { this.by[p.id] = p; });
     let prefs = {}, favs = []; try { prefs = JSON.parse(localStorage.getItem('fl3_prefs') || '{}'); favs = JSON.parse(localStorage.getItem('fl3_favs') || '[]'); } catch (e) {}
-    this.state = { loading: props.loader !== false && window.innerHeight < 1500 && !(() => { try { return sessionStorage.getItem('fl_seen'); } catch (e) { return false; } })(), slide: 0, play: true, tab: 'All', sh: { everlove: 0, 'foundation-stick': 1 }, rt: { lash: 'everlove', brow: 'browgenius', face: 'foundation-stick' }, favs, comfort: !!prefs.comfort, toasts: [], fly: null, email: '', subbed: false, emailErr: false, mmTick: 0 };
+    this.state = { loading: props.loader !== false && window.innerHeight < 1500 && !(() => { try { return sessionStorage.getItem('fl_seen'); } catch (e) { return false; } })(), slide: 0, play: false, tab: 'All', sh: { everlove: 0, 'foundation-stick': 1 }, rt: { lash: 'everlove', brow: 'browgenius', face: 'foundation-stick' }, favs, comfort: !!prefs.comfort, toasts: [], fly: null, email: '', subbed: false, emailErr: false, mmTick: 0 };
   }
   componentDidMount() {
     this.onPrefs = e => this.setState({ comfort: !!e.detail.comfort }); window.addEventListener('fl:prefs', this.onPrefs);
@@ -43,7 +43,7 @@ class Component extends DCLogic {
   }
   fav(id) { const f = this.state.favs.indexOf(id) >= 0 ? this.state.favs.filter(x => x !== id) : this.state.favs.concat([id]); try { localStorage.setItem('fl3_favs', JSON.stringify(f)); } catch (e) {} this.setState({ favs: f }); window.dispatchEvent(new CustomEvent('fl:favs')); }
   renderVals() {
-    const s = this.state, self = this, money = v => '$' + v, fmt = n => n.toLocaleString('en-US');
+    const s = this.state, self = this, money = (v => '$' + (Math.round(Number(v) * 100) % 100 ? Number(v).toFixed(2) : String(Math.round(Number(v))))), fmt = n => n.toLocaleString('en-US');
     const setCat = c => () => { try { localStorage.setItem('fl3_open', 'cat:' + c); } catch (e) {} };
     const ev = this.by.everlove, fs = this.by['foundation-stick'];
     const slides = [
@@ -67,6 +67,9 @@ class Component extends DCLogic {
     const picked = Object.keys(s.rt).map(k => s.rt[k]).filter(Boolean); const rsub = picked.reduce((a, id) => a + this.by[id].price, 0); const rdisc = picked.length === 3 ? Math.round(rsub * 10) / 100 : 0;
     const mmImgs = [ev.img, this.by['shine-define'].img, this.by.browgenius.img];
     return {
+      concerns: [['Thinning lashes', 'Lashes', 'Length and care for lashes that have changed', ['everlove', 'ironboost']], ['Glow for mature skin', 'Glow', 'Light-reflecting bases that do not look flat', ['foundation-stick', 'dream-primer', 'color-foundation']], ['Fine lines', 'Fine lines', 'Smooth first, then a base that stays put', ['dream-primer', 'foundation-stick']], ['Sparse brows and lids', 'Definition', 'Pencil and shadow stick, no brushes needed', ['browgenius', 'shine-define']]].map((c, i) => ({ n: '0' + (i + 1), name: c[0], sub: c[2], count: c[3].length + ' products', imgs: c[3].map(id => this.by[id].img), go: () => { try { localStorage.setItem('fl3_open', 'need:' + c[1]); } catch (e) {} } })),
+      openFinder: () => window.dispatchEvent(new CustomEvent('fl:finder')),
+      sfTones: [['Fair', '#f1d6c4', '#ecd0bd'], ['Light', '#e6c0a4', '#ecd0bd'], ['Medium', '#cf9f7e', '#d2a184'], ['Tan', '#a8744f', '#9a6646'], ['Deep', '#6e4630', '#9a6646']].map(t => ({ name: t[0], skin: t[1], hex: t[2] })),
       rootCls: s.comfort ? 'comfort' : '', loading: s.loading, loaded: () => { try { sessionStorage.setItem('fl_seen', '1'); } catch (e) {} this.setState({ loading: false }); },
       segs: slides.map((x, i) => ({ n: x.n, k: x.k, aria: 'Show slide ' + (i + 1) + ': ' + x.k, cls: 'seg-b' + (i < s.slide ? ' done' : i === s.slide ? ' cur' + (s.play ? '' : ' paused') : ''), go: () => this.setState({ slide: i }) })),
       heroCls: 'hero-t k' + (s.slide % 2), heroVCls: 'hero-v ped k' + (s.slide % 2), sl, togglePlay: () => this.setState({ play: !s.play }), playAria: s.play ? 'Pause slides' : 'Play slides', playIcon: s.play ? 'M8 5v14M16 5v14' : 'M7 5l12 7-12 7z',
@@ -74,9 +77,9 @@ class Component extends DCLogic {
       feats, tabs: ['All', 'Eyes', 'Face', 'Bundles'].map(t => ({ name: t, n: String(t === 'All' ? 10 : this.P.filter(p => p.cat === t).length), cls: 'chip' + (s.tab === t ? ' on' : ''), pick: () => this.setState({ tab: t }) })), grid: list.map(cardOf),
       fsShades: fs.shades.map((x, i) => ({ name: x[0], hex: x[1], cls: 'opt' + (i === s.sh['foundation-stick'] ? ' on' : ''), pick: () => this.setState(st => ({ sh: Object.assign({}, st.sh, { 'foundation-stick': i }) })) })),
       fsAdd: e => this.add('foundation-stick', fs.shades[s.sh['foundation-stick']][0], e), fsView: () => this.pdp('foundation-stick'),
-      colls: [['Eyes', 'Mascara, serum, shadow and brows', 'Eyes', ['shine-define', 'everlove', 'browgenius']], ['Face', 'Foundation and primer', 'Face', ['dream-primer', 'foundation-stick', 'color-foundation']], ['Lips', 'A collection on the original store', 'Lips', []], ['Bundles', 'Save up to 35%', 'Bundles', ['back-to-basics', 'daily-trio', 'autumn-edit']]].map((c, i) => { const n = this.P.filter(p => p.cat === c[2]).length; return { n: '0' + (i + 1), name: c[0], sub: c[1], count: n ? n + ' products' : 'Not in concept', imgs: c[3].map(id => this.by[id].img), none: c[3].length === 0, go: setCat(c[2]) }; }),
+      colls: [['Eyes', 'Mascara, serum, shadow and brows', 'Eyes', ['shine-define', 'everlove', 'browgenius']], ['Face', 'Foundation and primer', 'Face', ['dream-primer', 'foundation-stick', 'color-foundation']], ['Bundles', 'Save up to 35%', 'Bundles', ['back-to-basics', 'daily-trio', 'autumn-edit']]].map((c, i) => { const n = this.P.filter(p => p.cat === c[2]).length; return { n: '0' + (i + 1), name: c[0], sub: c[1], count: n ? n + ' products' : 'Not in concept', imgs: c[3].map(id => this.by[id].img), none: c[3].length === 0, go: setCat(c[2]) }; }),
       slots, rtTag: picked.length === 3 ? '✓ Routine −10% · concept' : picked.length + ' of 3', rtTagCls: 'tag ' + (picked.length === 3 ? 'ok' : 'line'),
-      rtSub: '$' + rsub.toFixed(2), rtDisc: rdisc ? '−$' + rdisc.toFixed(2) : '—', rtTotal: '$' + (rsub - rdisc).toFixed(2), rtNone: picked.length === 0,
+      rtSub: money(rsub), rtDisc: rdisc ? '−' + money(rdisc) : '—', rtTotal: money(rsub - rdisc), rtNone: picked.length === 0,
       rtAdd: e => { picked.forEach((id, i) => this.add(id, null, i === picked.length - 1 ? e : null, i !== picked.length - 1)); }, trioView: () => this.pdp('daily-trio'),
       promises: [['01', 'Made for mature skin', 'Formulas and shades chosen for lashes, lids and skin that have changed.'], ['02', 'Easy to use', 'Sticks, pencils and wands that work with fingertips and a steady hand.'], ['03', 'At every stage', 'Celebrate what makes you unique instead of turning back the clock.']].map(r => ({ n: r[0], k: r[1], v: r[2] })),
       revs: ['foundation-stick', 'everlove', 'ironboost', 'shine-define'].map(id => ({ n: fmt(this.by[id].rev), name: this.by[id].name, cat: this.by[id].cat, go: () => this.pdp(id) })),

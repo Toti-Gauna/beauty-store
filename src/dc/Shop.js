@@ -24,7 +24,7 @@ class Component extends DCLogic {
     let open = ''; try { open = localStorage.getItem('fl3_open') || ''; localStorage.removeItem('fl3_open'); } catch (e) {}
     const view = open === 'checkout' ? 'checkout' : (props.view || 'catalog');
     const prefs = ls('fl3_prefs', {});
-    this.state = { view, step: 0, cat: open.indexOf('cat:') === 0 ? open.slice(4) : 'All', needs: [], inStock: false, sale: false, pmin: '', pmax: '', q: '', sort: 'featured', cart: ls('fl3_cart', []), favs: ls('fl3_favs', []), cmp: [], cmpModal: false, qv: null, qvSh: 0, code: '', codeOk: false, codeMsg: '', comfort: !!prefs.comfort, toasts: [],
+    this.state = { view, step: 0, cat: open.indexOf('cat:') === 0 ? open.slice(4) : 'All', needs: open.indexOf('need:') === 0 ? [open.slice(5)] : [], inStock: false, sale: false, pmin: '', pmax: '', q: '', sort: 'featured', cart: ls('fl3_cart', []), favs: ls('fl3_favs', []), cmp: [], cmpModal: false, qv: null, qvSh: 0, code: '', codeOk: false, codeMsg: '', comfort: !!prefs.comfort, toasts: [],
       f: { email: '', first: '', last: '', country: 'United States', addr: '', city: '', zip: '' }, err: {}, pay: 0, terms: false, orderNo: '' };
   }
   componentDidMount() {
@@ -40,7 +40,7 @@ class Component extends DCLogic {
   pdp(id) { try { localStorage.setItem('fl3_pdp', id); } catch (e) {} }
   go(view, step) { this.setState({ view, step: step || 0 }); try { window.scrollTo(0, 0); } catch (e) {} }
   renderVals() {
-    const s = this.state, money = v => '$' + v.toFixed(2), fmt = n => n.toLocaleString('en-US');
+    const s = this.state, money = (v => '$' + (Math.round(Number(v) * 100) % 100 ? Number(v).toFixed(2) : String(Math.round(Number(v))))), fmt = n => n.toLocaleString('en-US');
     const favOf = id => s.favs.indexOf(id) >= 0;
     const CATS = [['All', 'All products'], ['Eyes', 'Eyes'], ['Face', 'Face'], ['Lips', 'Lips'], ['Bundles', 'Bundles']];
     const inCat = p => s.cat === 'All' || p.cat === s.cat || (s.cat === 'Saved' && favOf(p.id));

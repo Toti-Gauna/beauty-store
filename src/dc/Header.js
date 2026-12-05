@@ -28,7 +28,7 @@ class Component extends DCLogic {
   remember(t) { t = t.trim(); if (!t) return; const r = [t].concat(this.state.recent.filter(x => x !== t)).slice(0, 5); try { localStorage.setItem('fl3_recent', JSON.stringify(r)); } catch (e) {} this.setState({ recent: r }); }
   renderVals() {
     const a = this.props.active || 'home', s = this.state;
-    const money = v => '$' + v.toFixed(2);
+    const money = (v => '$' + (Math.round(Number(v) * 100) % 100 ? Number(v).toFixed(2) : String(Math.round(Number(v)))));
     const count = s.cart.reduce((x, c) => x + c.q, 0);
     const lines = s.cart.filter(c => this.by[c.id]);
     const sub = lines.reduce((x, c) => x + this.by[c.id].price * c.q, 0);
@@ -39,7 +39,10 @@ class Component extends DCLogic {
     const go = id => () => { this.pdp(id); if (qq) this.remember(s.q); };
     const setCat = c => () => { try { localStorage.setItem('fl3_open', 'cat:' + c); } catch (e) {} };
     const close = { mega: false, search: false, bag: false, menu: false };
-    const L = [['Bundles', 'shop.html', 'bundles', setCat('Bundles')], ['Build a routine', 'index.html#routine', 'routine', null], ['Club', 'club.html', 'club', null], ['Try your luck', 'play-match.html', 'play', null], ['Help', 'help.html', 'help', null]];
+    const finder = () => { this.setState(close); window.dispatchEvent(new CustomEvent('fl:finder')); };
+    const setNeed = n => () => { try { localStorage.setItem('fl3_open', 'need:' + n); } catch (e) {} };
+    const L = [['Bundles', 'shop.html', 'bundles', setCat('Bundles')], ['Build a routine', 'index.html#routine', 'routine', null], ['Help', 'help.html', 'help', null]];
+    const CONCERNS = [['Thinning lashes', 'Lashes', 'Mascara and serum for lashes that have changed'], ['Glow for mature skin', 'Glow', 'Foundation and primer that add light'], ['Fine lines', 'Fine lines', 'Formulas that do not settle into lines'], ['Fuller brows and lids', 'Definition', 'Pencil and shadow stick, no tools needed']];
     const T = [['Concept', ' · unofficial, nothing is charged ·', true, false], ['Cyber Monday', ' up to 60% off', false, false], ['Free shipping', ' on every order', false, false], ['Best seller', ' Everlove Mascara · $29, was $60', false, false], ['New', ' Changing Foundation Stick', false, false], ['Club', ' Lovepoints on every order · concept', false, false], ['Game', ' Match the Glow ·', false, true]];
     const tick = T.concat(T).map(t => ({ k: t[0], v: t[1], reset: t[2], play: t[3] }));
     const col = (title, cat) => { const items = this.P.filter(p => p.cat === cat); return { title, n: String(items.length), empty: items.length === 0, all: setCat(cat), items: items.map(p => ({ name: p.name, sub: '$' + p.price + ' · ' + p.sub, img: p.img, href: 'product.html', go: () => this.pdp(p.id) })) }; };
@@ -49,12 +52,15 @@ class Component extends DCLogic {
       shopCls: (a === 'shop' || a === 'product' ? 'on' : '') + (s.mega ? ' open' : ''), megaP: s.mega ? 'true' : 'false', mega: s.mega,
       toggleMega: () => this.setState({ mega: !s.mega, search: false }),
       links: L.map(l => ({ label: l[0], href: l[1], cls: a === l[2] ? 'on' : '', go: l[3] || (() => {}) })),
-      megaCols: [col('Eyes', 'Eyes'), col('Face', 'Face'), col('Lips', 'Lips'), col('Bundles', 'Bundles')], shopAll: setCat('All'),
+      megaCols: [col('Eyes', 'Eyes'), col('Face', 'Face'), col('Bundles', 'Bundles')], shopAll: setCat('All'),
+      concerns: CONCERNS.map(c => ({ name: c[0], sub: c[2], go: setNeed(c[1]) })),
+      openFinder: () => { this.setState(close); window.dispatchEvent(new CustomEvent('fl:finder')); },
+      hasMatch: !!this.read('fl3_match', null), finderTxt: this.read('fl3_match', null) ? 'Your shades' : 'Shade finder',
       openSearch: () => this.setState(Object.assign({}, close, { search: true, q: '', qi: 0 })),
       openBag: () => this.setState(Object.assign({}, close, { bag: true })),
       openMenu: () => this.setState(Object.assign({}, close, { menu: true })),
       closeAll: () => this.setState(close),
-      aa: s.comfort ? 'Aa' : 'Aa', comfortP: s.comfort ? 'true' : 'false', comfortTxt: s.comfort ? 'on' : 'off',
+      aa: 'A+', comfortP: s.comfort ? 'true' : 'false', comfortTxt: s.comfort ? 'on' : 'off',
       toggleComfort: () => { const p = Object.assign(this.read('fl3_prefs', {}), { comfort: !s.comfort }); try { localStorage.setItem('fl3_prefs', JSON.stringify(p)); } catch (e) {} window.dispatchEvent(new CustomEvent('fl:prefs', { detail: p })); this.setState({ comfort: !s.comfort }); },
       goFavs: () => { try { localStorage.setItem('fl3_open', 'favs'); } catch (e) {} },
       hasFavs: s.favs.length > 0, favCount: String(s.favs.length),
@@ -76,8 +82,8 @@ class Component extends DCLogic {
       sub: money(sub), hasDisc: routine, disc: money(disc), total: money(sub - disc),
       goCheckout: () => { try { localStorage.setItem('fl3_open', 'checkout'); } catch (e) {} },
       menuOn: s.menu,
-      mlinks: [['Shop all', 'shop.html', '10', setCat('All')], ['Eyes', 'shop.html', '4', setCat('Eyes')], ['Face', 'shop.html', '3', setCat('Face')], ['Bundles', 'shop.html', '3', setCat('Bundles')], ['Build a routine', 'index.html#routine', '−10%', null], ['Club', 'club.html', 'PTS', null], ['Try your luck', 'play-match.html', 'GAME', null], ['Help & advisor', 'help.html', 'FAQ', null], ['Track your order', 'account.html', 'ORDER', null]].map(l => ({ label: l[0], href: l[1], k: l[2], go: l[3] || (() => {}) })),
-      bHome: a === 'home' ? 'on' : '', bShop: a === 'shop' || a === 'product' ? 'on' : '', bClub: a === 'club' || a === 'play' ? 'on' : '', bAcc: a === 'account' ? 'on' : ''
+      mlinks: [['Shop all', 'shop.html', '10', setCat('All')], ['Eyes', 'shop.html', '4', setCat('Eyes')], ['Face', 'shop.html', '3', setCat('Face')], ['Bundles', 'shop.html', '3', setCat('Bundles')], ['Thinning lashes', 'shop.html', 'Concern', setNeed('Lashes')], ['Glow for mature skin', 'shop.html', 'Concern', setNeed('Glow')], ['Build a routine', 'index.html#routine', '−10%', null], ['Help & advisor', 'help.html', 'FAQ', null], ['Track your order', 'account.html', 'Order', null], ['Club', 'club.html', 'Points', null], ['Games', 'play-match.html', 'Play', null]].map(l => ({ label: l[0], href: l[1], k: l[2], go: l[3] || (() => {}) })),
+      bHome: a === 'home' ? 'on' : '', bShop: a === 'shop' || a === 'product' ? 'on' : '', bClub: a === 'club' || a === 'play' ? 'on' : '', bFinder: finder, bAcc: a === 'account' ? 'on' : ''
     };
   }
 }

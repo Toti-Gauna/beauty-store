@@ -21,18 +21,21 @@ class Component extends DCLogic {
     ];
     this.P = P; this.byId = {}; P.forEach(p => { this.byId[p.id] = p; });
     let prefs = {}, favs = [], pid = props.product || 'everlove'; try { prefs = JSON.parse(localStorage.getItem('fl3_prefs') || '{}'); favs = JSON.parse(localStorage.getItem('fl3_favs') || '[]'); const x = localStorage.getItem('fl3_pdp'); if (x && this.byId[x]) pid = x; } catch (e) {}
-    this.state = { pid, shade: 0, view: '360', opened: false, qty: 1, favs, comfort: !!prefs.comfort, sticky: false, cam: false, toasts: [], fly: null, acc: 0,
-      to: { lash: 0, lashI: 80, brow: 2, browI: 70, lid: 0, lidI: 55, skin: 1, skinI: 60 }, split: .5 };
+    const match = this.readMatch();
+    this.state = { pid, shade: match && match[pid] != null ? match[pid] : 0, match, view: '360', opened: false, qty: 1, favs, comfort: !!prefs.comfort, sticky: false, cam: false, toasts: [], fly: null, acc: 0,
+      to: { lash: match ? match.everlove : 0, lashI: 80, brow: match ? match.browgenius : 2, browI: 70, lid: 0, lidI: 55, skin: match ? match['foundation-stick'] : 1, skinI: 60 }, split: .5 };
     this.setCta = el => { this.cta = el; }; this.setTo = el => { this.toCv = el; };
   }
+  readMatch() { try { const m = JSON.parse(localStorage.getItem('fl3_match') || 'null'); return m && typeof m === 'object' ? m : null; } catch (e) { return null; } }
   componentDidMount() {
+    this.onMatch = () => { const m = this.readMatch(); if (!m) return; this.setState(st => ({ match: m, shade: m[st.pid] != null ? m[st.pid] : st.shade, to: Object.assign({}, st.to, { lash: m.everlove, brow: m.browgenius, skin: m['foundation-stick'] }) })); }; window.addEventListener('fl:match', this.onMatch);
     this.onPrefs = e => this.setState({ comfort: !!e.detail.comfort }); window.addEventListener('fl:prefs', this.onPrefs);
     if ('IntersectionObserver' in window && this.cta) { this.io = new IntersectionObserver(es => { const e = es[0]; this.setState({ sticky: !e.isIntersecting && e.boundingClientRect.top < 0 }); }); this.io.observe(this.cta); }
     this.onResize = () => this.drawTo(); window.addEventListener('resize', this.onResize); this.drawTo();
   }
   componentDidUpdate() { this.drawTo(); }
-  componentWillUnmount() { window.removeEventListener('fl:prefs', this.onPrefs); window.removeEventListener('resize', this.onResize); if (this.io) this.io.disconnect(); clearTimeout(this.ft); }
-  money(n) { return '$' + n.toFixed(2); }
+  componentWillUnmount() { window.removeEventListener('fl:prefs', this.onPrefs); window.removeEventListener('fl:match', this.onMatch); window.removeEventListener('resize', this.onResize); if (this.io) this.io.disconnect(); clearTimeout(this.ft); }
+  money(n) { return (v => '$' + (Math.round(Number(v) * 100) % 100 ? Number(v).toFixed(2) : String(Math.round(Number(v)))))(n); }
   add(id, shade, q, e) {
     const p = this.byId[id]; let cart = []; try { cart = JSON.parse(localStorage.getItem('fl3_cart') || '[]'); } catch (x) {}
     const l = cart.find(c => c.id === id && c.shade === shade); if (l) l.q += q; else cart.push({ id, shade, q });
@@ -97,21 +100,29 @@ class Component extends DCLogic {
     const row = (title, key, keyI, list, lbl) => ({ title, shade: list[T[key]][0], lbl, val: T[keyI], set: e => setTo(keyI, +e.target.value), sws: list.map((c, i) => ({ name: c[0], hex: c[1], cls: 'sw' + (T[key] === i ? ' on' : ''), pick: () => setTo(key, i) })) });
     const ev = this.byId['everlove'], bg = this.byId['browgenius'], sd = this.byId['shine-define'], fs = this.byId['foundation-stick'];
     const toRows = [row('Lashes · Everlove', 'lash', 'lashI', ev.shades, 'Coats'), row('Brows · BrowGenius', 'brow', 'browI', bg.shades, 'Fill'), row('Lids · Shine & Define', 'lid', 'lidI', sd.shades, 'Intensity'), row('Skin · Foundation Stick', 'skin', 'skinI', fs.shades, 'Glow')];
-    const switchTo = id => () => { this.setState({ pid: id, shade: 0, view: '360', opened: false, qty: 1, acc: 0 }); try { localStorage.setItem('fl3_pdp', id); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} };
+    const switchTo = id => () => { this.setState({ pid: id, shade: s.match && s.match[id] != null ? s.match[id] : 0, view: '360', opened: false, qty: 1, acc: 0 }); try { localStorage.setItem('fl3_pdp', id); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} };
     const pairs = this.P.filter(q => q.id !== p.id).slice(0, 6).map(q => ({ name: q.name, img: q.front[0], price: this.money(q.price) + (q.was ? ' · was ' + this.money(q.was) : ''), aria: 'Add ' + q.name, add: e => this.add(q.id, q.shades[0][0], 1, e), view: switchTo(q.id) }));
     const lookTotal = ev.price + bg.price + sd.price + fs.price;
     const favOn = s.favs.indexOf(p.id) > -1;
     const save = p.was ? { 'everlove': 50, 'foundation-stick': 35, 'ironboost': 30, 'daily-trio': 30, 'back-to-basics': 25, 'autumn-edit': 35 }[p.id] || Math.round((1 - p.price / p.was) * 100) : 0;
+    const canMatch = ['everlove', 'browgenius', 'foundation-stick'].indexOf(p.id) >= 0;
+    const mi = canMatch && s.match && s.match[p.id] != null ? s.match[p.id] : null;
+    const TONES = [['Fair', '#f1d6c4'], ['Light', '#e6c0a4'], ['Medium', '#cf9f7e'], ['Tan', '#a8744f'], ['Deep', '#6e4630']];
+    const line = p.id === 'everlove' || p.id === 'browgenius';
+    const hl = { everlove: ['Smudge-proof volume', 'Made for mature lashes', 'Three shades: black, brown and royal blue'] }[p.id] || [p.copy, 'For ' + p.forTxt.charAt(0).toLowerCase() + p.forTxt.slice(1), p.shades.length > 1 ? p.shades.length + ' shades to choose from' : 'Free shipping on every order'];
     const views = [['360', '360°'], ['front', 'Front'], ['alt', 'Detail']];
-    const ACC = [['Description', [p.copy, 'For: ' + p.forTxt]], ['How to use', p.how.map((h, i) => (i + 1) + '. ' + h)], ['Ingredients', ['The full ingredient list is on the product page of facelove-cosmetics.com. This concept does not copy it.']], ['Shipping and returns', ['Free shipping on every order.', 'Returns follow the Return and Refund Policy of the original store.']]];
+    const ACC = [['How to use', p.how.map((h, i) => (i + 1) + '. ' + h)], ['Ingredients', ['The full ingredient list is on the product page of facelove-cosmetics.com. This concept does not copy it.']], ['Shipping and returns', ['Free shipping on every order.', 'Returns follow the Return and Refund Policy of the original store.']]];
     return {
       rootCls: s.comfort ? 'comfort' : '',
       p: { name: p.name, sub: p.sub, cat: p.cat, eyebrow: p.cat + ' · ' + (p.id === 'foundation-stick' ? 'New' : p.was ? 'Save ' + save + '%' : p.sub), hasWas: !!p.was, wasTxt: p.was ? this.money(p.was) : '', save, priceTxt: this.money(p.price), hasRev: !!p.rev, revTxt: p.rev ? p.rev.toLocaleString('en-US') : '', isEv },
       toCat: () => { try { localStorage.setItem('fl3_open', 'cat:' + p.cat); } catch (x) {} },
       picker: this.P.map(q => ({ name: q.name, img: q.front[0], cls: 'pk' + (q.id === p.id ? ' on' : ''), sel: q.id === p.id ? 'true' : 'false', pick: switchTo(q.id) })),
-      shades: p.shades.map((c, i) => ({ name: c[0], hex: c[1], cls: 'opt' + (i === si ? ' on' : ''), sel: i === si ? 'true' : 'false', pick: () => this.setState({ shade: i }) })), shadeName: p.shades[si][0],
+      shades: p.shades.map((c, i) => ({ name: c[0], hex: c[1], cls: 'opt' + (i === si ? ' on' : '') + (mi === i ? ' match' : ''), sel: i === si ? 'true' : 'false', pick: () => this.setState({ shade: i }) })), shadeName: p.shades[si][0],
+      canMatch, hasMatch: mi != null, noMatch: canMatch && mi == null, matchTxt: mi != null ? 'Your match: ' + p.shades[mi][0] : '', openFinder: () => window.dispatchEvent(new CustomEvent('fl:finder')),
+      highlights: hl.map(t => ({ t })),
+      hasTones: p.shades.length > 1 && p.cat !== 'Bundles', toneHead: TONES.map(t => t[0]),
+      toneRows: p.shades.map((c, i) => ({ name: c[0], hex: c[1], match: mi === i, cls: 'tones-r' + (i === si ? ' on' : ''), pick: () => this.setState({ shade: i }), cells: TONES.map(t => ({ skin: t[1], hex: c[1], cls: line ? 'smear line' : 'smear' })) })), toneSkin: s.match && s.match.skin ? s.match.skin : '',
       specs: [['Shades', String(p.shades.length)], ['Reviews', p.rev ? p.rev.toLocaleString('en-US') : '—'], ['Format', { Eyes: p.id === 'ironboost' ? 'Serum' : p.id === 'browgenius' ? 'Pencil' : p.id === 'shine-define' ? 'Stick' : 'Mascara', Face: p.id === 'foundation-stick' ? 'Stick' : p.id === 'dream-primer' ? 'Primer' : 'Liquid', Bundles: 'Bundle' }[p.cat]], ['Shipping', 'Free']].map(c => ({ k: c[0], v: c[1] })),
-      payRows: [['▭', 'Card', 'Visa, Mastercard, American Express, Discover'], ['◎', 'Wallets', 'PayPal, Apple Pay, Google Pay, Shop Pay']].map(r => ({ i: r[0], k: r[1], v: r[2], price: this.money(p.price) })),
       is360: s.view === '360', isImg: s.view !== '360', stageImg: s.view === 'alt' ? alt : front, viewLbl: s.view === '360' ? 'Drag to turn' : s.view === 'alt' ? 'Detail' : 'Front',
       vtabs: views.map((v, i) => ({ n: '0' + (i + 1), name: v[1], cls: 'vt' + (s.view === v[0] ? ' on' : ''), go: () => this.setState({ view: v[0] }) })),
       spinSrc, spinLabel: '360 degree view of ' + p.name + '. Drag to turn.', frontImg: front,
