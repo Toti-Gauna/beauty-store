@@ -1,0 +1,7 @@
+<div class="ai">
+<div class="a-p ai-intro"><b>Every new feature has one job and one number that proves it.</b><span><i class="ai-badge live">Live</i> numbers are computed in this browser right now. <i class="ai-badge demo">Demo data</i> numbers show what we would track and how, with no real store behind them.</span></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4"><div class="a-p ai-grp">
+<div class="a-ph"><div><h3>{{ g.k }}</h3><p class="ai-why">{{ g.why }}</p></div><sc-if value="{{ g.hasGo }}" hint-placeholder-val="{{ false }}"><button class="a-btn" onClick="{{ g.go }}">Open module →</button></sc-if></div>
+<div class="a-g3"><sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3"><div class="ai-m"><span class="{{ c.bCls }}">{{ c.badge }}</span><b>{{ c.v }}</b><span class="ai-m-l">{{ c.l }}</span><svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="{{ c.d }}"></path></svg><small>{{ c.how }}</small></div></sc-for></div>
+</div></sc-for>
+</div>

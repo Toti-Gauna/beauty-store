@@ -1,88 +1,105 @@
-<div class="fl lx {{ rootCls }}">
-<dc-import name="Header" active="product" hint-size="100%,108px"></dc-import>
+<div class="fl gl lx {{ rootCls }}">
+<dc-import name="Header" active="product" hint-size="100%,96px"></dc-import>
 
-<section class="wrap lx-pdp" style="padding-top:22px">
-<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="shop.html" onClick="{{ toCat }}">{{ p.cat }}</a><i></i><b>{{ p.name }}</b></nav>
-<div class="lx-pdp-g">
-<div class="lx-gal">
-<div class="lx-rail" role="tablist" aria-label="Views"><sc-for list="{{ vtabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" role="tab" onClick="{{ t.go }}" aria-label="{{ t.name }}"><img src="{{ t.img }}" alt=""><span>{{ t.name }}</span></button></sc-for></div>
-<div class="lx-stage">
+<section class="wrap gl-ph gl-pdp" style="padding-top:18px">
+<div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="shop.html" onClick="{{ toCat }}">{{ p.cat }}</a><i></i><b>{{ p.name }}</b></nav><span class="mono">{{ p.eyebrow }}</span></div>
+<div class="gl-pdp-g">
+<div class="gl-pdp-l">
+<div class="gl-stage">
+<div class="gl-seg dark gl-views" role="tablist" aria-label="Views"><sc-for list="{{ vtabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }} gl-seg-b" role="tab" onClick="{{ t.go }}">{{ t.name }}</button></sc-for></div>
+<span class="mono gl-stage-l">{{ viewLbl }}</span>
 <sc-if value="{{ hasStageSw }}" hint-placeholder-val="{{ true }}"><img class="lx-stage-sw" src="{{ stageSw }}" alt=""></sc-if>
 <sc-if value="{{ is360 }}" hint-placeholder-val="{{ true }}"><div class="spinbox"><dc-import name="Spin" src="{{ spinSrc }}" auto="{{ true }}" label="{{ spinLabel }}" hint-size="100%,100%"></dc-import></div></sc-if>
 <sc-if value="{{ isImg }}" hint-placeholder-val="{{ false }}"><img class="lx-stage-img" src="{{ stageImg }}" alt="{{ p.name }}"></sc-if>
-<span class="lx-stage-l">{{ viewLbl }}</span>
-<span class="lx-cap">Concept render{{ swCap }}</span>
+<span class="mono gl-stage-c">Concept render{{ swCap }}</span>
 </div>
 </div>
-<div class="lx-buy">
-<span class="eyebrow">{{ p.eyebrow }}</span>
-<div class="lx-buy-h"><h1 class="lx-h2 lx-pname">{{ p.name }}</h1><button class="{{ favCls }}" onClick="{{ toggleFav }}" aria-pressed="{{ favP }}" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
-<p class="lx-lead">{{ p.sub }}</p>
-<sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"><a class="stars lx-rv" href="#reviews"><i>★★★★★</i>{{ p.revTxt }} reviews on the original store</a></sc-if>
-<div class="lx-buy-pr"><span class="price">{{ p.priceTxt }}</span><sc-if value="{{ p.hasWas }}" hint-placeholder-val="{{ true }}"><span class="was">{{ p.wasTxt }}</span><span class="lx-tag save">Save {{ p.save }}%</span></sc-if></div>
-<ul class="hl lx-hl"><sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3"><li>{{ h.t }}</li></sc-for></ul>
-<div class="lx-shades-h"><span class="lbl">Shade</span><b>{{ shadeName }}</b></div>
+<div class="gl-buy">
+<div class="gl-buy-h"><h1 class="gl-h2 gl-pname">{{ p.name }}<i class="gl-dot"></i></h1><button class="{{ favCls }}" onClick="{{ toggleFav }}" aria-pressed="{{ favP }}" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
+<p class="gl-lead">{{ p.sub }}</p>
+<sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"><a class="stars gl-rv" href="#reviews"><i>★★★★★</i>{{ p.revTxt }} reviews on the original store</a></sc-if>
+<div class="gl-buy-pr"><b>{{ p.priceTxt }}</b><sc-if value="{{ p.hasWas }}" hint-placeholder-val="{{ true }}"><s>{{ p.wasTxt }}</s><span class="gl-tag">Save {{ p.save }}%</span></sc-if></div>
+<ul class="gl-hl"><sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3"><li>{{ h.t }}</li></sc-for></ul>
+<div class="gl-buy-card">
+<div class="lx-shades-h"><span class="mono">Shade</span><b>{{ shadeName }}</b></div>
 <div class="lx-shades" role="radiogroup" aria-label="Shade"><sc-for list="{{ shades }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" role="radio" aria-checked="{{ s.sel }}" onClick="{{ s.pick }}"><sc-if value="{{ s.hasSw }}" hint-placeholder-val="{{ true }}"><img src="{{ s.sw }}" alt=""></sc-if><sc-if value="{{ s.noSw }}" hint-placeholder-val="{{ false }}"><i class="lx-dot" style="background: {{ s.hex }}"></i></sc-if><span>{{ s.name }}</span></button></sc-for></div>
 <sc-if value="{{ hasMatch }}" hint-placeholder-val="{{ false }}"><button class="matchbar" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span class="grow">{{ matchTxt }}<small>From your shade finder answers · change</small></span></button></sc-if>
 <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}"><button class="matchbar ask" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span class="grow">Not sure which shade?<small>Find your match in four questions</small></span><span aria-hidden="true">→</span></button></sc-if>
-<div class="lx-addrow" ref="{{ setCta }}"><div class="step"><button onClick="{{ qMinus }}" aria-label="One less">−</button><b>{{ qty }}</b><button onClick="{{ qPlus }}" aria-label="One more">+</button></div><button class="btn grow" onClick="{{ addMain }}">Add to bag · {{ lineTotal }}</button></div>
-<sc-if value="{{ p.isEv }}" hint-placeholder-val="{{ true }}"><button class="btn line block" style="margin-top:10px" onClick="{{ toggleOpen }}" aria-pressed="{{ openP }}">{{ openLbl }}</button></sc-if>
-<p class="lx-note">Free shipping on every order · +{{ points }} Lovepoints in the club (concept) · nothing is charged in this concept</p>
+<div class="lx-addrow" ref="{{ setCta }}"><div class="step gl-step-pill"><button onClick="{{ qMinus }}" aria-label="One less">−</button><b>{{ qty }}</b><button onClick="{{ qPlus }}" aria-label="One more">+</button></div><button class="gl-cta grow btn" onClick="{{ addMain }}">Add to bag · {{ lineTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button></div>
+<sc-if value="{{ p.isEv }}" hint-placeholder-val="{{ true }}"><button class="gl-cta ghost block" style="margin-top:10px" onClick="{{ toggleOpen }}" aria-pressed="{{ openP }}">{{ openLbl }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></sc-if>
+<p class="mono gl-fine">Free shipping · +{{ points }} Lovepoints (concept) · nothing is charged in this concept</p>
+</div>
 <div class="lx-acc"><sc-for list="{{ accs }}" as="a" hint-placeholder-count="3"><div class="{{ a.cls }}"><button onClick="{{ a.toggle }}" aria-expanded="{{ a.exp }}">{{ a.t }}<i></i></button><sc-if value="{{ a.on }}" hint-placeholder-val="{{ false }}"><div class="ab"><sc-for list="{{ a.body }}" as="b" hint-placeholder-count="2"><p style="margin:0 0 8px">{{ b }}</p></sc-for></div></sc-if></div></sc-for></div>
 </div>
 </div>
 </section>
 
+<section class="wrap gl-sec" aria-label="About the product">
+<div class="gl-chap"><span>(02) What it does</span><span>{{ p.cat }}</span></div>
+<p class="gl-idea gl-idea-st">{{ copyTxt }} <span class="w s lit">For {{ forTxt }}</span></p>
+</section>
+
 <sc-if value="{{ hasTones }}" hint-placeholder-val="{{ true }}">
-<section class="wrap sec" aria-label="Shades on five skin tones">
-<div class="sec-head"><div><span class="eyebrow">Swatches</span><h2 data-split class="h2" style="margin-top:14px">Every shade, <em>on five skin tones.</em></h2></div><p class="lead">How each shade sits on lighter and deeper skin. An illustration from the shade colours, not a photo: check your match in daylight.</p></div>
-<div class="tones">
+<section class="wrap gl-sec" aria-label="Shades on five skin tones">
+<div class="gl-chap"><span>(03) Swatches</span><span>Illustration · not a photo</span></div>
+<div class="gl-ph-g" style="margin-bottom:36px"><h2 class="gl-h2">Every shade, <em>on five skin tones.</em></h2><p class="gl-lead">How each shade sits on lighter and deeper skin, drawn from the shade colours. Check your match in daylight.</p></div>
+<div class="tones gl-tones">
 <div class="tones-h"><span></span><sc-for list="{{ toneHead }}" as="t" hint-placeholder-count="5"><span>{{ t }}</span></sc-for></div>
 <sc-for list="{{ toneRows }}" as="r" hint-placeholder-count="3"><div class="{{ r.cls }}"><button class="tones-n" onClick="{{ r.pick }}"><i class="sw" style="background: {{ r.hex }}"></i><span>{{ r.name }}<sc-if value="{{ r.match }}" hint-placeholder-val="{{ false }}"><small class="tm">Your match</small></sc-if></span></button><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5"><div class="tone" style="--skin: {{ c.skin }}"><sc-if value="{{ c.hasSw }}" hint-placeholder-val="{{ true }}"><img class="tone-sw" src="{{ c.sw }}" alt=""></sc-if><sc-if value="{{ c.noSw }}" hint-placeholder-val="{{ false }}"><span class="{{ c.cls }}" style="--c: {{ c.hex }}"></span></sc-if></div></sc-for></div></sc-for>
 </div>
 </section>
 </sc-if>
 
-<section class="wrap sec" aria-label="Try-on studio">
-<div class="sec-head"><div><span class="eyebrow">Try-on studio</span><h2 data-split class="h2" style="margin-top:14px">See the look <em>before you buy.</em></h2></div><p class="lead">Drag the line to compare bare and finished. Every control is a real product and shade.</p></div>
-<div class="cell tryon">
-<div class="cell-h" style="grid-column:1/-1"><span class="lbl">Illustration · not a photo</span><span class="lbl">Bare / with facelove</span></div>
+<section class="wrap gl-sec" aria-label="How to use">
+<div class="gl-chap"><span>(04) How to use</span><span>Step by step</span></div>
+<h2 class="gl-h2">Three steps. <em>No tools.</em></h2>
+<div class="gl-hows"><sc-for list="{{ howSteps }}" as="h" hint-placeholder-count="3"><div class="{{ h.cls }}"><span class="gl-how-n">{{ h.n }}</span><p>{{ h.t }}</p></div></sc-for></div>
+</section>
+
+<section class="gl-dark gl-tryon-sec" aria-label="Try-on studio">
+<div class="wrap gl-sec">
+<div class="gl-chap"><span>(05) Try-on studio</span><span>Illustration · not a photo</span></div>
+<div class="gl-ph-g" style="margin-bottom:36px"><h2 class="gl-h2">See the look <em>before you buy.</em></h2><p class="gl-lead">Drag the line to compare bare and finished. Every control is a real product and shade.</p></div>
+<div class="tryon gl-tryon">
 <div class="to-stage" onPointerDown="{{ splitDown }}" onPointerMove="{{ splitMove }}" onPointerUp="{{ splitUp }}" onPointerLeave="{{ splitUp }}">
 <canvas ref="{{ setTo }}" aria-label="Illustrated eye and brow showing the selected products and shades"></canvas>
 <div class="to-split" style="left: {{ splitPct }}%"><span>⟷</span></div>
 <span class="to-lbl" style="left:12px">Bare</span><span class="to-lbl" style="right:12px">With facelove</span>
 </div>
 <div class="to-ctrl">
-<sc-for list="{{ toRows }}" as="r" hint-placeholder-count="4"><div class="to-row"><div class="row between"><span class="lbl" style="color:var(--ink)">{{ r.title }}</span><span class="mute" style="font-size:12.5px">{{ r.shade }}</span></div><div class="row gap8" style="margin:8px 0"><sc-for list="{{ r.sws }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" style="background: {{ s.hex }}" aria-label="{{ s.name }}" onClick="{{ s.pick }}"></button></sc-for></div><label class="row gap12" style="font-size:12px;color:var(--mute)"><span style="min-width:64px">{{ r.lbl }}</span><input type="range" min="0" max="100" value="{{ r.val }}" onChange="{{ r.set }}" aria-label="{{ r.lbl }}" style="flex:1;accent-color:#1e1719"></label></div></sc-for>
-<button class="btn block" onClick="{{ addLook }}">Add this look · {{ lookTotal }}</button>
-<button class="btn line block" style="margin-top:8px" onClick="{{ openCam }}">Use my camera</button>
+<sc-for list="{{ toRows }}" as="r" hint-placeholder-count="4"><div class="to-row"><div class="row between"><span class="mono">{{ r.title }}</span><span class="gl-to-s">{{ r.shade }}</span></div><div class="row gap8" style="margin:10px 0"><sc-for list="{{ r.sws }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" style="background: {{ s.hex }}" aria-label="{{ s.name }}" onClick="{{ s.pick }}"></button></sc-for></div><label class="gl-range"><span>{{ r.lbl }}</span><input type="range" min="0" max="100" value="{{ r.val }}" onChange="{{ r.set }}" aria-label="{{ r.lbl }}"></label></div></sc-for>
+<button class="gl-cta block btn" onClick="{{ addLook }}">Add this look · {{ lookTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button>
+<button class="gl-cta ghost block" style="margin-top:8px" onClick="{{ openCam }}">Use my camera<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button>
 </div>
 </div>
+</div>
 </section>
 
-<section class="wrap sec" id="reviews" aria-label="Reviews">
-<div class="sec-head"><div><span class="eyebrow">Reviews</span><h2 class="h2" style="margin-top:14px">{{ revTitle }} <em>on the original store.</em></h2></div><p class="lead">{{ revLead }}</p></div>
-<div class="cells c3"><div><span class="lbl">This product</span><span class="big">{{ revBig }}</span><span class="stars"><i>★★★★★</i>{{ revSub }}</span></div><div><span class="lbl">Most reviewed in the store</span><span class="big">4,624</span><span class="mute" style="font-size:13px">Changing Foundation Stick</span></div><div><span class="lbl">Questions?</span><span class="h3" style="margin-top:6px">Ask the beauty advisor</span><a class="link" href="help.html" style="margin-top:6px">Open the advisor</a></div></div>
+<section class="wrap gl-sec" id="reviews" aria-label="Reviews">
+<div class="gl-chap"><span>(06) Reviews</span><span>On the original store</span></div>
+<div class="gl-revg">
+<div><h2 class="gl-h2">{{ revTitle }} <em>on the original store.</em></h2><p class="gl-lead" style="margin-top:18px">{{ revLead }}</p></div>
+<div class="gl-st light"><div><b class="gl-num">{{ revBig }}</b><span>This product<small>{{ revSub }}</small></span></div><div><b class="gl-num">4,624</b><span>Most reviewed<small>Changing Foundation Stick</small></span></div><a href="help.html"><b>Ask</b><span>Beauty advisor<small>Answers in plain words</small></span></a></div>
+</div>
 </section>
 
-<section class="wrap sec" aria-label="Complete your order">
-<div class="sec-head" style="margin-bottom:18px"><div><span class="eyebrow">Complete your routine</span><h2 data-split class="h2" style="margin-top:14px">Pairs well <em>with.</em></h2></div></div>
-<div class="ups ups-l"><sc-for list="{{ pairs }}" as="u" hint-placeholder-count="5"><div class="up"><div class="ped" style="aspect-ratio:1/1"><button onClick="{{ u.view }}" aria-label="{{ u.name }}" style="position:absolute;inset:0"></button><img class="p" src="{{ u.img }}" alt="" style="height:78%;margin-top:8%;pointer-events:none"><button class="up-add" onClick="{{ u.add }}" aria-label="{{ u.aria }}">+</button></div><b style="font-size:14.5px;font-weight:600">{{ u.name }}</b><span class="mute" style="font-size:13px">{{ u.price }}</span></div></sc-for></div>
+<section class="gl-rail-sec gl-pairs" aria-label="Pairs well with">
+<div class="wrap gl-sec" style="padding-bottom:0"><div class="gl-chap"><span>(07) Pairs well with</span><span>Swipe</span></div><h2 class="gl-h2">Complete <em>the routine.</em></h2></div>
+<div class="gl-rail-pin"><div class="gl-rail-track"><sc-for list="{{ pairsG }}" as="u" hint-placeholder-count="6"><article class="{{ u.cls }}"><div class="gl-rc-h"><button onClick="{{ u.view }}" style="text-align:left"><b>{{ u.name }}</b></button></div><button class="gl-rc-v" onClick="{{ u.view }}" aria-label="{{ u.name }}"><img src="{{ u.img }}" alt="{{ u.name }}"></button><div class="gl-rc-f"><div class="gl-rc-pr"><b>{{ u.price }}</b></div><button class="gl-add" onClick="{{ u.add }}" aria-label="{{ u.aria }}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button></div></article></sc-for></div></div>
 </section>
 
-<sc-if value="{{ sticky }}" hint-placeholder-val="{{ false }}"><div class="sbar" role="region" aria-label="Quick add"><img src="{{ frontImg }}" alt=""><div class="grow" style="min-width:0"><b style="font-size:14.5px">{{ p.name }}</b><br><span class="mute" style="font-size:12.5px">{{ shadeName }} · {{ lineTotal }}</span></div><button class="btn" onClick="{{ addMain }}">+ Add to bag</button></div></sc-if>
+<sc-if value="{{ sticky }}" hint-placeholder-val="{{ false }}"><div class="sbar gl-sbar" role="region" aria-label="Quick add"><img src="{{ frontImg }}" alt=""><div class="grow" style="min-width:0"><b>{{ p.name }}</b><span>{{ shadeName }} · {{ lineTotal }}</span></div><button class="gl-cta btn" onClick="{{ addMain }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button></div></sc-if>
 
 <sc-if value="{{ camOpen }}" hint-placeholder-val="{{ false }}">
 <div class="sheet-bg" onClick="{{ closeAll }}"></div>
-<div class="modal" role="dialog" aria-label="Camera try-on"><div class="sheet-h"><span class="lbl">Camera try-on · how it would work</span><button class="btn line xs" onClick="{{ closeAll }}">Close</button></div>
-<div style="padding:24px"><h3 class="h2" style="font-size:40px">Your face, your light, <em>on your device.</em></h3>
-<div class="tl" style="margin-top:18px"><sc-for list="{{ camSteps }}" as="t" hint-placeholder-count="4"><div><i>{{ t.n }}</i><span>{{ t.t }}</span><span></span></div></sc-for></div>
-<p class="mute" style="font-size:13px">Camera access is switched off in this design file. The illustrated studio uses the same controls.</p>
-<button class="btn" onClick="{{ closeAll }}">Back to the studio</button></div></div>
+<div class="modal" role="dialog" aria-label="Camera try-on"><div class="sheet-h"><span class="mono">Camera try-on · how it would work</span><button class="gl-ib dark" onClick="{{ closeAll }}" aria-label="Close">✕</button></div>
+<div style="padding:26px"><h3 class="gl-h3">Your face, your light, <em style="font-family:var(--serif);font-weight:400">on your device.</em></h3>
+<div class="gl-tl-card" style="margin-top:18px;max-width:none"><sc-for list="{{ camSteps }}" as="t" hint-placeholder-count="4"><div><i>{{ t.n }}</i><span>{{ t.t }}</span><span></span></div></sc-for></div>
+<p class="gl-fine mono">Camera access is switched off in this concept. The illustrated studio uses the same controls.</p>
+<button class="gl-cta btn" style="margin-top:14px" onClick="{{ closeAll }}">Back to the studio<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div></div>
 </sc-if>
 
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}"><img class="flyer" src="{{ flyImg }}" alt="" style="left: {{ flyX }}px; top: {{ flyY }}px; transform: scale({{ flyS }})"></sc-if>
-<div class="concept"><b>■</b> Unofficial concept by Ignacio Gauna · not affiliated with Facelove</div>
 </div>

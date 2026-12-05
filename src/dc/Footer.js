@@ -11,7 +11,7 @@ class Component extends DCLogic {
     return {
       rows: [['01', 'Shipping', 'Free on every order'], ['02', 'Support', 'Help center and beauty advisor'], ['03', 'Payment', 'Not active in this concept'], ['04', 'Club', 'Lovepoints and games · concept']].map(r => ({ n: r[0], k: r[1], v: r[2] })),
       markets: M.map(m => ({ v: m[0], t: m[1] })), mk: s.mk, pickMk: e => this.setState({ mk: e.target.value }),
-      shop: [['Home', 'index.html', null], ['All products', 'shop.html', 'All'], ['Eyes', 'shop.html', 'Eyes'], ['Face', 'shop.html', 'Face'], ['Bundles', 'shop.html', 'Bundles'], ['Build a routine', 'index.html#routine', null]].map(l => ({ t: l[0], h: l[1], go: l[2] ? setCat(l[2]) : () => {} })),
+      shop: [['Home', 'index.html', null], ['All products', 'shop.html', 'All'], ['Eyes', 'shop.html', 'Eyes'], ['Face', 'shop.html', 'Face'], ['Bundles', 'shop.html', 'Bundles'], ['Gifts and limited', 'gifts.html', null], ['Build a routine', 'index.html#routine', null]].map(l => ({ t: l[0], h: l[1], go: l[2] ? setCat(l[2]) : () => {} })),
       help: [['Track your order', 'account.html'], ['Help center', 'help.html'], ['Contact us', 'help.html'], ['About us', 'index.html#story'], ['Return and refund policy', 'help.html'], ['Shipping policies', 'help.html'], ['Accessibility', 'help.html']].map(l => ({ t: l[0], h: l[1] })),
       pays: ['American Express', 'Apple Pay', 'Bancontact', 'Bizum', 'Diners Club', 'Discover', 'Google Pay', 'Mastercard', 'MB WAY', 'PayPal', 'Satispay', 'Shop Pay', 'Visa'],
       email: s.email, onEmail: e => this.setState({ email: e.target.value, err: false }), emailErr: s.err,

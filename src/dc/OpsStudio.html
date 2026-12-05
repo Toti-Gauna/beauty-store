@@ -1,0 +1,44 @@
+<div class="ai">
+<div class="a-g3 ai-conn">
+<div class="a-p ai-c"><div class="ai-c-h"><span class="ai-logo cl">C</span><div><b>Claude</b><small>Orchestrator · writes the script, plans the edit, calls the tools</small></div></div><span class="ai-badge demo">Concept · not connected</span></div>
+<div class="a-p ai-c"><div class="ai-c-h"><span class="ai-logo hf">H</span><div><b>Higgsfield MCP</b><small>mcp.higgsfield.ai/mcp · shots and motion · uses plan credits</small></div></div><span class="ai-badge demo">Concept · not connected</span></div>
+<div class="a-p ai-c"><div class="ai-c-h"><span class="ai-logo el">11</span><div><b>ElevenLabs MCP</b><small>api.elevenlabs.io/v1/mcp · voice-over · OAuth</small></div></div><span class="ai-badge demo">Concept · not connected</span></div>
+</div>
+<div class="ai-g">
+<div class="a-p">
+<div class="a-ph"><h3>1 · Brief</h3><button class="a-btn ghost" onClick="{{ toggleCfg }}">{{ cfgTxt }}</button></div>
+<div class="ai-f"><span class="ai-lbl">Product</span><div class="a-chips"><sc-for list="{{ prods }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.go }}">{{ c.t }}</button></sc-for></div></div>
+<div class="ai-f"><span class="ai-lbl">Format</span><div class="a-chips"><sc-for list="{{ fmts }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.go }}">{{ c.t }}</button></sc-for></div></div>
+<div class="ai-f"><span class="ai-lbl">Angle</span><div class="a-chips"><sc-for list="{{ angs }}" as="c" hint-placeholder-count="4"><button class="{{ c.cls }}" onClick="{{ c.go }}">{{ c.t }}</button></sc-for></div></div>
+<div class="ai-f"><span class="ai-lbl">Voice · ElevenLabs</span><div class="a-chips"><sc-for list="{{ voices }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" onClick="{{ c.go }}">{{ c.t }}</button></sc-for></div></div>
+<div class="ai-rules"><b>Brand rules sent with every brief</b><span>Real prices and review counts only · no medical or age-reversal claims · AI-generated people are disclosed on screen · licensed music only · human approval before publishing</span></div>
+<button class="a-btn pri" onClick="{{ make }}">Plan the video · dry run</button>
+<sc-if value="{{ cfgOn }}" hint-placeholder-val="{{ false }}"><div class="ai-cfg"><span class="ai-lbl">Server-side sketch · Claude API with the MCP connector</span><pre>POST /v1/messages   (MCP connector beta header, per the current docs)
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 4000,
+  "mcp_servers": [
+    { "type": "url", "name": "higgsfield", "url": "https://mcp.higgsfield.ai/mcp", "authorization_token": "‹oauth token›" },
+    { "type": "url", "name": "elevenlabs", "url": "https://api.elevenlabs.io/v1/mcp", "authorization_token": "‹oauth token›" }
+  ],
+  "messages": [{ "role": "user", "content": "‹brief + brand rules + product facts›" }]
+}</pre><p class="ai-note">Tokens live on the server, never in the browser. Higgsfield and ElevenLabs both sign in with OAuth through their hosted MCP servers.</p></div></sc-if>
+</div>
+<div class="ai-side">
+<sc-if value="{{ notMade }}" hint-placeholder-val="{{ true }}"><div class="a-p ai-wait"><b>Pick a brief and plan the video.</b><span>You'll get the scenes, the voice-over script and the exact tool calls Claude would make.</span></div></sc-if>
+<sc-if value="{{ made }}" hint-placeholder-val="{{ false }}">
+<div class="a-p"><div class="a-ph"><h3>2 · Scenes · {{ total }}</h3><span class="a-tag">Higgsfield prompts</span></div>
+<div class="ai-tl"><sc-for list="{{ scenes }}" as="x" hint-placeholder-count="5"><i style="width: {{ x.w }}%"><b>{{ x.k }}</b></i></sc-for></div>
+<div class="ai-scenes"><sc-for list="{{ scenes }}" as="x" hint-placeholder-count="5"><div class="ai-sc"><span class="num">{{ x.n }}</span><div><b>{{ x.k }} · {{ x.tc }}</b><p>{{ x.prompt }}</p><small>On screen: “{{ x.ost }}”</small></div></div></sc-for></div></div>
+<div class="a-p"><div class="a-ph"><h3>3 · Voice-over</h3><span class="a-tag">{{ voChars }} characters</span></div><p class="ai-vo">{{ vo }}</p></div>
+<div class="a-p"><div class="a-ph"><h3>4 · Tool calls</h3><span class="a-tag">Dry run · nothing was called</span></div><div class="ai-calls"><sc-for list="{{ calls }}" as="c" hint-placeholder-count="7"><div><span class="num">{{ c.n }}</span><b>{{ c.tool }}</b><code>{{ c.args }}</code></div></sc-for></div></div>
+</sc-if>
+</div>
+</div>
+<div class="a-g2">
+<div class="a-p"><div class="a-ph"><h3>Render queue</h3><span class="ai-badge demo">Demo data</span></div><div class="ai-queue"><sc-for list="{{ queue }}" as="q" hint-placeholder-count="4"><div class="{{ q.cls }}"><span>{{ q.t }}</span><b>{{ q.st }}</b><small>{{ q.when }}</small></div></sc-for></div></div>
+<div class="a-p"><div class="a-ph"><h3>Impact of the studio</h3><span class="ai-badge demo">Demo data</span></div>
+<div class="ai-mini"><div><b>3.1×</b><span>More ad variations a week</span></div><div><b>2 days → 3 h</b><span>Brief to first cut</span></div><div><b>+0.8 pt</b><span>Hook rate (3 s views)</span></div><div><b>2.4 vs 1.7</b><span>ROAS vs control ads</span></div></div>
+<p class="ai-note">How we'd measure: a holdout of ads made the old way, same budget and audience for 14 days; hook rate and ROAS from the ad platform, time from the queue log.</p></div>
+</div>
+</div>

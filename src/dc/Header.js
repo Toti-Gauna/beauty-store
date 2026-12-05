@@ -43,7 +43,7 @@ class Component extends DCLogic {
     const close = { mega: false, search: false, bag: false, menu: false };
     const finder = () => { this.setState(close); window.dispatchEvent(new CustomEvent('fl:finder')); };
     const setNeed = n => () => { try { localStorage.setItem('fl3_open', 'need:' + n); } catch (e) {} };
-    const L = [['Bundles', 'shop.html', 'bundles', setCat('Bundles')], ['Build a routine', 'index.html#routine', 'routine', null], ['Help', 'help.html', 'help', null]];
+    const L = [['Limited', 'gifts.html#limited', 'limited', null], ['Gifts', 'gifts.html', 'gifts', null], ['Help', 'help.html', 'help', null]];
     const CONCERNS = [['Thinning lashes', 'Lashes', 'Mascara and serum for lashes that have changed'], ['Glow for mature skin', 'Glow', 'Foundation and primer that add light'], ['Fine lines', 'Fine lines', 'Formulas that do not settle into lines'], ['Fuller brows and lids', 'Definition', 'Pencil and shadow stick, no tools needed']];
     const T = [['Concept', ' · unofficial, nothing is charged ·', true, false], ['Cyber Monday', ' up to 60% off', false, false], ['Free shipping', ' on every order', false, false], ['Best seller', ' Everlove Mascara · $29, was $60', false, false], ['New', ' Changing Foundation Stick', false, false], ['Club', ' Lovepoints on every order · concept', false, false], ['Game', ' Match the Glow ·', false, true]];
     const tick = T.concat(T).map(t => ({ k: t[0], v: t[1], reset: t[2], play: t[3] }));
@@ -91,7 +91,7 @@ class Component extends DCLogic {
       sub: money(sub), hasDisc: routine, disc: money(disc), total: money(sub - disc),
       goCheckout: () => { try { localStorage.setItem('fl3_open', 'checkout'); } catch (e) {} },
       menuOn: s.menu,
-      mlinks: [['Shop all', 'shop.html', '10', setCat('All')], ['Eyes', 'shop.html', '4', setCat('Eyes')], ['Face', 'shop.html', '3', setCat('Face')], ['Bundles', 'shop.html', '3', setCat('Bundles')], ['Thinning lashes', 'shop.html', 'Concern', setNeed('Lashes')], ['Glow for mature skin', 'shop.html', 'Concern', setNeed('Glow')], ['Build a routine', 'index.html#routine', '−10%', null], ['Help & advisor', 'help.html', 'FAQ', null], ['Track your order', 'account.html', 'Order', null], ['Club', 'club.html', 'Points', null], ['Games', 'play-match.html', 'Play', null]].map(l => ({ label: l[0], href: l[1], k: l[2], go: l[3] || (() => {}) })),
+      mlinks: [['Shop all', 'shop.html', '10', setCat('All')], ['Eyes', 'shop.html', '4', setCat('Eyes')], ['Face', 'shop.html', '3', setCat('Face')], ['Bundles', 'shop.html', '3', setCat('Bundles')], ['Thinning lashes', 'shop.html', 'Concern', setNeed('Lashes')], ['Glow for mature skin', 'shop.html', 'Concern', setNeed('Glow')], ['Gifts and limited', 'gifts.html', 'New', null], ['Build a routine', 'index.html#routine', '−10%', null], ['Help & advisor', 'help.html', 'FAQ', null], ['Track your order', 'account.html', 'Order', null], ['Club', 'club.html', 'Points', null], ['Games', 'play-match.html', 'Play', null]].map(l => ({ label: l[0], href: l[1], k: l[2], go: l[3] || (() => {}) })),
       bHome: a === 'home' ? 'on' : '', bShop: a === 'shop' || a === 'product' ? 'on' : '', bClub: a === 'club' || a === 'play' ? 'on' : '', bFinder: finder, bAcc: a === 'account' ? 'on' : ''
     };
   }

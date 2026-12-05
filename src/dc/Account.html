@@ -1,9 +1,10 @@
-<div class="fl {{ rootCls }}">
+<div class="fl gl {{ rootCls }}">
 <dc-import name="Header" active="account" hint-size="100%,108px"></dc-import>
-<section class="wrap" style="padding-top:26px">
-<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Your account</b></nav>
+<section class="wrap gl-ph">
+<div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Your account</b></nav><span class="mono">Demo profile · saved on this device</span></div>
+<div class="gl-chap"><span>(01) Your account</span><span>Orders · rebuy · favorites · gifts</span></div>
 <div class="acc-top" style="margin-top:18px">
-<div><span class="eyebrow">Demo profile · saved on this device</span><h1 data-split class="h1" style="margin-top:14px;font-size:clamp(44px,5.4vw,84px)">Hello, <em>beautiful.</em></h1></div>
+<div><h1 class="gl-h2 xl">Hello, <em>beautiful</em><i class="gl-dot"></i></h1></div>
 <a class="mcard" href="club.html"><span class="logo" style="font-size:20px">face<i>love</i><b></b></span><span class="lbl" style="color:var(--ink)">Lovepoints · {{ tier }}</span><span class="price" style="font-size:40px">{{ pts }} pts</span><span class="lbl">{{ toNext }}</span></a>
 </div>
 <div class="cells" style="margin-top:22px"><sc-for list="{{ stats }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="text-align:left"><span class="lbl">{{ c.k }}</span><span class="big">{{ c.v }}</span><span class="mute" style="font-size:13px">{{ c.d }}</span></button></sc-for></div>

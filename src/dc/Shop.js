@@ -25,7 +25,7 @@ class Component extends DCLogic {
     const view = open === 'checkout' ? 'checkout' : (props.view || 'catalog');
     const prefs = ls('fl3_prefs', {});
     this.state = { view, step: 0, cat: open.indexOf('cat:') === 0 ? open.slice(4) : 'All', needs: open.indexOf('need:') === 0 ? [open.slice(5)] : [], inStock: false, sale: false, pmin: '', pmax: '', q: '', sort: 'featured', cart: ls('fl3_cart', []), favs: ls('fl3_favs', []), cmp: [], cmpModal: false, qv: null, qvSh: 0, code: '', codeOk: false, codeMsg: '', comfort: !!prefs.comfort, toasts: [],
-      f: { email: '', first: '', last: '', country: 'United States', addr: '', city: '', zip: '' }, err: {}, pay: 0, terms: false, orderNo: '' };
+      f: { email: '', first: '', last: '', country: 'United States', addr: '', city: '', zip: '' }, err: {}, pay: 0, terms: false, orderNo: '', gift: false, giftMsg: '' };
   }
   componentDidMount() {
     this.onCart = () => { try { this.setState({ cart: JSON.parse(localStorage.getItem('fl3_cart') || '[]') }); } catch (e) {} };
@@ -55,7 +55,7 @@ class Component extends DCLogic {
     const rdisc = routine ? Math.round(sub * 10) / 100 : 0, cdisc = s.codeOk ? Math.round((sub - rdisc) * 10) / 100 : 0, total = sub - rdisc - cdisc;
     const qvP = s.qv ? this.by[s.qv] : null;
     const card = p => { const on = favOf(p.id), c = s.cmp.indexOf(p.id) >= 0; return { name: p.name, sub: p.sub, cat: p.cat, img: p.img, alt: p.alt, price: money(p.price), was: p.was ? money(p.was) : '', stars: p.rev ? '★★★★★' : '', rev: p.rev ? fmt(p.rev) + ' reviews' : '', hasRev: !!p.rev, revN: p.rev ? fmt(p.rev) : '', tag: p.save ? 'Save ' + p.save + '%' : p.id === 'foundation-stick' ? 'New' : '', hasTag: !!p.save || p.id === 'foundation-stick', tagCls: 'lx-tag' + (p.save ? ' save' : ''),
-      sws: p.shades.slice(0, 5).map(x => x[1]), swTxt: p.shades.length > 1 ? p.shades.length + ' shades' : p.shades[0][0], cls: 'lx-card hasalt', favCls: 'fav' + (on ? ' on' : ''), favAria: on ? 'Remove from favorites' : 'Save to favorites',
+      sws: p.shades.slice(0, 5).map(x => x[1]), swTxt: p.shades.length > 1 ? p.shades.length + ' shades' : p.shades[0][0], cls: 'gl-pc hasalt v-' + ['paper', 'mist', 'glow', 'ink'][(p.added + Math.floor(p.added / 3)) % 4], n: String(p.added + 1).padStart(2, '0'), favCls: 'fav' + (on ? ' on' : ''), favAria: on ? 'Remove from favorites' : 'Save to favorites',
       cmpCls: 'cmp' + (c ? ' on' : ''), cmpP: c ? 'true' : 'false', cmpMark: c ? '✓' : '',
       cmp: () => this.setState(st => ({ cmp: c ? st.cmp.filter(x => x !== p.id) : st.cmp.concat([p.id]).slice(-3) })), qv: () => this.setState({ qv: p.id, qvSh: 0 }),
       add: () => this.add(p.id), fav: () => this.fav(p.id), view: () => this.pdp(p.id) }; };
@@ -74,10 +74,10 @@ class Component extends DCLogic {
       isCatalog: s.view === 'catalog', isCart: s.view === 'cart', isCheckout: s.view === 'checkout', isDone: s.view === 'done',
       catTitle: s.cat === 'All' ? 'All products' : s.cat === 'Saved' ? 'Your favorites' : s.cat, catEyebrow: s.cat === 'Saved' ? 'Saved on this device' : 'Collection',
       catLead: s.cat === 'Bundles' ? 'Ready-made routines that save up to 35% against the single products.' : s.cat === 'Saved' ? 'The products you marked with the heart.' : 'Makeup made for mature skin, lashes and eyes. Free shipping on every order.',
-      catCells: CATS.concat([['Saved', 'Favorites']]).map((c, i) => { const ps = this.P.filter(p => c[0] === 'All' || p.cat === c[0] || (c[0] === 'Saved' && favOf(p.id))); const from = ps.length ? Math.min.apply(null, ps.map(p => p.price)) : 0; return { n: '0' + (i + 1), name: c[1], sub: c[0] === 'Lips' ? 'On the original store' : c[0] === 'Saved' ? s.favs.length + ' saved' : ps.length + ' products · from $' + from, cls: s.cat === c[0] ? 'on' : '', pick: () => this.setState({ cat: c[0] }) }; }),
-      needs: NEEDS.map(n => { const on = s.needs.indexOf(n) >= 0, cnt = this.P.filter(p => p.need.indexOf(n) >= 0).length; return { name: n, count: String(cnt), mark: on ? '✓' : '', pressed: on ? 'true' : 'false', cls: 'chk' + (on ? ' on' : ''), pick: () => this.setState(st => ({ needs: on ? st.needs.filter(x => x !== n) : st.needs.concat([n]) })) }; }),
-      inStockCls: 'chk' + (s.inStock ? ' on' : ''), inStockP: s.inStock ? 'true' : 'false', inStockMark: s.inStock ? '✓' : '', toggleStock: () => this.setState({ inStock: !s.inStock }),
-      saleCls: 'chk' + (s.sale ? ' on' : ''), saleP: s.sale ? 'true' : 'false', saleMark: s.sale ? '✓' : '', saleCount: String(this.P.filter(p => p.save).length), toggleSale: () => this.setState({ sale: !s.sale }),
+      catCells: CATS.concat([['Saved', 'Favorites']]).map((c, i) => { const ps = this.P.filter(p => c[0] === 'All' || p.cat === c[0] || (c[0] === 'Saved' && favOf(p.id))); const from = ps.length ? Math.min.apply(null, ps.map(p => p.price)) : 0; return { n: '0' + (i + 1), name: c[1], sub: c[0] === 'Lips' ? 'On the original store' : c[0] === 'Saved' ? s.favs.length + ' saved' : ps.length + ' products · from $' + from, cls: 'gl-seg-b' + (s.cat === c[0] ? ' on' : ''), sel: s.cat === c[0] ? 'true' : 'false', count: c[0] === 'Saved' ? String(s.favs.length) : String(ps.length), pick: () => this.setState({ cat: c[0] }) }; }),
+      needs: NEEDS.map(n => { const on = s.needs.indexOf(n) >= 0, cnt = this.P.filter(p => p.need.indexOf(n) >= 0).length; return { name: n, count: String(cnt), mark: on ? '✓' : '', pressed: on ? 'true' : 'false', cls: 'gl-fchip' + (on ? ' on' : ''), pick: () => this.setState(st => ({ needs: on ? st.needs.filter(x => x !== n) : st.needs.concat([n]) })) }; }),
+      inStockCls: 'gl-fchip' + (s.inStock ? ' on' : ''), inStockP: s.inStock ? 'true' : 'false', inStockMark: s.inStock ? '✓' : '', toggleStock: () => this.setState({ inStock: !s.inStock }),
+      saleCls: 'gl-fchip' + (s.sale ? ' on' : ''), saleP: s.sale ? 'true' : 'false', saleMark: s.sale ? '✓' : '', saleCount: String(this.P.filter(p => p.save).length), toggleSale: () => this.setState({ sale: !s.sale }),
       pmin: s.pmin, pmax: s.pmax, setMin: e => this.setState({ pmin: e.target.value.replace(/[^0-9.]/g, '') }), setMax: e => this.setState({ pmax: e.target.value.replace(/[^0-9.]/g, '') }),
       clearAll: () => this.setState({ cat: 'All', needs: [], sale: false, inStock: false, pmin: '', pmax: '', q: '' }),
       countTxt: items.length + (items.length === 1 ? ' product' : ' products'), q: s.q, setQ: e => this.setState({ q: e.target.value }),
@@ -88,23 +88,24 @@ class Component extends DCLogic {
       qvOn: !!qvP, closeQv: () => this.setState({ qv: null }),
       qv: qvP ? { img: qvP.img, cat: qvP.cat, name: qvP.name, sub: qvP.sub, stars: qvP.rev ? '★★★★★' : '', rev: qvP.rev ? fmt(qvP.rev) + ' reviews' : '', price: '$' + qvP.price, was: qvP.was ? '$' + qvP.was : '', view: () => this.pdp(qvP.id), add: () => { this.add(qvP.id, qvP.shades[s.qvSh][0]); this.setState({ qv: null }); }, shades: qvP.shades.map((x, i) => ({ name: x[0], hex: x[1], cls: 'opt' + (i === s.qvSh ? ' on' : ''), pick: () => this.setState({ qvSh: i }) })) } : { img: '', cat: '', name: '', sub: '', stars: '', rev: '', price: '', was: '', view: () => {}, add: () => {}, shades: [] },
       lines: lines.map(lineOf), empty: lines.length === 0, countN: String(countN),
-      bagPct: String(Math.min(100, Math.round(kinds / 3 * 100))), bagSeg: [0, 1, 2].map(i => ({ cls: i < kinds ? 'on' : '' })),
+      bagPct: String(Math.min(100, Math.round(kinds / 3 * 100))), bagSeg: [0, 1, 2].map(i => ({ cls: i < kinds ? 'on' : '' })), kindsTxt: Math.min(3, kinds) + ' of 3', routineOn: routine,
       routineCls: 'tag ' + (routine ? 'ok' : 'line'), routineTag: routine ? '✓ Routine −10% · concept' : 'Routine −10% at 3 products',
       bagMsg: routine ? 'Routine complete: 10% off applied in this concept. Shipping is free.' : lines.length ? 'Add ' + (3 - kinds) + ' more different product' + (3 - kinds > 1 ? 's' : '') + ' to unlock the routine discount (concept).' : 'Shipping is free on every order.',
       pts: String(Math.round(total)),
-      ups: ['shine-define', 'ironboost', 'browgenius', 'dream-primer', 'daily-trio'].filter(id => !lines.find(l => l.id === id)).slice(0, 5).map(id => ({ img: this.by[id].img, name: this.by[id].name, price: '$' + this.by[id].price, aria: 'Add ' + this.by[id].name, add: () => this.add(id) })),
+      giftOn: s.gift, giftCls: 'gl-gift' + (s.gift ? ' on' : ''), giftP: s.gift ? 'true' : 'false', toggleGift: () => this.setState({ gift: !s.gift }), giftMsg: s.giftMsg, setGiftMsg: e => this.setState({ giftMsg: e.target.value.slice(0, 160) }), giftLeft: String(160 - s.giftMsg.length),
+      ups: ['shine-define', 'ironboost', 'browgenius', 'dream-primer', 'daily-trio'].filter(id => !lines.find(l => l.id === id)).slice(0, 5).map(id => ({ img: this.by[id].img, name: this.by[id].name, price: money(this.by[id].price), aria: 'Add ' + this.by[id].name, add: () => this.add(id) })),
       code: s.code, setCode: e => this.setState({ code: e.target.value, codeMsg: '' }), codeMsg: s.codeMsg || 'Concept code: CONCEPT10', codeMsgCls: s.codeOk ? 'tag ok' : s.codeMsg ? 'err' : 'mute',
       apply: () => { const ok = s.code.trim().toUpperCase() === 'CONCEPT10'; this.setState({ codeOk: ok, codeMsg: ok ? '✓ 10% off applied · concept' : 'That code does not exist in this concept.' }); },
       sub: money(sub), hasRoutine: routine, rdisc: money(rdisc), hasCode: s.codeOk, cdisc: money(cdisc), total: money(total),
       toCheckout: () => { if (lines.length) this.go('checkout', 0); }, backCart: () => this.go('cart'),
-      steps: ['Contact & delivery', 'Payment', 'Review'].map((n, i) => ({ n: '0' + (i + 1), name: n, cls: 'co-s' + (i === s.step ? ' cur' : i < s.step ? ' done' : ''), go: () => { if (i < s.step) this.setState({ step: i }); } })),
+      steps: ['Contact & delivery', 'Payment', 'Review'].map((n, i) => ({ n: '0' + (i + 1), name: n, cls: 'gl-seg-b' + (i === s.step ? ' on' : i < s.step ? ' done' : ''), go: () => { if (i < s.step) this.setState({ step: i }); } })),
       st0: s.step === 0, st1: s.step === 1, st2: s.step === 2, f: s.f, e: s.err,
       set: { email: setF('email'), first: setF('first'), last: setF('last'), country: setF('country'), addr: setF('addr'), city: setF('city'), zip: setF('zip') },
       countries: ['United States', 'United Kingdom', 'Germany', 'France', 'Australia', 'Canada', 'Denmark', 'Sweden', 'New Zealand'],
       next0: () => { if (valid0()) this.setState({ step: 1 }); }, next1: () => this.setState({ step: 2 }), back: () => this.setState({ step: Math.max(0, s.step - 1) }), edit0: () => this.setState({ step: 0 }), edit1: () => this.setState({ step: 1 }),
-      pays: PAYS.map((p, i) => ({ name: p[0], sub: p[1], k: p[2], cls: 'opt' + (s.pay === i ? ' on' : ''), pick: () => this.setState({ pay: i }) })), payName: PAYS[s.pay][0],
+      pays: PAYS.map((p, i) => ({ name: p[0], sub: p[1], k: p[2], cls: 'gl-radio' + (s.pay === i ? ' on' : ''), pick: () => this.setState({ pay: i }) })), payName: PAYS[s.pay][0],
       shipTo: [s.f.first + ' ' + s.f.last, s.f.addr, [s.f.city, s.f.zip].filter(Boolean).join(' '), s.f.country].filter(x => x && x.trim()).join(' · '),
-      termsCls: 'chk' + (s.terms ? ' on' : ''), termsP: s.terms ? 'true' : 'false', termsMark: s.terms ? '✓' : '', toggleTerms: () => this.setState({ terms: !s.terms }), noPlace: !s.terms || !lines.length,
+      termsCls: 'chk gl-terms' + (s.terms ? ' on' : ''), termsP: s.terms ? 'true' : 'false', termsMark: s.terms ? '✓' : '', toggleTerms: () => this.setState({ terms: !s.terms }), noPlace: !s.terms || !lines.length,
       place: () => { if (!s.terms) return; const no = 'FL-' + (2500 + Math.floor(Math.random() * 400)); try { localStorage.setItem('fl3_lastorder', JSON.stringify({ no, lines: s.cart, total, at: Date.now(), name: s.f.first })); } catch (e) {} this.setState({ orderNo: no }); this.saveCart([]); this.go('done'); },
       firstName: s.f.first || 'beautiful', orderNo: s.orderNo,
       tl: [['Order placed', 'Concept order, nothing charged', 'Now', 'done', '✓'], ['Packed', 'You get an email when it ships', 'Next', 'cur', '2'], ['Shipped', 'Tracking link by email', 'Later', '', '3'], ['Delivered', 'Free shipping', 'Later', '', '4']].map(t => ({ name: t[0], sub: t[1], when: t[2], cls: t[3], mark: t[4] })),

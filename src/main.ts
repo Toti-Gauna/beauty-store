@@ -25,6 +25,7 @@ const pages: Record<string, () => Promise<{ default: any }>> = {
   Shop: () => import('./dc/Shop.js'),
   Product: () => import('./dc/Product.js'),
   Account: () => import('./dc/Account.js'),
+  Gifts: () => import('./dc/Gifts.js'),
   Advisor: () => import('./dc/Advisor.js'),
   Club: () => import('./pages/club'),
   'Game-Ninja': () => import('./pages/ninja'),

@@ -145,6 +145,8 @@ class Component extends DCLogic {
       openCam: () => this.setState({ cam: true }), camOpen: s.cam, closeAll: () => this.setState({ cam: false }),
       camSteps: ['We ask for camera access once, with a clear reason.', 'Face landmarks are found in the browser, frame by frame.', 'Lashes, brows, lids and glow are drawn with the shades you picked.', 'Nothing is uploaded. Close the tab and it is gone.'].map((t, i) => ({ n: String(i + 1), t })),
       revTitle: p.rev ? p.rev.toLocaleString('en-US') + ' reviews' : 'Reviews live', revLead: p.rev ? 'That is the count on facelove-cosmetics.com today. The review texts belong to their writers and stay on the original store.' : 'This product has no review count in the concept data. Reviews are collected on the original store.',
+      howSteps: p.how.map((h, i) => ({ n: '0' + (i + 1), t: h, cls: 'gl-how v-' + ['paper', 'glow', 'ink'][i % 3] })), forTxt: p.forTxt.charAt(0).toLowerCase() + p.forTxt.slice(1), copyTxt: p.copy,
+      pairsG: pairs.map((u, i) => Object.assign({}, u, { cls: 'gl-rc v-' + ['paper', 'glow', 'ink', 'slate'][i % 4] })),
       revBig: p.rev ? p.rev.toLocaleString('en-US') : '—', revSub: p.rev ? 'on the original store' : 'see the original store',
       pairs, sticky: s.sticky,
       toasts: s.toasts, flyOn: !!s.fly, flyImg: s.fly ? s.fly.img : '', flyX: s.fly ? Math.round(s.fly.x) : 0, flyY: s.fly ? Math.round(s.fly.y) : 0, flyS: s.fly ? s.fly.s : 1

@@ -1,8 +1,9 @@
-<div class="fl {{ rootCls }}">
+<div class="fl gl {{ rootCls }}">
 <dc-import name="Header" active="help" hint-size="100%,108px"></dc-import>
-<section class="wrap" style="padding-top:26px">
-<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Help center</b></nav>
-<div class="sec-head" style="margin-top:18px"><div><span class="eyebrow">Help center · about us · contact</span><h1 data-split class="h1" style="margin-top:14px;font-size:clamp(44px,5.4vw,84px)">How can we <em>help?</em></h1></div>
+<section class="wrap gl-ph">
+<div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Help center</b></nav><span class="mono">Help center · about us · contact</span></div>
+<div class="gl-chap"><span>(01) Help</span><span>Answers in plain words</span></div>
+<div class="sec-head" style="margin-top:18px"><div><h1 class="gl-h2 xl">How can we <em>help?</em></h1></div>
 <div class="srch" style="min-width:min(420px,100%);height:52px;cursor:text"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><input value="{{ fq }}" onChange="{{ setFq }}" placeholder="Search questions: shipping, returns, shades…" aria-label="Search questions" style="border:0;outline:0;background:transparent;width:100%;font-size:15px"></div></div>
 <div class="cells c3"><a href="account.html"><span class="num acc" style="font-size:12px">01</span><span class="h3">Track your order</span><span class="mute" style="font-size:13.5px">Every carrier scan, from packed to delivered.</span></a><button onClick="{{ goReturns }}" style="text-align:left;display:flex;flex-direction:column;gap:6px"><span class="num acc" style="font-size:12px">02</span><span class="h3">Returns and refunds</span><span class="mute" style="font-size:13.5px">How the policy of the original store works.</span></button><button onClick="{{ focusChat }}" style="text-align:left;display:flex;flex-direction:column;gap:6px"><span class="num acc" style="font-size:12px">03</span><span class="h3">Ask the advisor</span><span class="mute" style="font-size:13.5px">Product help in plain words, any time.</span></button></div>
 </section>

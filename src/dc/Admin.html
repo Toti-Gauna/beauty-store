@@ -63,6 +63,9 @@
 </div>
 </sc-if>
 
+<sc-if value="{{ isImpact }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsImpact" on-go="{{ goMod }}"></dc-import></sc-if>
+<sc-if value="{{ isRag }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsRag"></dc-import></sc-if>
+<sc-if value="{{ isStudio }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsStudio"></dc-import></sc-if>
 <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
 <div class="a-g4"><sc-for list="{{ ordStats }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><h3>{{ k.name }}</h3><div class="v num">{{ k.v }}</div><span class="sub">{{ k.sub }}</span></div></sc-for></div>
 <div class="a-p">

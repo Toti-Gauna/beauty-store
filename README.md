@@ -21,6 +21,7 @@ Prices, review counts and shade names are the ones listed on the original store 
 | `account.html` | Order tracking with route map, rebuy reminders, favorites, gift studio, preferences |
 | `help.html` | Help center FAQ and a beauty advisor that answers from a fixed, honest list |
 | `club.html` + five `play-*.html` games | Lovepoints club, advent calendar, medals unlocked by real scores, Lash Ninja, Match the Glow, Scratch & Glow, Lash Lift, Shade Drop |
+| `gifts.html` | Limited drops with countdown, gift finder, ready-to-give sets, gift card preview |
 | `ops.html` | Ops panel with demo data: to-do list by urgency, KPIs, orders, stock cover, segments, campaign builder with live pop-up preview, review moderation, support inbox with drafted replies, 34 job heartbeats, dead-letter queue, roles and audit log |
 
 ## Art direction
@@ -35,6 +36,24 @@ Prices, review counts and shade names are the ones listed on the original store 
 ## Shade finder
 
 Four questions (skin tone, undertone, hair colour, lash look) suggest a starting shade of Changing Foundation Stick, BrowGenius and Everlove. The match is saved on the device and carried into every product page and the try-on studio. It is a starting point from the shade names, not a colour-science match, and the UI says so.
+
+## Gifts and limited drops
+
+`gifts.html`: three limited drops proposed from real products (Holiday Glow Box, a Royal Blue edition of Everlove, the Autumn Edit in a
+holiday sleeve) with a live countdown to a concept date, demo stock and a "Notify me" list saved on the device; a three-tap gift finder over
+the real catalogue; the ready-to-give bundles; a gift card preview; and a free gift box and note that can be switched on in the bag.
+Drops, their prices and the date are concept proposals and are labelled as such.
+
+## Ops panel: Impact, Knowledge RAG, Video studio
+
+- **Impact**: one job and one number per feature (RAG, video studio, limited drops, gifts). Each number is badged *Live* (computed in the
+  browser now) or *Demo data* (what we would track, with how it would be measured).
+- **Knowledge RAG** (`src/dc/ragcore.js`): 14 documents written from this concept's own pages, chunked and indexed with BM25 in the browser.
+  Answers are extractive with numbered citations, out-of-scope questions are refused instead of guessed, and a 12-question eval set reports
+  hit rate at 3 and MRR live. In production Claude writes the reply from the same chunks.
+- **Video studio**: a brief (product, format, angle, voice) becomes a five-scene plan with Higgsfield prompts, an ElevenLabs voice-over and the
+  exact MCP tool calls Claude would make, as a dry run. It shows the server-side sketch for the Claude API MCP connector with the hosted
+  Higgsfield (`https://mcp.higgsfield.ai/mcp`) and ElevenLabs (`https://api.elevenlabs.io/v1/mcp`) servers. Nothing is called from the browser.
 
 ## Motion
 
