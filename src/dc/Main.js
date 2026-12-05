@@ -101,7 +101,7 @@ class Component extends DCLogic {
     const mmImgs = [ev.img, this.by['shine-define'].img, this.by.browgenius.img];
     const G = this.glow(s, money, fmt);
     return {
-      ...G,
+      ...G, turnSw: [['Intense Black', '#18141a'], ['Balm Brown', '#5a3a2c'], ['Royal Blue', '#24357a']].map((x, i) => ({ name: x[0], img: 'assets/sw/everlove-' + i + '.webp', dot: 'background:' + x[1] })), turnAdd: e => this.add('everlove', null, e), turnPdp: () => this.pdp('everlove'),
       concerns: [['Thinning lashes', 'Lashes', 'Length and care for lashes that have changed', ['everlove', 'ironboost']], ['Glow for mature skin', 'Glow', 'Light-reflecting bases that do not look flat', ['foundation-stick', 'dream-primer', 'color-foundation']], ['Fine lines', 'Fine lines', 'Smooth first, then a base that stays put', ['dream-primer', 'foundation-stick']], ['Sparse brows and lids', 'Definition', 'Pencil and shadow stick, no brushes needed', ['browgenius', 'shine-define']]].map((c, i) => ({ n: '0' + (i + 1), name: c[0], sub: c[2], count: c[3].length + ' products', imgs: c[3].map(id => this.by[id].img), go: () => { try { localStorage.setItem('fl3_open', 'need:' + c[1]); } catch (e) {} } })),
       openFinder: () => window.dispatchEvent(new CustomEvent('fl:finder')),
       sfTones: [['Fair', '#f1d6c4', 0], ['Light', '#e6c0a4', 0], ['Medium', '#cf9f7e', 1], ['Tan', '#a8744f', 2], ['Deep', '#6e4630', 2]].map(t => ({ name: t[0], skin: t[1], sw: 'assets/sw/foundation-stick-' + t[2] + '.webp', shade: fs.shades[t[2]][0] })),

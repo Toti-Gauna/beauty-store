@@ -26,13 +26,14 @@ Prices, review counts and shade names are the ones listed on the original store 
 
 ## Art direction
 
-- **Signature (Vanity layer, `src/styles/vanity.css`)**: an arched vanity mirror with warm bulbs that switch on one by one, pearlescent shimmer on the serif italics and buttons, glass reflections under the products, arched mirror windows inside every card and on the product stage, a warm light that follows the cursor across dark sections, and a fine film grain.
+- **Signature (Vanity layer, `src/styles/vanity.css`)**: an arched vanity mirror with warm bulbs that switch on one by one, pearlescent shimmer on the serif italics and buttons, glass reflections under the products, arched mirror windows inside every card and on the product stage, a warm light that follows the cursor across dark sections, and a fine film grain. A tapered, hand-drawn liner stroke paints itself under the italic word of every title, product photos get a round loupe on hover, and the Club and the five games use the same night palette (lilac and pearl, no gold).
 
 - **Palette**: paper `#f3f0ec`, ink `#151217`, slate `#2b2430` and a lilac glow `#c9a7ff` that echoes the packaging.
 - **Type**: Inter Tight 800 for display, Instrument Serif italics for the accents, JetBrains Mono for chapter labels. All self-hosted with Fontsource.
 - **Home**: a hero over a turning sphere of dots in five skin tones (`Orb`, canvas), a ticker band, a statement that lights up word by word,
   a pinned horizontal rail of all ten products, a concern list with a pointer preview, four stacked routine steps, a live shade match,
-  review counts over a 360° render, kinetic product words, a glow club band and the story.
+  a pinned **spotlight** where Everlove turns 720° as you scroll while the copy moves through formula, ritual and the three shades
+  (the background goes from night to slate to pearl), review counts over a 360° render, kinetic product words, a glow club band and the story.
 - **Swatches**: `scripts/make-swatches.py` renders a cream swipe or a pencil/mascara stroke for every shade (numpy + Pillow). They are illustrations of the shade colours and are labelled as such.
 
 ## Shade finder
@@ -46,7 +47,13 @@ holiday sleeve) with a live countdown to a concept date, demo stock and a "Notif
 the real catalogue; the ready-to-give bundles; a gift card preview; and a free gift box and note that can be switched on in the bag.
 Drops, their prices and the date are concept proposals and are labelled as such.
 
-## Ops panel: Impact, Knowledge RAG, Video studio
+## Ops panel: Impact, Knowledge RAG, Video studio, Drops & gifts
+
+- **Structure**: the sidebar is grouped by job (Overview, Commerce, Growth, Care, System), collapses to an icon rail, and every module opens
+  with a breadcrumb, today's date and its group. The ⌘K bar jumps to modules, runs actions and, when you type a question, answers it from the
+  knowledge base with its source, or says plainly that no approved source covers it.
+- **Drops & gifts**: a countdown to the next drop, the waitlist count from this device (*Live*), units and sell-out revenue (*Concept*), the
+  five-step launch path, demo launch rules (early email, Club early access, limit per order) and the gift-season numbers to watch.
 
 - **Impact**: one job and one number per feature (RAG, video studio, limited drops, gifts). Each number is badged *Live* (computed in the
   browser now) or *Demo data* (what we would track, with how it would be measured).
@@ -59,7 +66,8 @@ Drops, their prices and the date are concept proposals and are labelled as such.
 
 ## Motion
 
-GSAP, ScrollTrigger and SplitText with Lenis smooth scrolling: a short five-panel page curtain, split-line headings, staggered reveals,
+GSAP, ScrollTrigger and SplitText with Lenis smooth scrolling: a pearl iris page transition that opens from the exact point you clicked and
+lifts away like a lid on the next page (with the destination's name), split-line headings, staggered reveals,
 count-up figures, a hero that swipes its swatches in and follows the pointer with depth, scroll-parallax swatches, a scroll-scrubbed footer wordmark,
 magnetic icons, a contextual cursor label and scroll progress. All of it switches off with "reduce motion" or the store's comfort mode.
 

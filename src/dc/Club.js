@@ -54,7 +54,7 @@ class Component extends DCLogic {
     const tilt = e => { const el = e.currentTarget, r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.setProperty('--ry', (x * 12) + 'deg'); el.style.setProperty('--rx', (-y * 12) + 'deg'); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); };
     return {
       rootCls: [s.campaign ? 'campaign' : '', s.comfort ? 'comfort' : ''].join(' '),
-      silkPal: ['#21122a', '#3b1940', '#140c16', '#5b2a5e'],
+      silkPal: ['#151217', '#2b2430', '#0f0c10', '#4a3a5c'],
       ptsShown: s.shown.toLocaleString('en-US'), ringOff: Math.round(503 * (1 - Math.max(0, Math.min(1, frac)))), ringTxt: s.pts + ' Lovepoints',
       toNext: cur === 2 ? 'TOP TIER · PLUM' : (nextAt - s.pts).toLocaleString('en-US') + ' PTS TO ' + T[cur + 1][0].toUpperCase() + ' · DEMO BALANCE',
       checkTxt: s.checked ? 'Checked in today ✓' : 'Check in · +10 pts',

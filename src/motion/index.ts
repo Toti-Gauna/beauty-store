@@ -45,33 +45,37 @@ export function startMotion(page: string) {
   tickerSpeed();
   watch(page, false);
   if (page === 'Main') home();
+  if (page === 'Product' && fine) loupe();
   footerWord();
   window.addEventListener('fl:prefs', () => { if (comfort()) { root.classList.add('calm'); lenis?.destroy(); lenis = null; } });
 }
 
 /* ---------- page transitions ---------- */
+const PAGES: Record<string, string> = { index: 'Home', shop: 'Shop', product: 'Product', cart: 'Your bag', checkout: 'Checkout', gifts: 'Gifts & limited', account: 'Account', help: 'Help', club: 'Club', advisor: 'Shade finder', ops: 'Ops panel' };
 function curtain(): HTMLElement {
   let c = document.querySelector<HTMLElement>('.pt');
   if (c) return c;
   c = document.createElement('div');
-  c.className = 'pt';
+  c.className = 'pt pt-iris';
   c.setAttribute('aria-hidden', 'true');
-  c.innerHTML = '<i></i><i></i><i></i><i></i><i></i><span class="pt-l">face<em>love</em></span>';
+  c.innerHTML = '<div class="pt-in"><span class="pt-l">facelove<b></b></span><small class="pt-d"></small></div>';
   document.body.appendChild(c);
   return c;
 }
+/* arrive: the pearl sheet lifts away like a lid */
 function curtainIn() {
-  let came = false;
-  try { came = sessionStorage.getItem('fl_pt') === '1'; sessionStorage.removeItem('fl_pt'); } catch { /* storage off */ }
+  let came = '';
+  try { came = sessionStorage.getItem('fl_pt') || ''; sessionStorage.removeItem('fl_pt'); } catch { /* storage off */ }
   if (!came || calm()) return;
-  const c = curtain(), bars = c.querySelectorAll('i');
-  gsap.set(bars, { scaleY: 1, transformOrigin: '50% 100%' });
-  gsap.set(c, { autoAlpha: 1 });
-  gsap.timeline({ delay: 0.05 })
-    .to(c.querySelector('.pt-l'), { autoAlpha: 0, y: -12, duration: 0.18 })
-    .to(bars, { scaleY: 0, duration: 0.42, ease: 'expo.inOut', stagger: 0.03 }, 0.04)
+  const c = curtain(), inner = c.querySelector('.pt-in');
+  (c.querySelector('.pt-d') as HTMLElement).textContent = '→ ' + came;
+  gsap.set(c, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)' });
+  gsap.timeline({ delay: 0.08 })
+    .to(inner, { autoAlpha: 0, y: -24, duration: 0.3, ease: 'power2.in' })
+    .to(c, { clipPath: 'inset(0% 0% 100% 0% round 0px 0px 48px 48px)', duration: 0.7, ease: 'expo.inOut' }, 0.12)
     .set(c, { autoAlpha: 0 });
 }
+/* leave: a pearl iris opens from the exact point you clicked */
 function links() {
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -88,12 +92,17 @@ function links() {
     if (!/\.html$|\/$/.test(url.pathname)) return;
     e.preventDefault();
     if (calm()) { location.href = url.href; return; }
-    try { sessionStorage.setItem('fl_pt', '1'); } catch { /* storage off */ }
-    const c = curtain(), bars = c.querySelectorAll('i');
-    gsap.set(c, { autoAlpha: 1 });
-    gsap.set(c.querySelector('.pt-l'), { autoAlpha: 0, y: 16 });
+    const key = (url.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    const dest = PAGES[key] || 'facelove';
+    try { sessionStorage.setItem('fl_pt', dest); } catch { /* storage off */ }
+    const c = curtain(), x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
+    (c.querySelector('.pt-d') as HTMLElement).textContent = '→ ' + dest;
+    gsap.set(c, { autoAlpha: 1, clipPath: `circle(0px at ${x}px ${y}px)` });
+    gsap.set(c.querySelector('.pt-in'), { autoAlpha: 0, y: 18 });
     gsap.timeline({ onComplete: () => { location.href = url.href; } })
-      .fromTo(bars, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.32, ease: 'expo.in', stagger: 0.025 });
+      .to(c, { clipPath: `circle(${r}px at ${x}px ${y}px)`, duration: 0.62, ease: 'power3.inOut' })
+      .to(c.querySelector('.pt-in'), { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0.32);
   });
   window.addEventListener('pageshow', e => { if ((e as PageTransitionEvent).persisted) gsap.set('.pt', { autoAlpha: 0 }); });
 }
@@ -110,6 +119,8 @@ function watch(page: string, still: boolean) {
       if (el.matches('.cells .big') || el.matches('.cells > * .big') || el.matches('.gl-num')) count(el);
     }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  // a hand-drawn liner stroke draws itself under the italic words of each title
+  const ink = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { ink.unobserve(x.target); x.target.classList.add('ink'); } }), { rootMargin: '0px 0px -18% 0px' });
   const seen = new WeakSet<Element>();
   const scan = (scope: ParentNode) => {
     scope.querySelectorAll<HTMLElement>(REVEAL).forEach(el => {
@@ -121,6 +132,7 @@ function watch(page: string, still: boolean) {
       el.classList.add('rv');
       io.observe(el);
     });
+    scope.querySelectorAll<HTMLElement>('.gl-h2 em').forEach(el => { if (seen.has(el)) return; seen.add(el); if (still) el.classList.add('ink'); else ink.observe(el); });
     if (!still) scope.querySelectorAll<HTMLElement>('[data-split], .cells .big, .gl-num').forEach(el => { if (!seen.has(el) && !el.closest('.hero')) { seen.add(el); io.observe(el); } });
     if (!still && page === 'Main') scope.querySelectorAll<HTMLElement>('.newv img.p, .feat-b .ped img.p, .story-q .lockup').forEach(el => { if (!seen.has(el)) { seen.add(el); parallax(el); } });
     if (fine && !still) scope.querySelectorAll<HTMLElement>('.pc, .coll, .gc').forEach(el => { if (!seen.has(el)) { seen.add(el); tilt(el); } });
@@ -255,6 +267,23 @@ function tickerSpeed() {
 }
 
 /* ---------- Glow home: pinned rail, lit words, stacked steps, list preview, kinetic rows ---------- */
+/* product page: a round loupe magnifies the photo under the pointer (Front / Detail views) */
+function loupe() {
+  const L = document.createElement('div'); L.className = 'gl-loupe'; L.setAttribute('aria-hidden', 'true'); document.body.appendChild(L);
+  const Z = 2.4, R = 95; let img: HTMLImageElement | null = null;
+  document.addEventListener('pointermove', e => {
+    const t = (e.target as HTMLElement).closest?.('.gl-stage') ? document.querySelector<HTMLImageElement>('.gl-stage .lx-stage-img') : null;
+    if (!t) { if (img) { L.classList.remove('on'); img = null; } return; }
+    const r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { L.classList.remove('on'); img = null; return; }
+    if (img !== t || !L.style.backgroundImage.includes(t.currentSrc)) { L.style.backgroundImage = 'url("' + t.currentSrc + '")'; img = t; }
+    L.style.backgroundSize = (r.width * Z) + 'px ' + (r.height * Z) + 'px';
+    L.style.backgroundPosition = (-x * Z + R) + 'px ' + (-y * Z + R) + 'px';
+    L.style.transform = 'translate3d(' + (e.clientX - R) + 'px,' + (e.clientY - R) + 'px,0)';
+    L.classList.add('on');
+  }, { passive: true });
+}
+
 function glow() {
   // a warm light follows the cursor on dark sections
   if (fine) document.querySelectorAll<HTMLElement>('.gl-dark, .gl-limited').forEach(sec => {
@@ -278,6 +307,26 @@ function glow() {
     size(); addEventListener('resize', () => { size(); ScrollTrigger.refresh(); });
     const apply = (p: number) => { track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)'; if (bar) bar.style.transform = 'scaleX(' + p + ')'; };
     ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: st => apply(st.progress), onRefresh: st => apply(st.progress) });
+  }
+  // spotlight: the product turns a full 720° as you scroll, copy changes in three beats
+  const turn = document.querySelector<HTMLElement>('.gl-turn'), spr = turn?.querySelector<HTMLElement>('.gl-turn-spr');
+  if (turn && spr) {
+    const cs = Array.from(turn.querySelectorAll<HTMLElement>('.gl-turn-c')), idx = turn.querySelector('.gl-turn-i'), deg = turn.querySelector('.gl-turn-deg'), tb = turn.querySelector<HTMLElement>('.gl-turn-bar i'), word = turn.querySelector<HTMLElement>('.gl-turn-word');
+    let last = -1, lastSt = -1;
+    const frame = (f: number) => { if (f === last) return; last = f; spr.style.backgroundPosition = ((f % 6) / 5 * 100) + '% ' + (Math.floor(f / 6) / 3 * 100) + '%'; };
+    const apply = (p: number) => {
+      frame(Math.min(47, Math.floor(p * 48)) % 24);
+      if (deg) deg.textContent = String(Math.round(p * 720) % 360).padStart(3, '0') + '°';
+      if (tb) tb.style.transform = 'scaleX(' + p + ')';
+      if (word) word.style.transform = 'translate3d(' + (-p * 38) + '%,-50%,0)';
+      if (!desk) return;
+      const st = Math.min(2, Math.floor(p * 3)); if (st === lastSt) return; lastSt = st;
+      cs.forEach((c, i) => c.classList.toggle('on', i === st));
+      turn.classList.remove('st-0', 'st-1', 'st-2'); turn.classList.add('st-' + st);
+      if (idx) idx.textContent = '0' + (st + 1);
+    };
+    if (desk) { turn.classList.add('pin'); ScrollTrigger.create({ trigger: turn, start: 'top top', end: 'bottom bottom', onUpdate: s => apply(s.progress), onRefresh: s => apply(s.progress) }); }
+    else ScrollTrigger.create({ trigger: turn, start: 'top 85%', end: 'bottom 15%', onUpdate: s => apply(s.progress), onRefresh: s => apply(s.progress) });
   }
   // words light up as the statement scrolls through
   const idea = document.querySelector<HTMLElement>('.gl-idea');

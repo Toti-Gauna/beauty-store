@@ -19,6 +19,7 @@
 .fl ::selection{background:var(--glow)}
 .fl :focus-visible{outline:2.5px solid var(--glow);outline-offset:3px;border-radius:8px}
 .fl.night,.night{--bg:#0f0c10;--surface:#1b161e;--surface2:#231d27;--ink:#f3f0ec;--mute:rgba(243,240,236,.66)}
+.fl.night{background:var(--bg);color:var(--ink)}
 .mono{font-family:var(--mono);font-size:calc(11.5px*var(--fs));letter-spacing:.12em;text-transform:uppercase}
 .lbl,.eyebrow{font-family:var(--mono);font-size:calc(11.5px*var(--fs));font-weight:500;letter-spacing:.12em;text-transform:uppercase}
 .eyebrow::before{width:8px;height:8px;border-radius:50%;background:var(--glow);opacity:1;box-shadow:0 0 0 2px var(--ink)}

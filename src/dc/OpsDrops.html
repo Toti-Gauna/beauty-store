@@ -1,0 +1,20 @@
+<div class="ai ai-drops">
+<div class="a-p ai-intro"><b>Drops are a demand test before they are a sale.</b><span>The waitlist count is <i class="ai-badge live">Live</i> from this browser. Units, dates and gift numbers are <i class="ai-badge demo">Demo data</i> for a concept store: nothing here is a real Facelove plan.</span></div>
+<div class="ai-dhero">
+<div class="ai-dcd"><span class="ai-k">Next drop · Holiday Glow Box</span><div class="ai-dnum"><sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div><b>{{ c.v }}</b><small>{{ c.l }}</small></div></sc-for></div><span class="ai-dsub">Tue 15 Dec · 12:00 Buenos Aires</span></div>
+<div class="ai-dk"><span class="ai-badge live">Live</span><b>{{ wlN }}</b><small>{{ wlTxt }}</small></div>
+<div class="ai-dk"><span class="ai-badge demo">Concept</span><b>{{ unitsAll }}</b><small>units across 3 drops</small></div>
+<div class="ai-dk"><span class="ai-badge demo">Concept</span><b>{{ potential }}</b><small>revenue if every unit sells</small></div>
+</div>
+<div class="a-p"><div class="a-ph"><div><h3>Launch path</h3><p class="ai-why">Every drop follows the same five steps, so the team knows what happens next.</p></div></div>
+<div class="ai-dsteps"><sc-for list="{{ steps }}" as="x" hint-placeholder-count="5"><div class="{{ x.cls }}"><i>{{ x.n }}</i><b>{{ x.t }}</b><small>{{ x.d }}</small></div></sc-for></div></div>
+<div class="a-p"><div class="a-ph"><div><h3>Drops</h3><p class="ai-why">Units, price and what a sell-out would mean.</p></div><a class="a-btn" href="gifts.html#limited" target="_blank" rel="noopener">See it on the store ↗</a></div>
+<div class="ai-dlist"><sc-for list="{{ drops }}" as="d" hint-placeholder-count="3"><div class="ai-drow"><img src="{{ d.img }}" alt="" loading="lazy"><div><span class="ai-k">{{ d.k }} · {{ d.when }}</span><b>{{ d.name }}</b><small>{{ d.units }} · {{ d.price }} · {{ d.rev }}</small></div><span class="{{ d.wlCls }}">{{ d.wl }}</span></div></sc-for></div></div>
+<div class="a-g2">
+<div class="a-p"><div class="a-ph"><div><h3>Launch rules</h3><p class="ai-why">Demo toggles: they change this screen only.</p></div></div>
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="2"><button class="{{ r.cls }}" onClick="{{ r.flip }}" aria-pressed="{{ r.on }}"><span>{{ r.t }}</span><i></i></button></sc-for>
+<div class="ai-tg ai-cap"><span>Limit per order</span><div><button onClick="{{ capDn }}" aria-label="Fewer">−</button><b>{{ capTxt }}</b><button onClick="{{ capUp }}" aria-label="More">+</button></div></div></div>
+<div class="a-p"><div class="a-ph"><div><h3>Gift season</h3><p class="ai-why">What we would watch from the gifts page and the wrap option in the bag.</p></div></div>
+<div class="ai-dgift"><sc-for list="{{ gifts }}" as="g" hint-placeholder-count="4"><div><span class="ai-badge demo">{{ g.s }}</span><b>{{ g.v }}</b><small>{{ g.l }}</small></div></sc-for></div></div>
+</div>
+</div>

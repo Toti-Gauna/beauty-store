@@ -71,6 +71,21 @@
 <div class="gl-list"><sc-for list="{{ gRows }}" as="r" hint-placeholder-count="5"><a class="gl-row" href="shop.html" onClick="{{ r.go }}" data-img="{{ r.img }}"><span class="mono">{{ r.n }}</span><b>{{ r.name }}</b><span class="gl-row-m">{{ r.names }}</span><span class="gl-row-c">{{ r.count }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></span></a></sc-for><img class="gl-list-img" alt="" aria-hidden="true"></div>
 </section>
 
+<section class="gl-turn st-0" id="turn" aria-label="Everlove Mascara, turned by your scroll">
+<div class="gl-turn-in">
+<span class="gl-turn-word" aria-hidden="true">Everlove</span>
+<div class="gl-turn-top"><span class="gl-turn-k"><i class="gl-turn-dot"></i>Spotlight · turn it with your scroll</span><span class="gl-turn-n"><b class="gl-turn-i">01</b> / 03</span></div>
+<div class="gl-turn-stage"><div class="gl-turn-halo" aria-hidden="true"></div><div class="gl-turn-spr" style="background-image:url(assets/spin/everlove.webp)" role="img" aria-label="Everlove Mascara, rotating as you scroll"></div><span class="gl-turn-deg" aria-hidden="true">000°</span></div>
+<div class="gl-turn-copy">
+<article class="gl-turn-c on"><span class="gl-turn-ck">01 · The formula</span><h3>Made for <em>thinner,</em> mature lashes.</h3><p>A lightweight mascara that coats the small corner lashes without making them stiff.</p></article>
+<article class="gl-turn-c"><span class="gl-turn-ck">02 · The ritual</span><h3>Wiggle at the root. <em>Sweep</em> up and out.</h3><p>One coat for every day. A second coat on the outer corners when you want more.</p></article>
+<article class="gl-turn-c"><span class="gl-turn-ck">03 · Three shades</span><h3>Intense Black, Balm Brown, <em>Royal Blue.</em></h3><div class="gl-turn-sw"><sc-for list="{{ turnSw }}" as="w" hint-placeholder-count="3"><figure><img src="{{ w.img }}" alt="" loading="lazy"><figcaption><i style="{{ w.dot }}"></i>{{ w.name }}</figcaption></figure></sc-for></div></article>
+</div>
+<div class="gl-turn-buy"><div class="gl-turn-pr"><b>$29</b><s>$60</s><small>559 reviews on the original store</small></div><button class="gl-cta glow" onClick="{{ turnAdd }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-turn-more" href="product.html" onClick="{{ turnPdp }}">See every detail →</a></div>
+<div class="gl-turn-bar" aria-hidden="true"><i></i></div>
+</div>
+</section>
+
 <section class="wrap gl-sec" id="routine" aria-label="Your routine">
 <div class="gl-chap"><span>(05) Your routine</span><span>Four steps</span></div>
 <h2 class="gl-h2">Prep. Glow. Define. <em>Lift.</em></h2>

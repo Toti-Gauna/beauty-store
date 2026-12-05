@@ -1,6 +1,7 @@
 /* Imported from the design canvas artboard Admin.dc.html. */
 /* eslint-disable */
 import { DCLogic, define } from '../runtime/dc';
+import { search as ragSearch, oov as ragOov } from './ragcore.js';
 import tpl from './Admin.html?raw';
 
 class Component extends DCLogic {
@@ -47,9 +48,9 @@ class Component extends DCLogic {
       recOk: false, recNote: false,
       role: 'Admin', perms: { Admin: ['Orders', 'Refunds', 'Stock', 'Campaigns', 'Reviews', 'Support', 'Ops', 'Roles'], Ops: ['Orders', 'Stock', 'Ops'], Support: ['Orders', 'Refunds', 'Reviews', 'Support'], Marketing: ['Campaigns', 'Reviews'], Viewer: [] },
       log: [[T(17, 58), 'System', 'game-odds-guard capped Match the Glow rewards at 400'], [T(17, 40), 'Ops', 'Retried 12 carrier scans'], [T(16, 12), 'Marketing', 'Scheduled advent door 5'], [T(15, 3), 'Support', 'Refunded FL-2459 · demo'], [T(11, 20), 'Admin', 'Gave Support the Reviews permission'], [T(9, 0), 'System', 'kpi-digest sent to the team']],
-      pal: false, palQ: '', palI: 0, toast: ''
+      pal: false, palQ: '', palI: 0, toast: '', side: true
     };
-    this.MODS = [['home', 'Home', '◐', '', 'Store', 'pulse'], ['impact', 'Impact', '▲', '', 'Impact', 'metrics'], ['rag', 'Knowledge RAG', '⌕', 'Support', 'Knowledge', 'RAG'], ['studio', 'Video studio', '▶', 'Campaigns', 'Video', 'studio'], ['orders', 'Orders', '#', 'Orders', 'Orders', 'in motion'], ['stock', 'Products & stock', '▤', 'Stock', 'Products', '& stock'], ['customers', 'Customers', '◎', 'Orders', 'Customers', '& segments'], ['campaigns', 'Campaigns & games', '✦', 'Campaigns', 'Campaigns', '& games'], ['reviews', 'Reviews', '★', 'Reviews', 'Reviews', 'moderation'], ['support', 'Support inbox', '✉', 'Support', 'Support', 'inbox'], ['ops', 'Ops hub', '⚙', 'Ops', 'Ops', 'hub'], ['audit', 'Audit & roles', '⌘', 'Roles', 'Audit', '& roles']];
+    this.MODS = [['home', 'Today', '◐', '', 'Store', 'pulse', 'Overview'], ['impact', 'Impact', '▲', '', 'Impact', 'metrics', 'Overview'], ['orders', 'Orders', '#', 'Orders', 'Orders', 'in motion', 'Commerce'], ['stock', 'Products & stock', '▤', 'Stock', 'Products', '& stock', 'Commerce'], ['customers', 'Customers', '◎', 'Orders', 'Customers', '& segments', 'Commerce'], ['drops', 'Drops & gifts', '✧', 'Campaigns', 'Drops', '& gifts', 'Growth'], ['campaigns', 'Campaigns & games', '✦', 'Campaigns', 'Campaigns', '& games', 'Growth'], ['studio', 'Video studio', '▶', 'Campaigns', 'Video', 'studio', 'Growth'], ['support', 'Support inbox', '✉', 'Support', 'Support', 'inbox', 'Care'], ['rag', 'Knowledge RAG', '⌕', 'Support', 'Knowledge', 'RAG', 'Care'], ['reviews', 'Reviews', '★', 'Reviews', 'Reviews', 'moderation', 'Care'], ['ops', 'Ops hub', '⚙', 'Ops', 'Ops', 'hub', 'System'], ['audit', 'Audit & roles', '⌘', 'Roles', 'Audit', '& roles', 'System']];
     this.PERMS = ['Orders', 'Refunds', 'Stock', 'Campaigns', 'Reviews', 'Support', 'Ops', 'Roles'];
     this.SEG = [['new', 'New · 30 days', 1284, 'First order in the last 30 days', '$48', '9%', 'Everlove Mascara', 'Scratch & Glow welcome game'], ['loyal', 'Loyal', 3912, '3+ orders and active in the last 90 days', '$61', '47%', 'Changing Foundation Stick', 'Early access and Lilac advent doors'], ['risk', 'At risk', 846, 'Were loyal, quiet for 90+ days', '$57', '8%', 'Everlove Mascara', 'Replenish reminder with 2× points'], ['vip', 'Plum VIPs', 212, '2,500+ Lovepoints', '$94', '14%', 'Back to Basics', 'Personal shade check by chat'], ['lapsed', 'Lapsed', 2040, 'No order in 180+ days', '$44', '6%', 'Daily Routine Trio', 'Win-back: Lash Ninja and free express']];
     this.REW = [['ship', 'Free express shipping', 6], ['mini', 'Shine & Define mini', 4], ['ten', '10% off next order', 5.5], ['pts', '100 Lovepoints', 1]];
@@ -80,7 +81,7 @@ class Component extends DCLogic {
     const issues = s.orders.filter(o => o.status === 'Issue').length;
     const queue = s.revs.filter(v => !v.st).length;
     const cnt = { orders: issues, reviews: queue, support: s.threads.length, ops: s.dlq.length };
-    const nav = this.MODS.map(m => ({ name: m[1], ic: m[2], cls: (s.mod === m[0] ? 'on' : '') + (modOk(m) ? '' : ' lock'), mcls: s.mod === m[0] ? 'on' : '', hasCnt: !!cnt[m[0]], cnt: String(cnt[m[0]] || ''), go: () => this.go(m[0]) }));
+    const nav = this.MODS.map(m => ({ group: m[6], name: m[1], ic: m[2], cls: (s.mod === m[0] ? 'on' : '') + (modOk(m) ? '' : ' lock'), mcls: s.mod === m[0] ? 'on' : '', hasCnt: !!cnt[m[0]], cnt: String(cnt[m[0]] || ''), go: () => this.go(m[0]) }));
     const M = this.MODS.find(m => m[0] === s.mod);
     const vals = this.days.map((d, i) => d.v + (i === 29 ? s.liveAdd : 0));
     const sum = a => a.reduce((x, y) => x + y, 0);
@@ -152,6 +153,8 @@ class Component extends DCLogic {
       { k: 'ROLE', name: 'View as Admin', hint: 'switch role', run: () => { this.setState({ role: 'Admin', pal: false }); this.say('Now viewing as Admin'); } }
     ]);
     const pq = s.palQ.trim().toLowerCase();
+    const palIsQ = pq.length > 8 && (/\?$/.test(pq) || pq.split(' ').length > 2);
+    let palAns = null; if (palIsQ) { const r = ragSearch(pq, 1); if (r.length && r[0].score > 1.2 && ragOov(pq) < .5) palAns = { text: r[0].text, src: r[0].doc.title + ' · ' + r[0].doc.src }; }
     const palF = palAll.filter(p => !pq || (p.k + ' ' + p.name + ' ' + p.hint).toLowerCase().indexOf(pq) >= 0);
     const palI = Math.min(s.palI, Math.max(0, palF.length - 1));
     const T4 = [];
@@ -167,10 +170,13 @@ class Component extends DCLogic {
     let ti = 0;
     const todo = GRP.map(g => { const items = T4.filter(t => t[0] === g[0]).map(t => { ti++; return { i: String(ti).padStart(2, '0'), big: t[1], unit: t[2].toUpperCase(), title: t[3], sub: t[4], btn: t[5], act: t[6], cls: 'a-td ' + t[0] }; }); return { name: g[1], n: String(items.length), cls: 'grp ' + g[0], items }; }).filter(g => g.items.length);
     return {
-      crumb: M[1], greet: T4.length ? 'You have ' + T4.length + ' things today. Start with the first one.' : 'Nothing urgent today.', todo, todoN: String(T4.length), todoDone: T4.length === 0,
+      crumb: M[1], crumbG: M[6], today: new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), hello: (h => h < 12 ? 'Good morning.' : h < 19 ? 'Good afternoon.' : 'Good evening.')(new Date().getHours()), greet: T4.length ? 'You have ' + T4.length + ' things today. Start with the first one.' : 'Nothing urgent today.', todo, todoN: String(T4.length), todoDone: T4.length === 0,
       nav, roles: Object.keys(s.perms).map(id => ({ id })), role: s.role,
       setRole: e => { const role = e.target.value; const m = this.MODS.find(x => x[0] === this.state.mod); this.setState({ role, mod: this.can(m[3], role) ? this.state.mod : 'home', ordSel: null }); this.say('Now viewing as ' + role); },
       title: M[4], titleEm: M[5],
+      isDrops: s.mod === 'drops', admCls: 'adm' + (s.side ? '' : ' slim'), toggleSide: () => this.setState({ side: !s.side }), sideTxt: s.side ? '⟨' : '⟩',
+      navGroups: ['Overview', 'Commerce', 'Growth', 'Care', 'System'].map(g => ({ name: g, items: nav.filter(n => n.group === g) })),
+      palAsk: palAns ? true : false, palAns: palAns ? palAns.text : '', palSrc: palAns ? palAns.src : '', palAskGo: () => this.go('rag'),
       isHome: s.mod === 'home', isImpact: s.mod === 'impact', isRag: s.mod === 'rag', isStudio: s.mod === 'studio', goMod: id => this.go(id), isOrders: s.mod === 'orders', isStock: s.mod === 'stock', isCustomers: s.mod === 'customers', isCampaigns: s.mod === 'campaigns', isReviews: s.mod === 'reviews', isSupport: s.mod === 'support', isOps: s.mod === 'ops', isAudit: s.mod === 'audit',
       ranges: [[1, 'Today'], [7, '7 days'], [30, '30 days']].map(x => ({ name: x[1], cls: s.range === x[0] ? 'on' : '', pick: () => this.setState({ range: x[0] }) })),
       openPal: () => this.setState({ pal: true, palQ: '', palI: 0 }), closePal: () => this.setState({ pal: false }), stop: e => e.stopPropagation(),
@@ -237,7 +243,7 @@ class Component extends DCLogic {
       matrix: Object.keys(s.perms).map(role => ({ role, cells: this.PERMS.map(p => { const on = s.perms[role].indexOf(p) >= 0, lock = role === 'Admin' || !this.can('Roles'); return { cls: on ? 'on' : '', mark: on ? '✓' : '', lock, aria: role + ' · ' + p + (on ? ' · allowed' : ' · not allowed'),
         toggle: () => { if (lock) return; this.setState(st => { const cur = st.perms[role]; const next = cur.indexOf(p) >= 0 ? cur.filter(x => x !== p) : cur.concat([p]); return { perms: Object.assign({}, st.perms, { [role]: next }) }; }); this.audit((on ? 'Removed ' : 'Gave ') + role + (on ? ' the ' : ' the ') + p + ' permission'); } }; }) })),
       log: s.log.map(l => ({ t: l[0], who: l[1], what: l[2] })), logCount: s.log.length + ' ENTRIES',
-      palOn: s.pal, palQ: s.palQ, setPalIn: this.setPalIn, setPalQ: e => this.setState({ palQ: e.target.value, palI: 0 }), palEmpty: palF.length === 0,
+      palOn: s.pal, palQ: s.palQ, setPalIn: this.setPalIn, setPalQ: e => this.setState({ palQ: e.target.value, palI: 0 }), palEmpty: palF.length === 0 && !palIsQ, palNo: palIsQ && !palAns,
       palItems: palF.map((p, i) => ({ k: p.k, name: p.name, hint: p.hint, cls: i === palI ? 'on' : '', run: () => { this.setState({ pal: false }); p.run(); } })),
       palKey: e => { if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ palI: Math.min(palF.length - 1, palI + 1) }); } else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ palI: Math.max(0, palI - 1) }); } else if (e.key === 'Enter') { e.preventDefault(); const p = palF[palI]; if (p) { this.setState({ pal: false }); p.run(); } } else if (e.key === 'Escape') { e.preventDefault(); this.setState({ pal: false }); } },
       toastOn: !!s.toast, toast: s.toast

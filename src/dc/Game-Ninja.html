@@ -5,13 +5,13 @@
 <div class="g-hud">
 <div class="grp"><span class="g-name">Lash Ninja</span><div class="g-stat"><span>SCORE</span><b>{{ score }}</b></div><div class="g-stat"><span>BEST</span><b>{{ best }}</b></div></div>
 <div class="grp"><div class="lives" aria-label="{{ livesTxt }}"><sc-for list="{{ lives }}" as="l" hint-placeholder-count="3"><i class="{{ l }}"></i></sc-for></div>
-<div class="ring" aria-label="{{ timeTxt }}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"></circle><circle cx="32" cy="32" r="28" fill="none" stroke="#e8d3a0" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="{{ ringOff }}"></circle></svg><b>{{ secs }}</b></div></div>
+<div class="ring" aria-label="{{ timeTxt }}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"></circle><circle cx="32" cy="32" r="28" fill="none" stroke="#c9a7ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="{{ ringOff }}"></circle></svg><b>{{ secs }}</b></div></div>
 </div>
 <sc-for list="{{ pops }}" as="p" hint-placeholder-count="0"><div class="pop" style="left: {{ p.x }}px; top: {{ p.y }}px">{{ p.t }}</div></sc-for>
 <sc-if value="{{ flashOn }}" hint-placeholder-val="{{ false }}"><div class="flash" style="background: {{ flashBg }}"></div></sc-if>
 <sc-if value="{{ intro }}" hint-placeholder-val="{{ true }}">
 <div class="g-ov"><div class="g-card">
-<span class="eyebrow" style="color:#e8d3a0">Game 01 · 45 seconds</span>
+<span class="eyebrow" style="color:#c9a7ff">Game 01 · 45 seconds</span>
 <h1>Lash <em>Ninja</em></h1>
 <p>Swipe the Everlove wand across pearls, petals, serum drops and products. Three or more in one stroke is a golden combo. Dark clumps cost a life.</p>
 <div class="rules"><span>Pearl +10</span><span>Product +25</span><span>Combo ×3 bonus</span><span>3 lives</span></div>
@@ -21,7 +21,7 @@
 </sc-if>
 <sc-if value="{{ ended }}" hint-placeholder-val="{{ false }}">
 <div class="g-ov"><div class="g-card">
-<span class="eyebrow" style="color:#e8d3a0">{{ endTitle }}</span>
+<span class="eyebrow" style="color:#c9a7ff">{{ endTitle }}</span>
 <div class="big-score">{{ score }}</div>
 <p>+{{ pts }} Lovepoints added to your demo balance. Best combo ×{{ bestCombo }}.</p>
 <sc-if value="{{ won }}" hint-placeholder-val="{{ false }}"><div class="reward"><img src="assets/img/everlove_0_front.webp" alt=""><div><b>Golden Lash reward unlocked</b><small>10% off Everlove · concept reward, not a real code</small></div></div></sc-if>

@@ -1,9 +1,10 @@
 <div class="fl" style="background:none">
-<div class="adm">
+<div class="{{ admCls }}">
 <aside class="a-side" aria-label="Backoffice navigation">
 <div class="a-brand"><span class="logo">face<i>love</i><b></b></span><small>OPS · CONCEPT</small></div>
-<button class="a-k" onClick="{{ openPal }}">⌕ Search or jump to…<kbd>⌘K</kbd></button>
-<nav class="a-nav"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="9"><button class="{{ n.cls }}" onClick="{{ n.go }}"><i>{{ n.ic }}</i>{{ n.name }}<sc-if value="{{ n.hasCnt }}" hint-placeholder-val="{{ false }}"><span class="cnt">{{ n.cnt }}</span></sc-if></button></sc-for></nav>
+<button class="a-k" onClick="{{ openPal }}"><i>⌕</i><span class="a-nl">Ask or jump to…</span><kbd>⌘K</kbd></button>
+<nav class="a-nav"><sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="5"><span class="a-ng">{{ g.name }}</span><sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><button class="{{ n.cls }}" onClick="{{ n.go }}" title="{{ n.name }}"><i>{{ n.ic }}</i><span class="a-nl">{{ n.name }}</span><sc-if value="{{ n.hasCnt }}" hint-placeholder-val="{{ false }}"><span class="cnt">{{ n.cnt }}</span></sc-if></button></sc-for></sc-for></nav>
+<button class="a-collapse" onClick="{{ toggleSide }}" aria-label="Collapse or expand the sidebar"><i>{{ sideTxt }}</i><span class="a-nl">Collapse</span></button>
 <div class="foot">
 <span class="mono" style="font-size:10px;letter-spacing:.12em;color:#e8d3a0">SIGNED IN · DEMO</span>
 <b>Ignacio G.</b>
@@ -16,15 +17,15 @@
 <div class="a-strip"><b>■</b> Ops panel · demo data · no login on purpose: not secure and not a real access</div>
 <div class="a-mnav" style="margin:-16px -16px 0"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="9"><button class="{{ n.mcls }}" onClick="{{ n.go }}">{{ n.name }}</button></sc-for></div>
 <div class="a-top">
-<span class="a-crumb">Panel › <b>{{ crumb }}</b></span>
+<span class="a-crumb">Panel › {{ crumbG }} › <b>{{ crumb }}</b></span>
 <span class="sp"></span>
 <span class="a-live"><b></b>LIVE · DEMO DATA</span>
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="a-seg"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.name }}</button></sc-for></div></sc-if>
-<button class="a-btn" onClick="{{ openPal }}">⌕ Search or go to… <span class="a-tag">⌘K</span></button>
+<button class="a-btn a-ask" onClick="{{ openPal }}">✦ Ask the knowledge base <span class="a-tag">⌘K</span></button>
 <a class="a-btn" href="index.html">View store ↗</a>
 <span class="a-av">IG</span>
 </div>
-<div><span class="a-crumb" style="color:#5b2a5e">Friday, December 4 · ops panel · demo</span><div class="a-top" style="margin-top:6px"><h1>{{ title }} <em>{{ titleEm }}</em></h1></div><sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><p style="margin:10px 0 0;font-size:15px"><b>Good evening.</b> <span style="color:var(--a-m)">{{ greet }}</span></p></sc-if></div>
+<div class="a-hero"><span class="a-crumb a-date">{{ today }} · {{ crumbG }} · ops panel · demo</span><div class="a-top" style="margin-top:6px"><h1>{{ title }} <em>{{ titleEm }}</em></h1></div><sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><p style="margin:10px 0 0;font-size:15px"><b>{{ hello }}</b> <span style="color:var(--a-m)">{{ greet }}</span></p></sc-if></div>
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div class="a-g4"><sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><div class="row" style="justify-content:space-between"><h3>{{ k.name }}</h3><span class="{{ k.dCls }}">{{ k.delta }}</span></div><div class="v num">{{ k.v }}</div><svg viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path d="{{ k.area }}" fill="rgba(91,42,94,.08)"></path><path d="{{ k.line }}" fill="none" stroke="#5b2a5e" stroke-width="1.6" vector-effect="non-scaling-stroke"></path></svg><span class="sub">{{ k.cmp }}</span></div></sc-for></div>
@@ -64,6 +65,7 @@
 </sc-if>
 
 <sc-if value="{{ isImpact }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsImpact" on-go="{{ goMod }}"></dc-import></sc-if>
+<sc-if value="{{ isDrops }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsDrops"></dc-import></sc-if>
 <sc-if value="{{ isRag }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsRag"></dc-import></sc-if>
 <sc-if value="{{ isStudio }}" hint-placeholder-val="{{ false }}"><dc-import name="OpsStudio"></dc-import></sc-if>
 <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
@@ -200,7 +202,9 @@
 <sc-if value="{{ palOn }}" hint-placeholder-val="{{ false }}">
 <div class="adm" style="display:block;min-height:0;background:none">
 <div class="a-pal" onClick="{{ closePal }}"><div onClick="{{ stop }}" role="dialog" aria-label="Command palette">
-<div class="in">⌕<input ref="{{ setPalIn }}" value="{{ palQ }}" onChange="{{ setPalQ }}" onKeyDown="{{ palKey }}" placeholder="Jump to a module or run an action" aria-label="Command"><span class="a-tag">ESC</span></div>
+<div class="in">⌕<input ref="{{ setPalIn }}" value="{{ palQ }}" onChange="{{ setPalQ }}" onKeyDown="{{ palKey }}" placeholder="Jump to a module, run an action or ask a question" aria-label="Command"><span class="a-tag">ESC</span></div>
+<sc-if value="{{ palAsk }}" hint-placeholder-val="{{ false }}"><div class="a-pal-ans"><span class="ai-badge live">Answer · knowledge base</span><p>{{ palAns }}</p><small>{{ palSrc }}</small><button class="a-btn" onClick="{{ palAskGo }}">Open Knowledge RAG →</button></div></sc-if>
+<sc-if value="{{ palNo }}" hint-placeholder-val="{{ false }}"><div class="a-pal-ans no"><span class="ai-badge demo">No approved source</span><p>The knowledge base has nothing on that, so nothing is guessed. Ask about shipping, returns, products, drops or gifts.</p></div></sc-if>
 <div class="ls"><sc-for list="{{ palItems }}" as="p" hint-placeholder-count="8"><button class="{{ p.cls }}" onClick="{{ p.run }}"><i>{{ p.k }}</i>{{ p.name }}<small>{{ p.hint }}</small></button></sc-for><sc-if value="{{ palEmpty }}" hint-placeholder-val="{{ false }}"><p class="sub" style="padding:14px;margin:0">Nothing matches. Try “orders”, “stock” or “retry”.</p></sc-if></div>
 </div></div>
 </div>
