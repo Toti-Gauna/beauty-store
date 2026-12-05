@@ -1,0 +1,208 @@
+<div class="fl" style="background:none">
+<div class="adm">
+<aside class="a-side" aria-label="Backoffice navigation">
+<div class="a-brand"><span class="logo">face<i>love</i><b></b></span><small>OPS · CONCEPT</small></div>
+<button class="a-k" onClick="{{ openPal }}">⌕ Search or jump to…<kbd>⌘K</kbd></button>
+<nav class="a-nav"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="9"><button class="{{ n.cls }}" onClick="{{ n.go }}"><i>{{ n.ic }}</i>{{ n.name }}<sc-if value="{{ n.hasCnt }}" hint-placeholder-val="{{ false }}"><span class="cnt">{{ n.cnt }}</span></sc-if></button></sc-for></nav>
+<div class="foot">
+<span class="mono" style="font-size:10px;letter-spacing:.12em;color:#e8d3a0">SIGNED IN · DEMO</span>
+<b>Ignacio G.</b>
+<label style="display:flex;flex-direction:column;gap:4px;color:rgba(246,238,247,.6)">Viewing as role<select value="{{ role }}" onChange="{{ setRole }}"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><option value="{{ r.id }}">{{ r.id }}</option></sc-for></select></label>
+<a href="index.html" class="mono" style="font-size:11px;color:#e8d3a0">← Back to the store</a>
+</div>
+</aside>
+
+<main class="a-main">
+<div class="a-strip"><b>■</b> Ops panel · demo data · no login on purpose: not secure and not a real access</div>
+<div class="a-mnav" style="margin:-16px -16px 0"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="9"><button class="{{ n.mcls }}" onClick="{{ n.go }}">{{ n.name }}</button></sc-for></div>
+<div class="a-top">
+<span class="a-crumb">Panel › <b>{{ crumb }}</b></span>
+<span class="sp"></span>
+<span class="a-live"><b></b>LIVE · DEMO DATA</span>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="a-seg"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.name }}</button></sc-for></div></sc-if>
+<button class="a-btn" onClick="{{ openPal }}">⌕ Search or go to… <span class="a-tag">⌘K</span></button>
+<a class="a-btn" href="index.html">View store ↗</a>
+<span class="a-av">IG</span>
+</div>
+<div><span class="a-crumb" style="color:#5b2a5e">Friday, December 4 · ops panel · demo</span><div class="a-top" style="margin-top:6px"><h1>{{ title }} <em>{{ titleEm }}</em></h1></div><sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><p style="margin:10px 0 0;font-size:15px"><b>Good evening.</b> <span style="color:var(--a-m)">{{ greet }}</span></p></sc-if></div>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="a-g4"><sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><div class="row" style="justify-content:space-between"><h3>{{ k.name }}</h3><span class="{{ k.dCls }}">{{ k.delta }}</span></div><div class="v num">{{ k.v }}</div><svg viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path d="{{ k.area }}" fill="rgba(91,42,94,.08)"></path><path d="{{ k.line }}" fill="none" stroke="#5b2a5e" stroke-width="1.6" vector-effect="non-scaling-stroke"></path></svg><span class="sub">{{ k.cmp }}</span></div></sc-for></div>
+<div class="a-p"><div class="a-ph"><div><h3 style="font-family:var(--serif);font-weight:300;font-size:34px;letter-spacing:-.02em">To do</h3><span class="sub">By urgency · {{ todoN }} things</span></div><span class="a-tag ch">TODAY</span></div>
+<div class="a-todo"><sc-for list="{{ todo }}" as="g" hint-placeholder-count="3"><span class="{{ g.cls }}">{{ g.name }} · {{ g.n }}</span><sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2"><div class="{{ t.cls }}"><span class="n">{{ t.i }}</span><span class="big">{{ t.big }}<small>{{ t.unit }}</small></span><div style="min-width:0"><b>{{ t.title }}</b><span class="sub">{{ t.sub }}</span></div><div><button class="a-btn pri" onClick="{{ t.act }}">{{ t.btn }} →</button></div></div></sc-for></sc-for>
+<sc-if value="{{ todoDone }}" hint-placeholder-val="{{ false }}"><div class="a-done">All clear. Nothing urgent left today.</div></sc-if></div></div>
+<div class="a-g21">
+<div class="a-p">
+<div class="a-ph"><div><h3>Revenue · last 30 days</h3><span class="sub">Shaded: {{ rangeLbl }} · hover for each day</span></div><span class="a-tag ch">DEMO SERIES</span></div>
+<div class="a-chart" onPointerMove="{{ chartMove }}" onPointerLeave="{{ chartLeave }}">
+<svg viewBox="0 0 800 220" preserveAspectRatio="none" role="img" aria-label="Revenue by day for the last 30 days, demo data">
+<defs><linearGradient id="adm-ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb4ee" stop-opacity=".38"></stop><stop offset="1" stop-color="#cdb4ee" stop-opacity="0"></stop></linearGradient></defs>
+<g stroke="rgba(255,255,255,.06)" stroke-width="1" vector-effect="non-scaling-stroke"><line x1="0" x2="800" y1="40" y2="40"></line><line x1="0" x2="800" y1="92" y2="92"></line><line x1="0" x2="800" y1="144" y2="144"></line><line x1="0" x2="800" y1="196" y2="196"></line></g>
+<rect x="{{ shadeX }}" y="0" width="{{ shadeW }}" height="196" fill="rgba(91,42,94,.05)"></rect>
+<path d="{{ areaD }}" fill="url(#adm-ag)"></path>
+<path d="{{ lineD }}" fill="none" stroke="#5b2a5e" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+<line x1="{{ hovX }}" x2="{{ hovX }}" y1="0" y2="196" stroke="#241726" stroke-opacity="{{ hovOp }}" vector-effect="non-scaling-stroke"></line>
+</svg>
+<sc-for list="{{ marks }}" as="m" hint-placeholder-count="2"><span class="mono" style="position:absolute;top:2px;font-size:10px;color:#5b2a5e;transform:translateX(-50%);white-space:nowrap;left: {{ m.x }}%">{{ m.t }}</span></sc-for>
+<sc-if value="{{ hovOn }}" hint-placeholder-val="{{ false }}"><i style="position:absolute;width:11px;height:11px;border-radius:50%;background:#5b2a5e;box-shadow:0 0 0 5px rgba(91,42,94,.18);transform:translate(-50%,-50%);left: {{ hovPct }}%; top: {{ hovY }}px"></i><div class="a-tip" style="left: {{ hovPct }}%; top: {{ tipY }}px"><b>{{ hovDay }}</b> · <span class="num">{{ hovVal }}</span></div></sc-if>
+</div>
+<div class="row mono" style="justify-content:space-between;font-size:10px;color:var(--a-m);margin-top:6px"><span>{{ firstDay }}</span><span>{{ midDay }}</span><span>Today</span></div>
+</div>
+<div class="a-p a-ai">
+<div class="a-ph"><span class="a-tag ch">✦ OPS ASSISTANT · DRAFT</span><span class="sub">{{ aiWhen }}</span></div>
+<h3 style="font-family:var(--serif);font-weight:300;font-size:26px;letter-spacing:-.02em">This week, in one read.</h3>
+<sc-for list="{{ aiLines }}" as="l" hint-placeholder-count="3"><p>{{ l.a }}<b>{{ l.b }}</b>{{ l.c }}</p></sc-for>
+<div class="row gap8 wrapf" style="margin-top:16px"><button class="a-btn" onClick="{{ goStock }}">Open stock</button><button class="a-btn" onClick="{{ goOps }}">Open Ops hub</button><button class="a-btn ghost" onClick="{{ regen }}">{{ regenTxt }}</button></div>
+<p class="sub" style="font-size:11px;margin-top:14px">Written from the demo numbers on this page. In production every figure would link to the query behind it.</p>
+</div>
+</div>
+<div class="a-g3">
+<div class="a-p"><div class="a-ph"><h3>Top products · units</h3><span class="sub">{{ rangeLbl }}</span></div><div class="a-bars"><sc-for list="{{ topP }}" as="b" hint-placeholder-count="6"><div class="a-bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.name }}</span><div><i style="width: {{ b.w }}%"></i></div><span>{{ b.v }}</span></div></sc-for></div></div>
+<div class="a-p"><div class="a-ph"><h3>Revenue by market</h3><span class="sub">8 markets</span></div><div class="a-bars"><sc-for list="{{ mkts }}" as="b" hint-placeholder-count="8"><div class="a-bar"><span>{{ b.name }}</span><div><i style="width: {{ b.w }}%"></i></div><span>{{ b.v }}</span></div></sc-for></div></div>
+<div class="a-p"><div class="a-ph"><h3>Live activity</h3><span class="a-live"><b></b>STREAMING</span></div><div class="a-feed"><sc-for list="{{ feed }}" as="f" hint-placeholder-count="6"><div><b>{{ f.k }}</b><span>{{ f.t }}</span><span>{{ f.v }}</span></div></sc-for></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+<div class="a-g4"><sc-for list="{{ ordStats }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><h3>{{ k.name }}</h3><div class="v num">{{ k.v }}</div><span class="sub">{{ k.sub }}</span></div></sc-for></div>
+<div class="a-p">
+<div class="a-ph"><div class="a-chips"><sc-for list="{{ ordChips }}" as="c" hint-placeholder-count="6"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.name }}</button></sc-for></div><div class="a-in">⌕<input placeholder="Search order or customer" value="{{ ordQ }}" onChange="{{ setOrdQ }}" aria-label="Search orders"></div></div>
+<div class="a-tr c-ord h"><span>ORDER</span><span class="hm">CUSTOMER</span><span class="hm">MARKET</span><span class="hm">ITEMS</span><span>TOTAL</span><span>STATUS</span><span class="hm">PLACED</span></div>
+<sc-for list="{{ ordRows }}" as="o" hint-placeholder-count="8"><button class="{{ o.cls }}" onClick="{{ o.open }}"><b class="num">{{ o.no }}</b><span class="hm">{{ o.cust }}</span><span class="hm sub">{{ o.mk }}</span><span class="hm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ o.items }}</span><span class="num">{{ o.total }}</span><span><span class="{{ o.tagCls }}">{{ o.status }}</span></span><span class="hm sub">{{ o.when }}</span></button></sc-for>
+<sc-if value="{{ ordEmpty }}" hint-placeholder-val="{{ false }}"><p class="sub" style="padding:24px 12px;margin:0">No orders match this filter.</p></sc-if>
+<p class="sub" style="font-size:11px;margin:14px 0 0">Demo customers with initials only. Real contact details stay hidden unless a role needs them.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStock }}" hint-placeholder-val="{{ false }}">
+<div class="a-g4"><sc-for list="{{ stkStats }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><h3>{{ k.name }}</h3><div class="v num">{{ k.v }}</div><span class="sub">{{ k.sub }}</span></div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="a-p">
+<div class="a-ph"><h3>Products & stock</h3><div class="a-range">Supplier lead time<input type="range" min="7" max="30" value="{{ lead }}" onChange="{{ setLead }}" aria-label="Supplier lead time in days"><b class="num" style="color:var(--a-t)">{{ lead }} days</b></div></div>
+<div class="a-tr c-stk h"><span>PRODUCT</span><span class="hm">PRICE</span><span class="hm">STOCK</span><span class="hm">SOLD / DAY</span><span>DAYS LEFT</span><span class="hm">STATUS</span><span>ACTION</span></div>
+<sc-for list="{{ stk }}" as="p" hint-placeholder-count="10"><div class="a-tr c-stk"><span class="pn"><img src="{{ p.img }}" alt=""><span>{{ p.name }}</span></span><span class="hm num">{{ p.price }}</span><span class="hm num">{{ p.stock }}</span><span class="hm num">{{ p.perDay }}</span><span><span class="{{ p.dCls }}">{{ p.days }}</span></span><span class="hm"><span class="{{ p.tagCls }}">{{ p.st }}</span></span><span><button class="a-btn" style="padding:6px 10px" disabled="{{ p.noPo }}" onClick="{{ p.po }}">{{ p.poTxt }}</button></span></div></sc-for>
+</div>
+<div class="a-p">
+<div class="a-ph"><h3>Stock cover</h3><span class="sub">days at current pace</span></div>
+<div class="a-bars"><sc-for list="{{ cover }}" as="b" hint-placeholder-count="10"><div class="a-bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.name }}</span><div><i style="width: {{ b.w }}%; {{ b.bg }}"></i></div><span>{{ b.v }}</span></div></sc-for></div>
+<p class="sub" style="margin-top:16px">Pace is the 14-day average from the stock-forecast job. A product needs a purchase order when its cover drops under the lead time plus 7 days of safety.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
+<div class="a-g5"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="5"><button class="{{ g.cls }}" onClick="{{ g.pick }}"><span class="mono" style="font-size:10px;letter-spacing:.12em;color:#5b2a5e">{{ g.k }}</span><b class="num">{{ g.n }}</b><span style="font-weight:700">{{ g.name }}</span><span class="sub">{{ g.d }}</span></button></sc-for></div>
+<div class="a-g2">
+<div class="a-p"><div class="a-ph"><div><h3>Recency × frequency</h3><span class="sub">Customers by days since last order and number of orders</span></div><span class="a-tag ch">DEMO</span></div>
+<div class="a-heat"><span></span><span>1</span><span>2</span><span>3</span><span>4–5</span><span>6+</span><sc-for list="{{ heat }}" as="row" hint-placeholder-count="5"><span>{{ row.lbl }}</span><sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="5"><div style="background: {{ c.bg }}; color: {{ c.fg }}">{{ c.n }}</div></sc-for></sc-for></div>
+<p class="sub" style="margin-top:12px">Rows: 0–30, 31–60, 61–90, 91–180 and 180+ days. Columns: orders placed.</p></div>
+<div class="a-p"><span class="mono" style="font-size:10px;letter-spacing:.12em;color:#5b2a5e">SEGMENT</span><h2 style="font-family:var(--serif);font-weight:300;font-size:40px;letter-spacing:-.03em;margin:4px 0 14px">{{ sg.name }}</h2>
+<div class="a-g3" style="margin-bottom:14px"><div class="a-stat"><b class="num">{{ sg.n }}</b><small>customers</small></div><div class="a-stat"><b class="num">{{ sg.aov }}</b><small>average order</small></div><div class="a-stat"><b class="num">{{ sg.share }}</b><small>of revenue</small></div></div>
+<div class="a-cl"><div><span>Favourite product</span><b>{{ sg.top }}</b><span></span></div><div><span>Suggested play</span><b>{{ sg.play }}</b><span></span></div><div><span>Definition</span><span class="sub">{{ sg.d }}</span><span></span></div></div>
+<button class="a-btn pri" style="margin-top:16px" onClick="{{ segToCamp }}">Build a campaign for {{ sg.name }} →</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCampaigns }}" hint-placeholder-val="{{ false }}">
+<div class="a-g3">
+<div class="a-p a-form"><h3>New campaign</h3>
+<label>Name<div class="a-in"><input value="{{ cName }}" onChange="{{ setCName }}"></div></label>
+<div class="lbl">Game<div class="a-chips"><sc-for list="{{ cGames }}" as="g" hint-placeholder-count="5"><button class="{{ g.cls }}" onClick="{{ g.pick }}">{{ g.name }}</button></sc-for></div></div>
+<label>Reward<div class="a-in"><select value="{{ cReward }}" onChange="{{ setCReward }}"><sc-for list="{{ rewards }}" as="r" hint-placeholder-count="4"><option value="{{ r.id }}">{{ r.name }}</option></sc-for></select></div></label>
+<label><span class="row"><span>Win odds</span><b class="num" style="color:var(--a-t)">{{ cOdds }}%</b></span><input type="range" min="1" max="50" value="{{ cOdds }}" onChange="{{ setCOdds }}"></label>
+<label>Audience<div class="a-in"><select value="{{ cSeg }}" onChange="{{ setCSeg }}"><sc-for list="{{ segOpts }}" as="r" hint-placeholder-count="5"><option value="{{ r.id }}">{{ r.name }}</option></sc-for></select></div></label>
+<label><span class="row"><span>Reward cap</span><b class="num" style="color:var(--a-t)">{{ cCap }}</b></span><input type="range" min="50" max="2000" step="50" value="{{ cCap }}" onChange="{{ setCCap }}"></label>
+<div class="lbl">When<div class="a-chips"><sc-for list="{{ whens }}" as="w" hint-placeholder-count="3"><button class="{{ w.cls }}" onClick="{{ w.pick }}">{{ w.name }}</button></sc-for></div></div>
+<button class="a-btn pri" onClick="{{ publish }}" disabled="{{ noCamp }}">{{ pubTxt }}</button>
+</div>
+<div class="a-p" style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="a-ph" style="width:100%"><h3>Live preview</h3><span class="a-tag li">STOREFRONT POP-UP</span></div>
+<div class="a-phone"><div>
+<span class="logo" style="font-size:20px;position:absolute;top:22px">face<i>love</i><b></b></span>
+<div class="a-pop"><span class="mono" style="font-size:9px;letter-spacing:.14em;color:#5b2a5e">{{ pvKicker }}</span><h4>{{ pvTitle }}</h4><span style="font-size:12px;color:rgba(36,23,38,.7)">{{ pvSub }}</span>
+<sc-if value="{{ pvGrid }}" hint-placeholder-val="{{ true }}"><div class="gr"><i>?</i><i>?</i><i>?</i><i>?</i><i>✦</i><i>?</i><i>?</i><i>?</i><i>?</i></div></sc-if>
+<sc-if value="{{ pvImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pvSrc }}" alt="" style="height:110px;width:auto;filter:drop-shadow(0 14px 14px rgba(59,31,58,.25))"></sc-if>
+<span class="cta">Play now</span><span class="mono" style="font-size:9px;color:rgba(36,23,38,.6)">{{ pvOdds }}</span></div>
+</div></div>
+<span class="sub" style="text-align:center">Updates as you edit. The real pop-up would load the game itself.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="a-p"><div class="a-ph"><h3>Forecast</h3><span class="a-tag ch">ESTIMATE</span></div>
+<div class="a-g2"><sc-for list="{{ fc }}" as="f" hint-placeholder-count="6"><div class="a-stat"><b class="num">{{ f.v }}</b><small>{{ f.k }}</small></div></sc-for></div>
+<p class="sub" style="font-size:12px;margin-top:12px">Assumes 35% of the audience plays. The game-odds-guard job stops issuing rewards at the cap, whatever the odds say.</p></div>
+<div class="a-p"><div class="a-ph"><h3>Campaigns</h3><span class="sub">demo history</span></div><div class="a-cl"><sc-for list="{{ camps }}" as="c" hint-placeholder-count="3"><div><span><b>{{ c.name }}</b><br><span class="sub">{{ c.game }} · {{ c.perf }}</span></span><span></span><span class="{{ c.tagCls }}">{{ c.st }}</span></div></sc-for></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReviews }}" hint-placeholder-val="{{ false }}">
+<div class="a-g4"><sc-for list="{{ revStats }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><h3>{{ k.name }}</h3><div class="v num">{{ k.v }}</div><span class="sub">{{ k.sub }}</span></div></sc-for></div>
+<div class="a-p"><div class="a-ph"><div><h3>Moderation queue</h3><span class="sub">Sample text written for this demo. These are not real customer reviews.</span></div><span class="a-tag ch">POLICY · NEVER EDIT A REVIEW</span></div>
+<div class="a-g2"><sc-for list="{{ revs }}" as="v" hint-placeholder-count="6"><div class="{{ v.cls }}"><div class="row" style="justify-content:space-between;gap:10px"><span class="row gap8"><img src="{{ v.img }}" alt="" style="width:34px;height:34px;object-fit:contain;border-radius:10px;background:#f3ecf2"><b>{{ v.p }}</b></span><span class="stars">{{ v.stars }}</span></div><p>{{ v.text }}</p><div class="a-src"><span class="a-tag">SAMPLE</span><sc-for list="{{ v.tags }}" as="t" hint-placeholder-count="2"><span class="{{ t.cls }}">{{ t.t }}</span></sc-for></div><span class="sub" style="font-size:12px">✦ {{ v.ai }}</span><div class="row gap8 wrapf"><button class="a-btn pri" onClick="{{ v.approve }}" disabled="{{ v.done }}">Approve</button><button class="a-btn" onClick="{{ v.hide }}" disabled="{{ v.done }}">Hide</button><button class="a-btn ghost" onClick="{{ v.route }}" disabled="{{ v.done }}">Send to support</button><span class="mono" style="font-size:11px;color:#5b2a5e;margin-left:auto">{{ v.st }}</span></div></div></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
+<div class="a-p a-inbox">
+<div class="a-conv"><sc-for list="{{ convs }}" as="c" hint-placeholder-count="5"><button class="{{ c.cls }}" onClick="{{ c.pick }}"><span class="row" style="justify-content:space-between"><b>{{ c.who }}</b><span class="{{ c.slaCls }}">{{ c.sla }}</span></span><span style="font-size:13px">{{ c.subj }}</span><small>{{ c.prev }}</small></button></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="a-ph" style="margin:0"><div><h3 style="font-size:16px">{{ th.who }} · {{ th.subj }}</h3><span class="sub">{{ th.meta }}</span></div><span class="{{ th.tagCls }}">{{ th.tag }}</span></div>
+<div class="a-msgs"><sc-for list="{{ th.msgs }}" as="m" hint-placeholder-count="2"><div class="{{ m.cls }}">{{ m.t }}</div></sc-for></div>
+<div class="a-draft"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="a-tag ch">✦ SUGGESTED REPLY</span><button class="a-btn" onClick="{{ useDraft }}">Use this draft</button></div><p style="margin:0;font-size:13.5px">{{ th.draft }}</p><div class="a-src"><span class="sub" style="font-size:11px">Sources</span><sc-for list="{{ th.src }}" as="s" hint-placeholder-count="2"><span class="a-tag li">{{ s }}</span></sc-for></div></div>
+<textarea class="a-ta" value="{{ reply }}" onChange="{{ setReply }}" placeholder="Write a reply or use the draft" aria-label="Reply"></textarea>
+<div class="row gap8 wrapf"><sc-for list="{{ macros }}" as="m" hint-placeholder-count="3"><button class="a-btn ghost" onClick="{{ m.use }}">{{ m.name }}</button></sc-for><span class="sp" style="flex:1"></span><button class="a-btn pri" onClick="{{ send }}" disabled="{{ noSend }}">Send · demo</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOps }}" hint-placeholder-val="{{ false }}">
+<div class="a-g4"><sc-for list="{{ opsStats }}" as="k" hint-placeholder-count="4"><div class="a-p a-kpi"><h3>{{ k.name }}</h3><div class="v num">{{ k.v }}</div><span class="{{ k.cls }}">{{ k.sub }}</span></div></sc-for></div>
+<div class="a-g21">
+<div class="a-p"><div class="a-ph"><div><h3>Jobs · heartbeats</h3><span class="sub">{{ jobsTxt }}</span></div><span class="a-live"><b></b>EVERY 30 S</span></div><div class="a-jobs"><sc-for list="{{ jobs }}" as="j" hint-placeholder-count="34"><div class="a-job"><i class="{{ j.dot }}"></i><span>{{ j.name }}</span><div class="a-hb"><sc-for list="{{ j.hb }}" as="h" hint-placeholder-count="12"><b class="{{ h.cls }}" style="height: {{ h.h }}px"></b></sc-for></div><small>{{ j.last }}</small></div></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="a-p"><div class="a-ph"><h3>Reconciliation · today</h3><span class="{{ recCls }}">{{ recTag }}</span></div><sc-for list="{{ recs }}" as="r" hint-placeholder-count="4"><div class="a-rec"><span>{{ r.name }}</span><span class="num sub">{{ r.v }}</span><span class="{{ r.cls }}">{{ r.st }}</span></div></sc-for><sc-if value="{{ recBad }}" hint-placeholder-val="{{ true }}"><button class="a-btn" style="margin-top:12px" onClick="{{ investigate }}">Investigate the refund gap</button></sc-if><sc-if value="{{ recNote }}" hint-placeholder-val="{{ false }}"><p class="sub" style="font-size:12px;margin:12px 0 0">{{ recNoteTxt }}</p></sc-if></div>
+<div class="a-p"><div class="a-ph"><h3>Dead-letter queue</h3><sc-if value="{{ hasDlq }}" hint-placeholder-val="{{ true }}"><button class="a-btn" onClick="{{ retryAll }}">Retry all</button></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ dlq }}" as="d" hint-placeholder-count="3"><div class="a-dlq"><div class="row" style="justify-content:space-between;gap:8px"><b class="mono" style="font-size:11px">{{ d.job }}</b><span class="mono sub" style="font-size:10px">{{ d.age }} · {{ d.tries }} tries</span></div><span>{{ d.msg }}</span><button class="a-btn" style="align-self:flex-start;padding:6px 10px;margin-top:4px" onClick="{{ d.retry }}">Retry</button></div></sc-for>
+<sc-if value="{{ dlqEmpty }}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin:0">Queue is empty. Every message was processed.</p></sc-if></div></div>
+<div class="a-p"><div class="a-ph"><h3>Recent incidents</h3></div><div class="a-tl"><sc-for list="{{ incidents }}" as="t" hint-placeholder-count="3"><div class="done">{{ t.t }}<small>{{ t.at }}</small></div></sc-for></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAudit }}" hint-placeholder-val="{{ false }}">
+<div class="a-p"><div class="a-ph"><div><h3>Roles & permissions</h3><span class="sub">Switch the role in the sidebar to see the backoffice through that role. Admin always keeps everything.</span></div><span class="a-tag ch">LEAST PRIVILEGE</span></div>
+<div class="a-mxw"><div class="a-tr c-mx h"><span>ROLE</span><sc-for list="{{ permNames }}" as="p" hint-placeholder-count="8"><span>{{ p }}</span></sc-for></div>
+<sc-for list="{{ matrix }}" as="r" hint-placeholder-count="5"><div class="a-tr c-mx"><b>{{ r.role }}</b><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="8"><button class="{{ c.cls }}" onClick="{{ c.toggle }}" disabled="{{ c.lock }}" aria-label="{{ c.aria }}">{{ c.mark }}</button></sc-for></div></sc-for></div>
+</div>
+<div class="a-p"><div class="a-ph"><div><h3>Audit log</h3><span class="sub">Every action in this backoffice lands here, including yours in this session.</span></div><span class="a-tag">{{ logCount }}</span></div>
+<div class="a-log"><sc-for list="{{ log }}" as="l" hint-placeholder-count="6"><div><span>{{ l.t }}</span><b>{{ l.who }}</b><span>{{ l.what }}</span></div></sc-for></div></div>
+</sc-if>
+</main>
+</div>
+
+<sc-if value="{{ drOn }}" hint-placeholder-val="{{ false }}">
+<div class="adm" style="display:block;min-height:0;background:none">
+<div class="a-drawer" role="dialog" aria-label="Order details">
+<div class="row" style="justify-content:space-between"><div><span class="mono sub" style="font-size:10px;letter-spacing:.12em">ORDER</span><h2 class="num" style="margin:2px 0 0;font-size:26px;font-weight:500">{{ dr.no }}</h2></div><button class="a-btn" onClick="{{ closeDr }}">Close</button></div>
+<div class="row gap8 wrapf"><span class="{{ dr.tagCls }}">{{ dr.status }}</span><span class="a-tag">{{ dr.mk }}</span><span class="a-tag">{{ dr.when }}</span></div>
+<sc-if value="{{ dr.hasIssue }}" hint-placeholder-val="{{ false }}"><div class="a-dlq"><b>Issue</b><span>{{ dr.issue }}</span></div></sc-if>
+<div class="a-p"><h3>Items</h3><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><sc-for list="{{ dr.lines }}" as="l" hint-placeholder-count="2"><div class="row gap12"><img src="{{ l.img }}" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:12px;background:#f3ecf2"><span style="flex:1">{{ l.name }}<br><span class="sub" style="font-size:12px">{{ l.shade }}</span></span><span class="num">×{{ l.q }}</span><span class="num">{{ l.sum }}</span></div></sc-for></div><div class="row" style="justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)"><span>Total</span><b class="num">{{ dr.total }}</b></div></div>
+<div class="a-p"><h3 style="margin-bottom:12px">Timeline</h3><div class="a-tl"><sc-for list="{{ dr.tl }}" as="t" hint-placeholder-count="5"><div class="{{ t.cls }}">{{ t.name }}<small>{{ t.at }}</small></div></sc-for></div></div>
+<div class="a-p"><h3>Customer</h3><p class="sub" style="margin:6px 0 0">{{ dr.cust }} · contact details hidden in this demo</p></div>
+<div class="row gap8 wrapf"><button class="a-btn pri" onClick="{{ advOrder }}" disabled="{{ noAdv }}">{{ advTxt }}</button><button class="a-btn" onClick="{{ resend }}">Resend tracking</button><button class="a-btn" onClick="{{ refund }}" disabled="{{ noRefund }}">{{ refundTxt }}</button></div>
+<p class="sub" style="font-size:12px;margin:0">Every action here is written to the audit log.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ palOn }}" hint-placeholder-val="{{ false }}">
+<div class="adm" style="display:block;min-height:0;background:none">
+<div class="a-pal" onClick="{{ closePal }}"><div onClick="{{ stop }}" role="dialog" aria-label="Command palette">
+<div class="in">⌕<input ref="{{ setPalIn }}" value="{{ palQ }}" onChange="{{ setPalQ }}" onKeyDown="{{ palKey }}" placeholder="Jump to a module or run an action" aria-label="Command"><span class="a-tag">ESC</span></div>
+<div class="ls"><sc-for list="{{ palItems }}" as="p" hint-placeholder-count="8"><button class="{{ p.cls }}" onClick="{{ p.run }}"><i>{{ p.k }}</i>{{ p.name }}<small>{{ p.hint }}</small></button></sc-for><sc-if value="{{ palEmpty }}" hint-placeholder-val="{{ false }}"><p class="sub" style="padding:14px;margin:0">Nothing matches. Try “orders”, “stock” or “retry”.</p></sc-if></div>
+</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="adm" style="display:block;min-height:0;background:none"><div class="a-toast" role="status">{{ toast }}</div></div></sc-if>
+<div class="concept"><b>●</b> Unofficial concept by Ignacio Gauna<span class="lg"> · demo data · not affiliated with Facelove</span></div>
+</div>

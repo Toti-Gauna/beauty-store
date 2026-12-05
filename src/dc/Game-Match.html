@@ -1,0 +1,35 @@
+<div class="fl night" data-ch="night">
+<dc-import name="Header" active="club" hint-size="100%,108px"></dc-import>
+<section class="gpage" aria-label="Match the Glow game" style="touch-action:auto">
+<div class="g-hud">
+<div class="grp"><span class="g-name">Match the Glow</span><div class="g-stat"><span>FLIPS</span><b>{{ flips }}</b></div><div class="g-stat"><span>GOAL</span><b>3 alike</b></div></div>
+<div class="ring" aria-label="{{ timeTxt }}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"></circle><circle cx="32" cy="32" r="28" fill="none" stroke="#e8d3a0" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="{{ ringOff }}"></circle></svg><b>{{ secs }}</b></div>
+</div>
+<div class="mgrid" role="grid" aria-label="Eight face-down cards">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="8">
+<div class="{{ c.cls }}" role="gridcell"><button onClick="{{ c.flip }}" aria-label="{{ c.label }}"><span class="fc back"><span>fl</span></span><span class="fc front"><img src="{{ c.img }}" alt="">{{ c.name }}</span></button></div>
+</sc-for>
+</div>
+<sc-if value="{{ intro }}" hint-placeholder-val="{{ true }}">
+<div class="g-ov"><div class="g-card">
+<span class="eyebrow" style="color:#e8d3a0">Game 02 · Cyber Monday edition</span>
+<h1>Match the <em>Glow</em></h1>
+<p>Eight silk cards. Flip them one by one. The first product you uncover three times is your reward.</p>
+<div class="rules"><span>8 cards</span><span>3 alike wins</span><span>60 seconds</span></div>
+<button class="btn gold" onClick="{{ start }}">Try your luck <span class="arr">→</span></button>
+</div></div>
+</sc-if>
+<sc-if value="{{ won }}" hint-placeholder-val="{{ false }}">
+<div class="g-ov" style="background:rgba(20,12,22,.35)"><div class="g-card">
+<span class="eyebrow" style="color:#e8d3a0">Three of a kind in {{ flips }} flips</span>
+<h1>You <em>matched.</em></h1>
+<div class="reward"><img src="{{ prizeImg }}" alt=""><div><b>{{ prizeName }}</b><small>Concept reward, not a real code · +40 Lovepoints (demo)</small></div></div>
+<div class="row gap8 wrapf" style="justify-content:center"><button class="btn gold" onClick="{{ start }}">Play again</button><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)" href="play-scratch.html">Next: Scratch &amp; Glow</a></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ timeUp }}" hint-placeholder-val="{{ false }}">
+<div class="g-ov"><div class="g-card"><h1>Time is <em>up.</em></h1><p>No match this time. Your daily try comes back tomorrow.</p><button class="btn gold" onClick="{{ start }}">Practice round</button></div></div>
+</sc-if>
+<div class="g-foot"><span>Inspired by the store's own Cyber Monday game, rebuilt with 3D cards. Concept rewards only.</span><a href="club.html">Lovepoints club →</a></div>
+</section>
+</div>

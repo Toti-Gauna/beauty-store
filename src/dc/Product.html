@@ -1,0 +1,83 @@
+<div class="fl {{ rootCls }}">
+<dc-import name="Header" active="product" hint-size="100%,108px"></dc-import>
+
+<section class="wrap" style="padding-top:24px">
+<div class="row between wrapf gap12"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="shop.html" onClick="{{ toCat }}">{{ p.cat }}</a><i></i><b>{{ p.name }}</b></nav>
+<div class="pick" role="tablist" aria-label="Switch product (concept)"><span class="lbl">Switch</span><sc-for list="{{ picker }}" as="o" hint-placeholder-count="10"><button class="{{ o.cls }}" role="tab" aria-selected="{{ o.sel }}" onClick="{{ o.pick }}" title="{{ o.name }}"><img src="{{ o.img }}" alt="{{ o.name }}"></button></sc-for></div></div>
+<div class="pdp" style="margin-top:18px">
+<div class="pdp-g">
+<div class="cell" style="position:sticky;top:96px">
+<div class="cell-h"><span class="lbl">3D render · concept</span><span class="lbl">{{ viewLbl }}</span></div>
+<div class="ped pdp-stage"><span class="bar"></span>
+<sc-if value="{{ is360 }}" hint-placeholder-val="{{ true }}"><div class="spinbox"><dc-import name="Spin" src="{{ spinSrc }}" auto="{{ true }}" label="{{ spinLabel }}" hint-size="100%,100%"></dc-import></div><span class="drag lbl">Drag to turn · 360°</span></sc-if>
+<sc-if value="{{ isImg }}" hint-placeholder-val="{{ false }}"><img class="p" src="{{ stageImg }}" alt="{{ p.name }}" style="height:78%;margin-top:7%"></sc-if>
+<span class="shelf"></span></div>
+<div class="vtabs"><sc-for list="{{ vtabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.go }}"><span class="num acc">{{ t.n }}</span>{{ t.name }}</button></sc-for></div>
+</div>
+</div>
+<div class="pdp-i">
+<div class="row between" style="align-items:flex-start;gap:16px"><div><span class="eyebrow">{{ p.eyebrow }}</span><h1 class="h1" style="margin-top:12px;font-size:clamp(40px,4.4vw,68px)">{{ p.name }}</h1><p class="lead" style="margin-top:8px">{{ p.sub }}</p></div><button class="{{ favCls }}" onClick="{{ toggleFav }}" aria-pressed="{{ favP }}" aria-label="Save to favorites" style="flex:none"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
+<sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"><a class="stars" href="#reviews" style="margin-top:10px"><i>★★★★★</i>{{ p.revTxt }} reviews on the original store</a></sc-if>
+<div class="cell accent-top" style="margin-top:18px">
+<div style="padding:16px 18px 12px"><span class="lbl">Price · {{ shadeName }}</span><div class="row wrapf" style="align-items:baseline;gap:8px;margin-top:6px"><span class="price" style="font-size:64px;line-height:1">{{ p.priceTxt }}</span><sc-if value="{{ p.hasWas }}" hint-placeholder-val="{{ true }}"><span class="was" style="font-size:20px">{{ p.wasTxt }}</span><span class="tag save">Save {{ p.save }}%</span></sc-if></div></div>
+<div class="cells" style="border-left:0;border-right:0;margin:0"><sc-for list="{{ specs }}" as="c" hint-placeholder-count="4"><div><span class="lbl">{{ c.k }}</span><span style="font-family:var(--serif);font-size:22px">{{ c.v }}</span></div></sc-for></div>
+<sc-for list="{{ payRows }}" as="r" hint-placeholder-count="2"><div class="payrow"><span class="pi">{{ r.i }}</span><span class="grow"><b>{{ r.k }}</b><br><span class="mute" style="font-size:12.5px">{{ r.v }}</span></span><span class="num">{{ r.price }}</span></div></sc-for>
+<div style="padding:10px 18px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)">Payment is not active in this concept. Prices as listed on facelove-cosmetics.com.</div>
+</div>
+<div class="cell" style="margin-top:14px;padding:18px">
+<div class="row between"><span class="lbl">Shade</span><span style="font-weight:600;font-size:14px">{{ shadeName }}</span></div>
+<div class="opts" style="margin-top:10px"><sc-for list="{{ shades }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" role="radio" aria-checked="{{ s.sel }}" onClick="{{ s.pick }}"><span class="bar" style="background: {{ s.hex }}"></span>{{ s.name }}</button></sc-for></div>
+<div class="row between" style="margin-top:18px"><span class="lbl">Quantity</span><span class="lbl">Line total · <b style="color:var(--ink)">{{ lineTotal }}</b></span></div>
+<div class="row gap8" style="margin-top:10px" ref="{{ setCta }}"><div class="step" style="height:52px"><button onClick="{{ qMinus }}" aria-label="One less">−</button><b>{{ qty }}</b><button onClick="{{ qPlus }}" aria-label="One more">+</button></div><button class="btn grow" onClick="{{ addMain }}">+ Add to bag · {{ lineTotal }}</button></div>
+<sc-if value="{{ p.isEv }}" hint-placeholder-val="{{ true }}"><button class="btn line block" style="margin-top:8px" onClick="{{ toggleOpen }}" aria-pressed="{{ openP }}">{{ openLbl }}</button></sc-if>
+<p class="mute" style="font-size:12.5px;margin:10px 0 0">+{{ points }} Lovepoints in the club · concept</p>
+</div>
+<div class="cells c3" style="margin-top:14px"><div><span class="num acc" style="font-size:11px">01</span><b style="font-size:14px">Free shipping</b><span class="mute" style="font-size:12.5px">On every order</span></div><div><span class="num acc" style="font-size:11px">02</span><b style="font-size:14px">Need help?</b><a class="u mute" style="font-size:12.5px" href="help.html">Ask the advisor</a></div><div><span class="num acc" style="font-size:11px">03</span><b style="font-size:14px">Secure payment</b><span class="mute" style="font-size:12.5px">At checkout</span></div></div>
+<div style="margin-top:18px"><sc-for list="{{ accs }}" as="a" hint-placeholder-count="4"><div class="{{ a.cls }}"><button onClick="{{ a.toggle }}" aria-expanded="{{ a.exp }}">{{ a.t }}<i></i></button><sc-if value="{{ a.on }}" hint-placeholder-val="{{ false }}"><div class="ab"><sc-for list="{{ a.body }}" as="b" hint-placeholder-count="2"><p style="margin:0 0 8px">{{ b }}</p></sc-for></div></sc-if></div></sc-for></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" aria-label="Try-on studio">
+<div class="sec-head"><div><span class="eyebrow">Try-on studio</span><h2 data-split class="h2" style="margin-top:14px">See the look <em>before you buy.</em></h2></div><p class="lead">Drag the line to compare bare and finished. Every control is a real product and shade.</p></div>
+<div class="cell tryon">
+<div class="cell-h" style="grid-column:1/-1"><span class="lbl">Illustration · not a photo</span><span class="lbl">Bare / with facelove</span></div>
+<div class="to-stage" onPointerDown="{{ splitDown }}" onPointerMove="{{ splitMove }}" onPointerUp="{{ splitUp }}" onPointerLeave="{{ splitUp }}">
+<canvas ref="{{ setTo }}" aria-label="Illustrated eye and brow showing the selected products and shades"></canvas>
+<div class="to-split" style="left: {{ splitPct }}%"><span>⟷</span></div>
+<span class="to-lbl" style="left:12px">Bare</span><span class="to-lbl" style="right:12px">With facelove</span>
+</div>
+<div class="to-ctrl">
+<sc-for list="{{ toRows }}" as="r" hint-placeholder-count="4"><div class="to-row"><div class="row between"><span class="lbl" style="color:var(--ink)">{{ r.title }}</span><span class="mute" style="font-size:12.5px">{{ r.shade }}</span></div><div class="row gap8" style="margin:8px 0"><sc-for list="{{ r.sws }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" style="background: {{ s.hex }}" aria-label="{{ s.name }}" onClick="{{ s.pick }}"></button></sc-for></div><label class="row gap12" style="font-size:12px;color:var(--mute)"><span style="min-width:64px">{{ r.lbl }}</span><input type="range" min="0" max="100" value="{{ r.val }}" onChange="{{ r.set }}" aria-label="{{ r.lbl }}" style="flex:1;accent-color:#5b2a5e"></label></div></sc-for>
+<button class="btn block" onClick="{{ addLook }}">Add this look · {{ lookTotal }}</button>
+<button class="btn line block" style="margin-top:8px" onClick="{{ openCam }}">Use my camera</button>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" id="reviews" aria-label="Reviews">
+<div class="sec-head"><div><span class="eyebrow">Reviews</span><h2 class="h2" style="margin-top:14px">{{ revTitle }} <em>on the original store.</em></h2></div><p class="lead">{{ revLead }}</p></div>
+<div class="cells c3"><div><span class="lbl">This product</span><span class="big">{{ revBig }}</span><span class="stars"><i>★★★★★</i>{{ revSub }}</span></div><div><span class="lbl">Most reviewed in the store</span><span class="big">4,624</span><span class="mute" style="font-size:13px">Changing Foundation Stick</span></div><div><span class="lbl">Questions?</span><span class="h3" style="margin-top:6px">Ask the beauty advisor</span><a class="link" href="help.html" style="margin-top:6px">Open the advisor</a></div></div>
+</section>
+
+<section class="wrap sec" aria-label="Complete your order">
+<div class="sec-head" style="margin-bottom:18px"><div><span class="eyebrow">Complete your routine</span><h2 data-split class="h2" style="margin-top:14px">Pairs well <em>with.</em></h2></div></div>
+<div class="ups ups-l"><sc-for list="{{ pairs }}" as="u" hint-placeholder-count="5"><div class="up"><div class="ped" style="aspect-ratio:1/1"><button onClick="{{ u.view }}" aria-label="{{ u.name }}" style="position:absolute;inset:0"></button><img class="p" src="{{ u.img }}" alt="" style="height:78%;margin-top:8%;pointer-events:none"><button class="up-add" onClick="{{ u.add }}" aria-label="{{ u.aria }}">+</button></div><b style="font-size:14.5px;font-weight:600">{{ u.name }}</b><span class="mute" style="font-size:13px">{{ u.price }}</span></div></sc-for></div>
+</section>
+
+<sc-if value="{{ sticky }}" hint-placeholder-val="{{ false }}"><div class="sbar" role="region" aria-label="Quick add"><img src="{{ frontImg }}" alt=""><div class="grow" style="min-width:0"><b style="font-size:14.5px">{{ p.name }}</b><br><span class="mute" style="font-size:12.5px">{{ shadeName }} · {{ lineTotal }}</span></div><button class="btn" onClick="{{ addMain }}">+ Add to bag</button></div></sc-if>
+
+<sc-if value="{{ camOpen }}" hint-placeholder-val="{{ false }}">
+<div class="sheet-bg" onClick="{{ closeAll }}"></div>
+<div class="modal" role="dialog" aria-label="Camera try-on"><div class="sheet-h"><span class="lbl">Camera try-on · how it would work</span><button class="btn line xs" onClick="{{ closeAll }}">Close</button></div>
+<div style="padding:24px"><h3 class="h2" style="font-size:40px">Your face, your light, <em>on your device.</em></h3>
+<div class="tl" style="margin-top:18px"><sc-for list="{{ camSteps }}" as="t" hint-placeholder-count="4"><div><i>{{ t.n }}</i><span>{{ t.t }}</span><span></span></div></sc-for></div>
+<p class="mute" style="font-size:13px">Camera access is switched off in this design file. The illustrated studio uses the same controls.</p>
+<button class="btn" onClick="{{ closeAll }}">Back to the studio</button></div></div>
+</sc-if>
+
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+<div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
+<sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}"><img class="flyer" src="{{ flyImg }}" alt="" style="left: {{ flyX }}px; top: {{ flyY }}px; transform: scale({{ flyS }})"></sc-if>
+<div class="concept"><b>■</b> Unofficial concept by Ignacio Gauna · not affiliated with Facelove</div>
+</div>

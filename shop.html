@@ -2,44 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shop all — facelove (concept)</title>
-<meta name="theme-color" content="#241726">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All products · facelove</title>
+<meta name="description" content="Unofficial premium e-commerce concept for Facelove Cosmetics by Ignacio Gauna. Not affiliated with Facelove. Nothing is charged.">
+<meta name="theme-color" content="#f6f1f3">
+<meta property="og:title" content="All products · facelove">
+<meta property="og:description" content="Unofficial concept by Ignacio Gauna. Makeup made for mature skin, reimagined as a premium store.">
+<meta property="og:image" content="assets/img/everlove_0_front.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1020'/%3E%3Ctext x='30' y='44' font-family='Georgia' font-style='italic' font-size='40' fill='%23e8d3a0' text-anchor='middle'%3Ef%3C/text%3E%3Ccircle cx='48' cy='42' r='4' fill='%23e7b7c4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..600&amp;family=Manrope:wght@400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#f6f1f3}#app:empty::after{content:"";position:fixed;inset:0;background:#f6f1f3}</style>
 </head>
-<body data-page="shop">
-<main>
-<section class="shop-hero wrap">
-  <div><span class="eyebrow">All products · 10</span><h1 class="h1" style="margin-top:20px"><span class="ln" style="display:block;overflow:hidden"><span style="display:inline-block">Shop the</span></span><span class="ln" style="display:block;overflow:hidden"><span style="display:inline-block"><em class="it" style="color:var(--plum)">collection.</em></span></span></h1></div>
-  <div style="display:flex;flex-direction:column;gap:20px"><p class="lead" style="margin:0">Eyes, face and bundles made for mature skin. Free shipping on every order.</p>
-    <div class="cats" id="cats"></div></div>
-</section>
-<section class="wrap" style="padding-bottom:60px">
-  <div class="toolbar">
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search mascara, brows, bundles…" aria-label="Search"></label>
-    <div class="fchips" id="needs"></div>
-    <select class="sel" id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="pop">Most reviewed</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="save">Biggest saving</option></select>
-    <span class="count" id="count"></span>
-  </div>
-  <div class="sgrid" id="sgrid"></div>
-</section>
-<section class="wrap" style="padding:60px var(--gx) 0">
-  <div class="news" style="margin:0" data-dark>
-    <div><span class="eyebrow" style="color:var(--rose)">Not sure where to start?</span><h2 class="h2" style="margin-top:18px">Take the <em class="it">60-second</em> routine finder.</h2></div>
-    <div><a href="index.html#quiz" data-link class="btn light">Find my routine <span class="arr">→</span></a></div>
-  </div>
-</section>
-</main>
-<div class="cmpbar" id="cmpbar"><span><b id="cmpN">0</b> to compare</span><div class="ths" id="cmpThs"></div><button class="btn light sm" id="cmpGo">Compare</button><button class="x" id="cmpX" style="width:34px;height:34px;background:transparent;border-color:rgba(255,255,255,.2);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="modal" id="cmpModal" style="display:block;overflow:auto;padding:40px 30px"><button class="x" id="cmpClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 class="h3" style="margin-bottom:20px">Side by side</h3><div style="overflow:auto"><table class="cmpt" id="cmpT"></table></div></div>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/core.js"></script>
-<script src="assets/shop.js"></script>
+<body class="theme-light">
+<div id="app" data-page="Shop" data-props='{"view":"catalog"}'></div>
+<noscript><p style="font:16px system-ui;padding:24px">This concept store needs JavaScript. Unofficial concept by Ignacio Gauna, not affiliated with Facelove.</p></noscript>
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

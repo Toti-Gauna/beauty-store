@@ -1,0 +1,144 @@
+<div class="fl {{ rootCls }}">
+<dc-import name="Header" active="{{ hdActive }}" hint-size="100%,108px"></dc-import>
+
+<sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ true }}">
+<section class="wrap" style="padding-top:26px">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><span>Collections</span><i></i><b>{{ catTitle }}</b></nav>
+<div class="sec-head" style="margin-top:22px"><div><span class="eyebrow">{{ catEyebrow }}</span><h1 class="h1" style="margin-top:14px;font-size:clamp(44px,5.4vw,84px)">{{ catTitle }}</h1></div><p class="lead">{{ catLead }}</p></div>
+<div class="cells cat-cells"><sc-for list="{{ catCells }}" as="c" hint-placeholder-count="5"><button class="{{ c.cls }}" onClick="{{ c.pick }}"><span class="lbl">{{ c.n }}</span><span class="h3">{{ c.name }}</span><span class="mute" style="font-size:13px">{{ c.sub }}</span></button></sc-for></div>
+</section>
+<section class="wrap cat" style="padding-top:28px">
+<aside class="cat-f" aria-label="Filters">
+<div class="row between"><span class="eyebrow">Filters</span><button class="link" onClick="{{ clearAll }}">Clear all</button></div>
+<div class="f-grp"><span class="lbl">Concern</span><div class="dash"></div><sc-for list="{{ needs }}" as="n" hint-placeholder-count="5"><button class="{{ n.cls }}" onClick="{{ n.pick }}" aria-pressed="{{ n.pressed }}"><i>{{ n.mark }}</i>{{ n.name }}<small>{{ n.count }}</small></button></sc-for></div>
+<div class="f-grp"><span class="lbl">Availability</span><div class="dash"></div><button class="{{ inStockCls }}" onClick="{{ toggleStock }}" aria-pressed="{{ inStockP }}"><i>{{ inStockMark }}</i>In stock<small>10</small></button><span class="chk dis"><i></i>Out of stock<small>0</small></span></div>
+<div class="f-grp"><span class="lbl">Price</span><div class="dash"></div><div class="row gap8"><div class="fld grow"><label for="pmin">$ From</label><input id="pmin" class="inp" inputmode="numeric" value="{{ pmin }}" onChange="{{ setMin }}" placeholder="0"></div><div class="fld grow"><label for="pmax">$ To</label><input id="pmax" class="inp" inputmode="numeric" value="{{ pmax }}" onChange="{{ setMax }}" placeholder="80"></div></div></div>
+<div class="f-grp"><span class="lbl">Offer</span><div class="dash"></div><button class="{{ saleCls }}" onClick="{{ toggleSale }}" aria-pressed="{{ saleP }}"><i>{{ saleMark }}</i>On sale<small>{{ saleCount }}</small></button></div>
+</aside>
+<div class="cat-r">
+<div class="cell cat-bar"><span class="lbl" style="color:var(--ink)">{{ countTxt }}</span><div class="row gap12 wrapf"><div class="srch" style="min-width:220px;cursor:text"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search in collection" aria-label="Search in collection" style="border:0;outline:0;background:transparent;width:100%"></div><span class="lbl">Sort by</span><select class="inp" style="width:220px;height:44px" value="{{ sort }}" onChange="{{ setSort }}" aria-label="Sort by"><sc-for list="{{ sorts }}" as="o" hint-placeholder-count="9"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div></div>
+<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}"><div class="row gap8 wrapf" style="margin:14px 0 0"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="2"><button class="chip on x" onClick="{{ c.rm }}">{{ c.t }}</button></sc-for><button class="link" onClick="{{ clearAll }}">Clear</button></div></sc-if>
+<p class="lbl" style="margin:14px 0 12px;color:var(--plum)">{{ sortNote }}</p>
+<sc-if value="{{ isLips }}" hint-placeholder-val="{{ false }}"><div class="empty"><p class="h3" style="margin:0 0 8px">Lips is on the original store.</p><p style="margin:0 0 16px">This concept covers eyes, face and bundles. The lip products stay on facelove-cosmetics.com.</p><button class="btn sm" onClick="{{ clearAll }}">Show all products</button></div></sc-if>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div class="empty"><p style="margin:0 0 14px">No products match these filters.</p><button class="btn sm" onClick="{{ clearAll }}">Clear filters</button></div></sc-if>
+<div class="pgrid g3"><sc-for list="{{ items }}" as="p" hint-placeholder-count="9"><article class="{{ p.cls }}">
+<div class="cell-h"><span class="lbl">{{ p.cat }}</span><span class="{{ p.tagCls }}">{{ p.tag }}</span></div>
+<div class="ped" style="aspect-ratio:1/1;border-bottom:1px solid var(--line)"><span class="bar"></span><a href="product.html" onClick="{{ p.view }}" aria-label="{{ p.name }}"><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"></a><span class="shelf"></span><button class="{{ p.cmpCls }}" onClick="{{ p.cmp }}" aria-pressed="{{ p.cmpP }}"><i>{{ p.cmpMark }}</i>Compare</button><button class="qv-b" onClick="{{ p.qv }}">Quick view</button></div>
+<div class="pb"><a href="product.html" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span><span class="stars"><i>{{ p.stars }}</i>{{ p.rev }}</span>
+<div class="pr"><span class="price">{{ p.price }}</span><span class="was">{{ p.was }}</span></div>
+<span class="swr"><sc-for list="{{ p.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for><span class="mute" style="font-size:12px;margin-left:4px">{{ p.swTxt }}</span></span>
+<div class="act"><button class="btn sm" onClick="{{ p.add }}">+ Add</button><button class="{{ p.favCls }}" onClick="{{ p.fav }}" aria-label="{{ p.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div></div>
+</article></sc-for></div>
+</div>
+</section>
+<sc-if value="{{ cmpOn }}" hint-placeholder-val="{{ false }}"><div class="cmpbar" role="region" aria-label="Compare"><sc-for list="{{ cmpImgs }}" as="c" hint-placeholder-count="2"><img src="{{ c }}" alt=""></sc-for><button class="btn sm" onClick="{{ openCmp }}">Compare ({{ cmpN }})</button><button class="btn line xs" onClick="{{ clearCmp }}" aria-label="Clear compare">✕</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+<section class="wrap" style="padding-top:26px">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Your bag</b></nav>
+<h1 data-split class="h1" style="margin-top:18px;font-size:clamp(44px,5.4vw,84px)">Your <em>bag.</em></h1>
+<div class="cart" style="margin-top:28px">
+<div class="col gap12">
+<div class="cell" style="padding:14px 16px"><div class="row between"><span class="lbl">Bag status</span><span class="num" style="font-size:11px">{{ bagPct }}%</span></div><div class="seg" style="margin:10px 0"><sc-for list="{{ bagSeg }}" as="g" hint-placeholder-count="3"><i class="{{ g.cls }}"></i></sc-for></div><div class="row gap8 wrapf"><span class="tag ok">✓ Free shipping</span><span class="{{ routineCls }}">{{ routineTag }}</span></div><p style="margin:8px 0 0;font-size:14px">{{ bagMsg }}</p></div>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2"><div class="cell cart-l"><img src="{{ l.img }}" alt=""><div class="col gap4" style="min-width:0"><b style="font-size:16px;font-weight:600">{{ l.name }}</b><span class="mute" style="font-size:13px">{{ l.sub }}</span><sc-if value="{{ l.multi }}" hint-placeholder-val="{{ true }}"><select class="inp" style="height:38px;width:auto;max-width:240px;margin-top:4px;font-size:13.5px" value="{{ l.shade }}" onChange="{{ l.setShade }}" aria-label="Shade"><sc-for list="{{ l.shades }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></sc-if><sc-if value="{{ l.single }}" hint-placeholder-val="{{ false }}"><span class="lbl" style="color:var(--plum)">{{ l.shade }}</span></sc-if><div class="step" style="margin-top:8px;align-self:flex-start"><button onClick="{{ l.dec }}" aria-label="One less">−</button><b>{{ l.q }}</b><button onClick="{{ l.inc }}" aria-label="One more">+</button></div></div><div class="col" style="align-items:flex-end;justify-content:space-between"><button class="rm-x" onClick="{{ l.rm }}" aria-label="Remove">Remove</button><span class="price" style="font-size:24px">{{ l.total }}</span></div></div></sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="empty"><p class="h3" style="margin:0 0 10px">Your bag is empty.</p><a class="btn sm" href="shop.html">Shop best sellers</a></div></sc-if>
+<div class="club-note"><span class="lbl" style="color:var(--plum)">Facelove club</span> This order adds <b>{{ pts }} Lovepoints</b> to your demo profile. <a class="u" href="club.html">See the club</a></div>
+<span class="lbl" style="margin-top:18px">Complete your order</span>
+<div class="ups"><sc-for list="{{ ups }}" as="u" hint-placeholder-count="5"><div class="up"><div class="ped" style="aspect-ratio:1/1"><img class="p" src="{{ u.img }}" alt="" style="height:78%;margin-top:8%"><button class="up-add" onClick="{{ u.add }}" aria-label="{{ u.aria }}">+</button></div><b style="font-size:14px;font-weight:600">{{ u.name }}</b><span class="mute" style="font-size:13px">{{ u.price }}</span></div></sc-for></div>
+</div>
+<div class="col gap12 cart-side">
+<div class="cell night-card"><span class="spark">✦</span><div><b>You have a Try your luck play.</b><span>Win before you pay and the reward goes on this order. Concept.</span></div><a class="btn gold sm" href="play-match.html">Play</a></div>
+<div class="cell" style="padding:16px"><div class="fld"><label for="cpn">Have a code?</label><div class="row gap8"><input id="cpn" class="inp" value="{{ code }}" onChange="{{ setCode }}" placeholder="CONCEPT10" style="text-transform:uppercase"><button class="btn line" onClick="{{ apply }}">Apply</button></div><span class="{{ codeMsgCls }}">{{ codeMsg }}</span></div></div>
+<div class="cell accent-top" style="padding:20px">
+<div class="sum"><div><span class="mute">Subtotal ({{ countN }} products)</span><span class="num">{{ sub }}</span></div>
+<sc-if value="{{ hasRoutine }}" hint-placeholder-val="{{ false }}"><div style="color:var(--ok)"><span>Routine −10% · concept</span><span class="num">−{{ rdisc }}</span></div></sc-if>
+<sc-if value="{{ hasCode }}" hint-placeholder-val="{{ false }}"><div style="color:var(--ok)"><span>CONCEPT10 · concept</span><span class="num">−{{ cdisc }}</span></div></sc-if>
+<div><span class="mute">Shipping</span><span class="num">Free</span></div></div>
+<div class="row between" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);align-items:flex-end"><span class="lbl">Total</span><span class="price" style="font-size:46px">{{ total }}</span></div>
+<p class="mute" style="font-size:12.5px;margin:6px 0 14px">On a real store the total is recalculated on the server. Nothing is charged in this concept.</p>
+<button class="btn block" onClick="{{ toCheckout }}" disabled="{{ empty }}">🔒 Continue to checkout</button>
+<a class="link" href="shop.html" style="display:block;text-align:center;margin-top:14px">Keep shopping</a>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+<section class="wrap" style="padding-top:26px">
+<nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><button onClick="{{ backCart }}">Your bag</button><i></i><b>Checkout</b></nav>
+<div class="co-steps" style="margin-top:20px"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.go }}"><span class="num">{{ t.n }}</span>{{ t.name }}</button></sc-for></div>
+<div class="cart" style="margin-top:18px">
+<div class="cell" style="padding:24px">
+<sc-if value="{{ st0 }}" hint-placeholder-val="{{ true }}">
+<h2 class="h3" style="font-size:30px">Contact and delivery</h2>
+<div class="co-g" style="margin-top:18px">
+<div class="fld" style="grid-column:1/-1"><label for="em">Email</label><input id="em" class="inp" type="email" value="{{ f.email }}" onChange="{{ set.email }}" autocomplete="email"><sc-if value="{{ e.email }}" hint-placeholder-val="{{ false }}"><span class="err">Enter a valid email.</span></sc-if></div>
+<div class="fld"><label for="fn">First name</label><input id="fn" class="inp" value="{{ f.first }}" onChange="{{ set.first }}" autocomplete="given-name"><sc-if value="{{ e.first }}" hint-placeholder-val="{{ false }}"><span class="err">Required.</span></sc-if></div>
+<div class="fld"><label for="ln">Last name</label><input id="ln" class="inp" value="{{ f.last }}" onChange="{{ set.last }}" autocomplete="family-name"></div>
+<div class="fld" style="grid-column:1/-1"><label for="ct">Country</label><select id="ct" class="inp" value="{{ f.country }}" onChange="{{ set.country }}"><sc-for list="{{ countries }}" as="c" hint-placeholder-count="8"><option value="{{ c }}">{{ c }}</option></sc-for></select></div>
+<div class="fld" style="grid-column:1/-1"><label for="ad">Address</label><input id="ad" class="inp" value="{{ f.addr }}" onChange="{{ set.addr }}" autocomplete="street-address"><sc-if value="{{ e.addr }}" hint-placeholder-val="{{ false }}"><span class="err">Required.</span></sc-if></div>
+<div class="fld"><label for="cy">City</label><input id="cy" class="inp" value="{{ f.city }}" onChange="{{ set.city }}" autocomplete="address-level2"></div>
+<div class="fld"><label for="zp">ZIP / postal code</label><input id="zp" class="inp" value="{{ f.zip }}" onChange="{{ set.zip }}" autocomplete="postal-code"></div>
+</div>
+<span class="lbl" style="display:block;margin-top:22px">Shipping method</span>
+<div class="opt on" style="margin-top:8px;flex-direction:row;justify-content:space-between;align-items:center;width:100%"><span>Standard shipping<br><small>Free on every order, like the original store</small></span><b class="num">Free</b></div>
+<button class="btn block" style="margin-top:22px" onClick="{{ next0 }}">Continue to payment</button>
+</sc-if>
+<sc-if value="{{ st1 }}" hint-placeholder-val="{{ false }}">
+<h2 class="h3" style="font-size:30px">Payment</h2>
+<p class="mute" style="margin:8px 0 16px">These are the methods shown on the original store. This concept never asks for card details.</p>
+<div class="col gap8"><sc-for list="{{ pays }}" as="p" hint-placeholder-count="5"><button class="{{ p.cls }}" onClick="{{ p.pick }}" style="flex-direction:row;justify-content:space-between;align-items:center;width:100%"><span>{{ p.name }}<br><small>{{ p.sub }}</small></span><span class="lbl">{{ p.k }}</span></button></sc-for></div>
+<div class="cell flat" style="margin-top:14px;padding:14px;border-style:dashed"><span class="lbl" style="color:var(--plum)">Payment disabled</span><p style="margin:6px 0 0;font-size:14px">In a live store this opens the provider's secure form. Here it stays off on purpose.</p></div>
+<div class="row gap8" style="margin-top:20px"><button class="btn line" onClick="{{ back }}">Back</button><button class="btn grow" onClick="{{ next1 }}">Review order</button></div>
+</sc-if>
+<sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
+<h2 class="h3" style="font-size:30px">Review</h2>
+<div class="cells" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px"><div><span class="lbl">Ship to</span><span style="font-size:14.5px">{{ shipTo }}</span><button class="link" style="align-self:flex-start" onClick="{{ edit0 }}">Edit</button></div><div><span class="lbl">Payment</span><span style="font-size:14.5px">{{ payName }} · disabled in concept</span><button class="link" style="align-self:flex-start" onClick="{{ edit1 }}">Edit</button></div></div>
+<button class="{{ termsCls }}" style="margin-top:16px" onClick="{{ toggleTerms }}" aria-pressed="{{ termsP }}"><i>{{ termsMark }}</i>I understand this is a concept and no order is real.</button>
+<div class="row gap8" style="margin-top:18px"><button class="btn line" onClick="{{ back }}">Back</button><button class="btn grow" onClick="{{ place }}" disabled="{{ noPlace }}">Place concept order · {{ total }}</button></div>
+</sc-if>
+</div>
+<div class="cell accent-top" style="padding:20px;align-self:flex-start">
+<span class="lbl">Order summary · {{ countN }} products</span>
+<div class="col gap8" style="margin:14px 0"><sc-for list="{{ lines }}" as="l" hint-placeholder-count="2"><div class="row gap12"><span class="mini"><img src="{{ l.img }}" alt=""><b>{{ l.q }}</b></span><span class="grow" style="font-size:14px">{{ l.name }}<br><span class="mute" style="font-size:12.5px">{{ l.shade }}</span></span><span class="num" style="font-size:13px">{{ l.total }}</span></div></sc-for></div>
+<div class="sum"><div><span class="mute">Subtotal</span><span class="num">{{ sub }}</span></div><sc-if value="{{ hasRoutine }}" hint-placeholder-val="{{ false }}"><div style="color:var(--ok)"><span>Routine −10%</span><span class="num">−{{ rdisc }}</span></div></sc-if><sc-if value="{{ hasCode }}" hint-placeholder-val="{{ false }}"><div style="color:var(--ok)"><span>CONCEPT10</span><span class="num">−{{ cdisc }}</span></div></sc-if><div><span class="mute">Shipping</span><span class="num">Free</span></div></div>
+<div class="row between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="lbl">Total</span><span class="price" style="font-size:36px">{{ total }}</span></div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<section class="wrap" style="padding-top:40px">
+<div class="cell done-c accent-top">
+<div class="seal">✓</div>
+<span class="eyebrow">Concept order placed · nothing was charged</span>
+<h1 class="h1" style="margin-top:14px;font-size:clamp(40px,5vw,76px)">Thank you, <em>{{ firstName }}.</em></h1>
+<p class="lead" style="margin:12px auto 0;text-align:center">Order <b class="num" style="color:var(--ink)">{{ orderNo }}</b> is saved on this device so you can follow it in your account.</p>
+<div class="tl" style="max-width:520px;margin:28px auto 0;text-align:left"><sc-for list="{{ tl }}" as="t" hint-placeholder-count="4"><div class="{{ t.cls }}"><i>{{ t.mark }}</i><span>{{ t.name }}<small>{{ t.sub }}</small></span><span class="t">{{ t.when }}</span></div></sc-for></div>
+<div class="row gap8 wrapf" style="justify-content:center;margin-top:26px"><a class="btn" href="account.html">Track in your account</a><a class="btn line" href="index.html">Back to home</a></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ qvOn }}" hint-placeholder-val="{{ false }}">
+<div class="sheet-bg" onClick="{{ closeQv }}"></div>
+<div class="modal wide" role="dialog" aria-label="Quick view"><div class="sheet-h"><span class="lbl">Quick view</span><button class="btn line xs" onClick="{{ closeQv }}">Close</button></div>
+<div class="qv"><div class="ped"><span class="bar"></span><img class="p" src="{{ qv.img }}" alt="" style="height:80%;margin-top:8%"><span class="shelf"></span><span class="il">3D render</span></div>
+<div class="col gap8" style="padding:24px"><span class="lbl">{{ qv.cat }}</span><h2 class="h3" style="font-size:34px">{{ qv.name }}</h2><span class="mute">{{ qv.sub }}</span><span class="stars"><i>{{ qv.stars }}</i>{{ qv.rev }}</span><div class="row" style="align-items:baseline"><span class="price" style="font-size:42px">{{ qv.price }}</span><span class="was">{{ qv.was }}</span></div>
+<div class="opts"><sc-for list="{{ qv.shades }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" onClick="{{ s.pick }}"><span class="bar" style="background: {{ s.hex }}"></span>{{ s.name }}</button></sc-for></div>
+<div class="row gap8" style="margin-top:12px"><button class="btn grow" onClick="{{ qv.add }}">+ Add to bag</button><a class="btn line" href="product.html" onClick="{{ qv.view }}">Full details</a></div></div></div></div>
+</sc-if>
+
+<sc-if value="{{ cmpModal }}" hint-placeholder-val="{{ false }}">
+<div class="sheet-bg" onClick="{{ closeCmp }}"></div>
+<div class="modal wide" role="dialog" aria-label="Compare products"><div class="sheet-h"><span class="lbl">Compare · {{ cmpN }}</span><button class="btn line xs" onClick="{{ closeCmp }}">Close</button></div>
+<div style="overflow:auto;padding:8px 18px 18px"><div class="cmpg" style="grid-template-columns: 150px repeat({{ cmpN }}, minmax(0,1fr))"><sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="7"><span class="lbl">{{ r.k }}</span><sc-for list="{{ r.v }}" as="c" hint-placeholder-count="2"><span>{{ c }}</span></sc-for></sc-for></div></div></div>
+</sc-if>
+
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+<div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
+<div class="concept"><b>■</b> Unofficial concept by Ignacio Gauna · nothing is charged</div>
+</div>

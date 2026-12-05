@@ -1,0 +1,29 @@
+<footer class="fl ft" style="min-height:0" aria-label="Footer">
+<div class="wrap" style="padding-top:72px;padding-bottom:110px;position:relative">
+<div class="ft-g">
+<div>
+<span class="logo" style="font-size:34px">face<i>love</i><b></b></span>
+<h2 class="h2" style="margin-top:22px;max-width:16ch;font-size:clamp(32px,3.4vw,52px)">Makeup made for mature skin. <em>Love your face.</em></h2>
+<div class="rows" style="margin-top:28px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><div><span>{{ r.n }}</span><span>{{ r.k }}</span><span>{{ r.v }}</span></div></sc-for>
+</div>
+<div class="ft-mk"><span class="lbl" style="color:var(--night-mute)">Market</span><select aria-label="Country and currency" onChange="{{ pickMk }}" value="{{ mk }}"><sc-for list="{{ markets }}" as="m" hint-placeholder-count="8"><option value="{{ m.v }}">{{ m.t }}</option></sc-for></select></div>
+</div>
+<div><h4>Shop</h4><ul><sc-for list="{{ shop }}" as="l" hint-placeholder-count="7"><li><a href="{{ l.h }}" onClick="{{ l.go }}">{{ l.t }}</a></li></sc-for></ul></div>
+<div><h4>Customer service</h4><ul><sc-for list="{{ help }}" as="l" hint-placeholder-count="7"><li><a href="{{ l.h }}">{{ l.t }}</a></li></sc-for></ul></div>
+<div><h4>Newsletter</h4><p style="margin:0;font-size:14.5px;color:var(--night-mute)">Tips for mature skin and early access to sales. Concept form, nothing is sent.</p>
+<div class="ft-news"><input type="email" placeholder="Your email" aria-label="Email" value="{{ email }}" onChange="{{ onEmail }}"><button class="btn gold" onClick="{{ sub }}">{{ subTxt }}</button></div>
+<sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><p class="err" style="color:#f3a3a0;margin:8px 0 0">Email is invalid. Check it and try again.</p></sc-if>
+<h4 style="margin-top:28px">Follow</h4><ul style="flex-direction:row;gap:16px"><li>Instagram</li><li>TikTok</li><li>Facebook</li></ul></div>
+</div>
+<div style="margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative">
+<div class="paychips" aria-label="Payment methods shown on the original store"><sc-for list="{{ pays }}" as="p" hint-placeholder-count="13"><span>{{ p }}</span></sc-for></div>
+<div class="row gap16 wrapf mono" style="font-size:10.5px;color:var(--night-mute)"><span>Privacy policy</span><span>Terms of service</span><span>Cookie policy</span></div>
+</div>
+<div style="margin-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--night-mute);position:relative">
+<span style="max-width:70ch">Unofficial concept by Ignacio Gauna. Not affiliated with Facelove Cosmetics. Prices, review counts and shade names as listed on facelove-cosmetics.com in December 2026. Product images are 3D renders made for this concept. Nothing is charged and no order is real.</span>
+<span class="row gap16"><a class="link" style="color:var(--champ)" href="ops.html">View ops panel</a><a class="link" style="color:var(--champ)" href="index.html">Home</a></span>
+</div>
+<div class="ft-word" aria-hidden="true">face<i>love</i></div>
+</div>
+</footer>
