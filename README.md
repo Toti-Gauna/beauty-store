@@ -5,9 +5,9 @@
 Live: https://toti-gauna.github.io/beauty-store/
 
 A full storefront reimagined for [facelove-cosmetics.com](https://facelove-cosmetics.com): the structure and copy of the original store
-(Cyber Monday offer bar, "Save %" products with review counts, Eyes / Face / Lips collections, our story, benefits, newsletter, mission),
-rebuilt with the interface system of my Volta demo store (hairline grid, bordered cells, mono labels, price-first cards, a cart that is a page,
-an ops panel driven by a to-do list).
+(Cyber Monday offer, "Save %" products with review counts, our story, newsletter, mission) in an editorial "atelier" art direction:
+porcelain and ink with an aubergine accent, Instrument Serif display type over Inter Tight, tonal product tiles, textured swatches
+and a WebGL silk hero.
 
 Prices, review counts and shade names are the ones listed on the original store in December 2026. Product images are 3D renders made for this concept.
 
@@ -24,15 +24,22 @@ Prices, review counts and shade names are the ones listed on the original store 
 | `club.html` + five `play-*.html` games | Lovepoints club, advent calendar, medals unlocked by real scores, Lash Ninja, Match the Glow, Scratch & Glow, Lash Lift, Shade Drop |
 | `ops.html` | Ops panel with demo data: to-do list by urgency, KPIs, orders, stock cover, segments, campaign builder with live pop-up preview, review moderation, support inbox with drafted replies, 34 job heartbeats, dead-letter queue, roles and audit log |
 
+## Art direction
+
+- **Palette**: porcelain `#f4efe9`, ink `#1e1719`, aubergine `#4a2346`, four tonal tiles (oat, blush, mist, sand) that sit behind the lilac packaging.
+- **Type**: Instrument Serif for display and prices, Inter Tight for everything you read, both self-hosted with Fontsource.
+- **Swatches**: `scripts/make-swatches.py` renders a cream swipe or a pencil/mascara stroke for every shade (numpy + Pillow: noise-displaced edges, drag striations, a height map lit for gloss). They are illustrations of the shade colours and are labelled as such.
+- **Layout**: centred-logo header with a rotating notice bar, edge-to-edge hero, product cards with quick add, split feature sections, a five-skin-tone shade band, a dark club band and a footer that ends in the wordmark.
+
 ## Shade finder
 
 Four questions (skin tone, undertone, hair colour, lash look) suggest a starting shade of Changing Foundation Stick, BrowGenius and Everlove. The match is saved on the device and carried into every product page and the try-on studio. It is a starting point from the shade names, not a colour-science match, and the UI says so.
 
 ## Motion
 
-GSAP, ScrollTrigger and SplitText with Lenis smooth scrolling: a five-panel page curtain between pages, split-line headings, staggered reveals,
-count-up figures, a scroll-scrubbed kinetic type band and footer wordmark, parallax renders, section tints, magnetic buttons, card tilt,
-a contextual cursor label, scroll progress and a ticker that speeds up with the scroll. All of it switches off with "reduce motion" or the store's comfort mode.
+GSAP, ScrollTrigger and SplitText with Lenis smooth scrolling: a short five-panel page curtain, split-line headings, staggered reveals,
+count-up figures, a hero that swipes its swatches in and follows the pointer with depth, scroll-parallax swatches, a scroll-scrubbed footer wordmark,
+magnetic icons, a contextual cursor label and scroll progress. All of it switches off with "reduce motion" or the store's comfort mode.
 
 ## How it is built
 

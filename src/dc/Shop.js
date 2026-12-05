@@ -42,7 +42,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, money = (v => '$' + (Math.round(Number(v) * 100) % 100 ? Number(v).toFixed(2) : String(Math.round(Number(v))))), fmt = n => n.toLocaleString('en-US');
     const favOf = id => s.favs.indexOf(id) >= 0;
-    const CATS = [['All', 'All products'], ['Eyes', 'Eyes'], ['Face', 'Face'], ['Lips', 'Lips'], ['Bundles', 'Bundles']];
+    const CATS = [['All', 'All products'], ['Eyes', 'Eyes'], ['Face', 'Face'], ['Bundles', 'Bundles']];
     const inCat = p => s.cat === 'All' || p.cat === s.cat || (s.cat === 'Saved' && favOf(p.id));
     const q = s.q.trim().toLowerCase(), mn = parseFloat(s.pmin), mx = parseFloat(s.pmax);
     let items = this.P.filter(p => inCat(p) && (!s.needs.length || s.needs.some(n => p.need.indexOf(n) >= 0)) && (!s.sale || p.save) && (isNaN(mn) || p.price >= mn) && (isNaN(mx) || p.price <= mx) && (!q || (p.name + ' ' + p.sub + ' ' + p.shades.map(x => x[0]).join(' ')).toLowerCase().indexOf(q) >= 0));
@@ -54,8 +54,8 @@ class Component extends DCLogic {
     const kinds = new Set(lines.map(c => c.id)).size, routine = kinds >= 3;
     const rdisc = routine ? Math.round(sub * 10) / 100 : 0, cdisc = s.codeOk ? Math.round((sub - rdisc) * 10) / 100 : 0, total = sub - rdisc - cdisc;
     const qvP = s.qv ? this.by[s.qv] : null;
-    const card = p => { const on = favOf(p.id), c = s.cmp.indexOf(p.id) >= 0; return { name: p.name, sub: p.sub, cat: p.cat, img: p.img, alt: p.alt, price: '$' + p.price, was: p.was ? '$' + p.was : '', stars: p.rev ? '★★★★★' : '', rev: p.rev ? fmt(p.rev) + ' reviews' : '', tag: p.save ? 'Save ' + p.save + '%' : p.shades.length > 1 ? p.shades.length + ' shades' : p.shades[0][0], tagCls: p.save ? 'tag save' : 'tag line',
-      sws: p.shades.slice(0, 5).map(x => x[1]), swTxt: p.shades.length > 1 ? p.shades.length + ' shades' : p.shades[0][0], cls: 'pc hasalt', favCls: 'fav' + (on ? ' on' : ''), favAria: on ? 'Remove from favorites' : 'Save to favorites',
+    const card = p => { const on = favOf(p.id), c = s.cmp.indexOf(p.id) >= 0; return { name: p.name, sub: p.sub, cat: p.cat, img: p.img, alt: p.alt, price: money(p.price), was: p.was ? money(p.was) : '', stars: p.rev ? '★★★★★' : '', rev: p.rev ? fmt(p.rev) + ' reviews' : '', hasRev: !!p.rev, revN: p.rev ? fmt(p.rev) : '', tag: p.save ? 'Save ' + p.save + '%' : p.id === 'foundation-stick' ? 'New' : '', hasTag: !!p.save || p.id === 'foundation-stick', tagCls: 'lx-tag' + (p.save ? ' save' : ''),
+      sws: p.shades.slice(0, 5).map(x => x[1]), swTxt: p.shades.length > 1 ? p.shades.length + ' shades' : p.shades[0][0], cls: 'lx-card hasalt', favCls: 'fav' + (on ? ' on' : ''), favAria: on ? 'Remove from favorites' : 'Save to favorites',
       cmpCls: 'cmp' + (c ? ' on' : ''), cmpP: c ? 'true' : 'false', cmpMark: c ? '✓' : '',
       cmp: () => this.setState(st => ({ cmp: c ? st.cmp.filter(x => x !== p.id) : st.cmp.concat([p.id]).slice(-3) })), qv: () => this.setState({ qv: p.id, qvSh: 0 }),
       add: () => this.add(p.id), fav: () => this.fav(p.id), view: () => this.pdp(p.id) }; };

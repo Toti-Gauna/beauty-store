@@ -1,169 +1,129 @@
-<div class="fl {{ rootCls }}">
+<div class="fl lx {{ rootCls }}">
 <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><dc-import name="Loader" on-done="{{ loaded }}" hint-size="100%,100%"></dc-import></sc-if>
-<dc-import name="Header" active="home" hint-size="100%,108px"></dc-import>
+<dc-import name="Header" active="home" hint-size="100%,112px"></dc-import>
 
-<section class="wrap" style="padding-top:22px" aria-label="Featured">
-<div class="hero cell">
-<div class="hero-ctl">
-<div class="hero-seg"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="3"><button class="{{ g.cls }}" onClick="{{ g.go }}" aria-label="{{ g.aria }}"><i><b></b></i><span>{{ g.n }} · {{ g.k }}</span></button></sc-for></div>
-<div class="row gap8"><button class="ib line" onClick="{{ togglePlay }}" aria-label="{{ playAria }}"><svg viewBox="0 0 24 24"><path d="{{ playIcon }}"></path></svg></button><button class="ib line" onClick="{{ prev }}" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><button class="ib line" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button></div>
+<section class="lx-hero hero" aria-label="Featured">
+<div class="lx-hero-t">
+<span class="eyebrow">Cyber Monday · up to 60% off</span>
+<h1 class="lx-h1">Love your face, <em>love yourself.</em></h1>
+<p class="lx-lead">Makeup made for mature skin, lashes and eyes. Easy to use, and made to bring out natural beauty at every age.</p>
+<div class="lx-cta"><a class="btn" href="shop.html" onClick="{{ shopAll }}">Shop best sellers</a><button class="btn line" onClick="{{ openFinder }}">Find your shade</button></div>
+<ul class="lx-facts"><li><b>Free</b>shipping on every order</li><li><b>4,624</b>reviews on the Foundation Stick</li><li><b>30 sec</b>to find your shades</li></ul>
 </div>
-<div class="hero-b">
-<div class="{{ heroCls }}">
-<span class="eyebrow">{{ sl.k }}</span>
-<h1 class="h1" style="margin-top:18px">{{ sl.t1 }} <em>{{ sl.t2 }}</em></h1>
-<p class="lead" style="margin-top:18px">{{ sl.lead }}</p>
-<div class="row gap8 wrapf" style="margin-top:26px">
-<sc-if value="{{ sl.isSale }}" hint-placeholder-val="{{ true }}"><a class="btn" href="shop.html" onClick="{{ shopAll }}">Shop now <span class="arr">→</span></a><a class="btn line" href="#best">Best sellers</a></sc-if>
-<sc-if value="{{ sl.isProd }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ sl.add }}">+ Add · {{ sl.price }}</button><a class="btn line" href="product.html" onClick="{{ sl.view }}">View product <span class="arr">→</span></a></sc-if>
+<div class="lx-hero-v">
+<div class="lx-silk" aria-hidden="true"><dc-import name="Silk" palette="{{ silkPal }}" speed="{{ 0.35 }}" hint-size="100%,100%"></dc-import></div>
+<div class="lx-comp" aria-hidden="true">
+<img class="lx-sw s1" src="assets/sw/foundation-stick-0.webp" alt="">
+<img class="lx-sw s2" src="assets/sw/foundation-stick-1.webp" alt="">
+<img class="lx-sw s3" src="assets/sw/foundation-stick-2.webp" alt="">
+<img class="lx-p p3" src="assets/img/shine-define_2_front.webp" alt="">
+<img class="lx-p p1" src="assets/img/foundation-stick_1_front.webp" alt="">
+<img class="lx-p p2" src="assets/img/everlove_0_front.webp" alt="">
 </div>
-</div>
-<div class="{{ heroVCls }}">
-<span class="bar"></span>
-<sc-if value="{{ sl.isSale }}" hint-placeholder-val="{{ true }}"><div class="trio"><img class="p a" src="assets/img/shine-define_2_front.webp" alt=""><img class="p b" src="assets/img/everlove_0_front.webp" alt="Everlove Mascara"><img class="p c" src="assets/img/foundation-stick_1_front.webp" alt="Changing Foundation Stick"></div><div class="sale-badge"><span class="lbl" style="color:var(--plum)">Cyber Monday</span><b>60%</b><span class="lbl" style="color:var(--ink)">up to · off</span></div></sc-if>
-<sc-if value="{{ sl.isProd }}" hint-placeholder-val="{{ false }}"><div class="spinbox"><dc-import name="Spin" src="{{ sl.spin }}" auto="{{ true }}" label="{{ sl.spinLbl }}" hint-size="100%,100%"></dc-import></div><span class="drag lbl">Drag to turn · 360°</span></sc-if>
-<span class="shelf"></span>
-<span class="il">3D render · concept</span>
-</div>
-</div>
-<div class="cells hero-cells"><sc-for list="{{ sl.cells }}" as="c" hint-placeholder-count="4"><div><span class="lbl">{{ c.k }}</span><span class="big">{{ c.v }}</span><span class="mute" style="font-size:13px">{{ c.d }}</span><sc-if value="{{ c.sw }}" hint-placeholder-val="{{ false }}"><span class="swr"><sc-for list="{{ c.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for></span></sc-if></div></sc-for></div>
+<a class="lx-hero-tag" href="product.html" onClick="{{ heroView }}"><span class="lbl">New</span><b>Changing Foundation Stick</b><span class="lx-hero-pr">$39 <s>$59</s></span><span class="arr">→</span></a>
+<span class="lx-cap">Concept render · swatches illustrated</span>
 </div>
 </section>
 
-<section class="wrap sec concern-sec" aria-label="Shop by concern">
-<div class="sec-head"><div><span class="eyebrow">Shop by concern</span><h2 data-split class="h2" style="margin-top:14px">Start with <em>what changed.</em></h2></div><p class="lead">Lashes, skin, brows and lids change with time. Pick what you want to work on and we show the products made for it.</p></div>
-<div class="concerns"><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="concern" href="shop.html" onClick="{{ c.go }}"><span class="cn-n">{{ c.n }}</span><span class="cn-t">{{ c.name }}</span><span class="cn-s">{{ c.sub }}</span><span class="cn-i"><sc-for list="{{ c.imgs }}" as="i" hint-placeholder-count="2"><img src="{{ i }}" alt=""></sc-for></span><span class="cn-f">{{ c.count }} <span class="arr">→</span></span></a></sc-for></div>
-</section>
+<div class="lx-marq" aria-hidden="true"><div class="lx-marq-r"><span>Made for mature skin</span><i>✦</i><span>Smudge-proof volume</span><i>✦</i><span>Free shipping on every order</span><i>✦</i><span>Beauty has no expiration date</span><i>✦</i><span>Made for mature skin</span><i>✦</i><span>Smudge-proof volume</span><i>✦</i><span>Free shipping on every order</span><i>✦</i><span>Beauty has no expiration date</span><i>✦</i></div></div>
 
-<section class="wrap sec" data-tint="#f6f1f3" aria-label="Featured products">
-<div class="feat2"><sc-for list="{{ feats }}" as="f" hint-placeholder-count="2"><article class="cell feat">
-<div class="cell-h"><span class="lbl">{{ f.cat }}</span><span class="tag save">Save {{ f.save }}%</span></div>
-<div class="feat-b"><a class="ped" href="product.html" onClick="{{ f.view }}"><span class="bar"></span><img class="p" src="{{ f.img }}" alt="{{ f.name }}"><span class="shelf"></span><span class="il">3D render</span></a>
-<div class="col gap8" style="padding:22px 22px 22px 4px"><h2 class="h3" style="font-size:34px">{{ f.name }}</h2><span class="mute" style="font-size:14.5px">{{ f.sub }}</span><span class="stars"><i>★★★★★</i>{{ f.rev }} reviews</span>
-<div class="row" style="align-items:baseline;margin-top:6px"><span class="price" style="font-size:44px">{{ f.price }}</span><span class="was">{{ f.was }}</span></div>
-<div class="opts" style="margin-top:4px"><sc-for list="{{ f.shades }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" onClick="{{ s.pick }}" style="min-width:92px"><span class="bar" style="background: {{ s.hex }}"></span>{{ s.name }}</button></sc-for></div>
-<div class="row gap8" style="margin-top:auto;padding-top:12px"><button class="btn grow" onClick="{{ f.add }}">+ Add to bag</button><button class="{{ f.favCls }}" onClick="{{ f.fav }}" aria-label="{{ f.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
-</div></div>
+<section class="wrap lx-sec" id="best" aria-label="Best sellers">
+<div class="lx-head2"><div><span class="eyebrow">Best sellers</span><h2 data-split class="lx-h2">Loved at <em>every age.</em></h2></div>
+<div class="lx-tabs" role="tablist" aria-label="Filter best sellers"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button class="{{ t.cls }}" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.name }}<sup>{{ t.n }}</sup></button></sc-for><a class="lx-tlink" href="shop.html" onClick="{{ shopAll }}">Shop all <span class="arr">→</span></a></div></div>
+<div class="lx-grid pgrid"><sc-for list="{{ grid }}" as="p" hint-placeholder-count="8"><article class="{{ p.cls }}">
+<div class="lx-cm"><a class="lx-cm-a" href="product.html" onClick="{{ p.view }}" aria-label="{{ p.name }}"><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"></a>
+<sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ true }}"><span class="{{ p.tagCls }}">{{ p.tag }}</span></sc-if>
+<button class="{{ p.favCls }}" onClick="{{ p.fav }}" aria-label="{{ p.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+<button class="lx-qa" onClick="{{ p.add }}"><span>Quick add</span><b aria-hidden="true">+</b></button></div>
+<div class="lx-cb"><a href="product.html" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span>
+<div class="lx-cp"><span class="price">{{ p.price }}</span><span class="was">{{ p.was }}</span></div>
+<div class="lx-cs"><span class="swr"><sc-for list="{{ p.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for><small>{{ p.shadesTxt }}</small></span><sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"><span class="stars"><i>★</i>{{ p.revN }}</span></sc-if></div></div>
 </article></sc-for></div>
 </section>
 
-<section class="wrap sec" id="best" aria-label="Best sellers">
-<div class="sec-head"><div><span class="eyebrow">Best sellers</span><h2 data-split class="h2" style="margin-top:14px">Loved at <em>every age.</em></h2></div>
-<div class="row gap8 wrapf"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.name }} <span class="mute">{{ t.n }}</span></button></sc-for><a class="link" href="shop.html" onClick="{{ shopAll }}" style="margin-left:8px">Shop all</a></div></div>
-<div class="pgrid"><sc-for list="{{ grid }}" as="p" hint-placeholder-count="8"><article class="{{ p.cls }}">
-<div class="cell-h"><span class="lbl">{{ p.cat }}</span><span class="{{ p.tagCls }}">{{ p.tag }}</span></div>
-<a class="ped" href="product.html" onClick="{{ p.view }}"><span class="bar"></span><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"><span class="shelf"></span></a>
-<div class="pb"><a href="product.html" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span><span class="stars"><i>{{ p.stars }}</i>{{ p.rev }}</span>
-<div class="pr"><span class="price">{{ p.price }}</span><span class="was">{{ p.was }}</span></div>
-<span class="swr"><sc-for list="{{ p.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for></span>
-<div class="act"><button class="btn sm" onClick="{{ p.add }}">+ Add</button><button class="{{ p.favCls }}" onClick="{{ p.fav }}" aria-label="{{ p.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div></div>
-</article></sc-for></div>
+<sc-for list="{{ feats }}" as="f" hint-placeholder-count="2">
+<section class="{{ f.cls }}" aria-label="{{ f.name }}">
+<div class="lx-feat-v">
+<div class="spinbox"><dc-import name="Spin" src="{{ f.spin }}" auto="{{ true }}" label="{{ f.name }}, 360 degree view. Drag to turn." hint-size="100%,100%"></dc-import></div>
+<img class="lx-feat-sw" src="{{ f.swImg }}" alt="">
+<span class="lx-cap">Drag to turn · concept render</span>
+</div>
+<div class="lx-feat-t">
+<span class="eyebrow">{{ f.cat }}</span>
+<h2 data-split class="lx-h2">{{ f.name }}</h2>
+<p class="lx-lead">{{ f.sub }}</p>
+<div class="lx-feat-pr"><span class="price">{{ f.price }}</span><span class="was">{{ f.was }}</span><span class="lx-tag save">Save {{ f.save }}%</span></div>
+<span class="stars"><i>★★★★★</i>{{ f.rev }} reviews on the original store</span>
+<div class="lx-shades-h"><span class="lbl">Shade</span><b>{{ f.shadeName }}</b></div>
+<div class="lx-shades" role="radiogroup" aria-label="Shade"><sc-for list="{{ f.shades }}" as="sh" hint-placeholder-count="3"><button class="{{ sh.cls }}" role="radio" aria-checked="{{ sh.sel }}" onClick="{{ sh.pick }}" aria-label="{{ sh.name }}"><img src="{{ sh.sw }}" alt=""><span>{{ sh.name }}</span></button></sc-for></div>
+<div class="lx-cta"><button class="btn" onClick="{{ f.add }}">Add to bag · {{ f.price }}</button><a class="btn line" href="product.html" onClick="{{ f.view }}">View details</a><button class="{{ f.favCls }}" onClick="{{ f.fav }}" aria-label="{{ f.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
+</div>
+</section>
+</sc-for>
+
+<section class="wrap lx-sec" aria-label="Shop by concern">
+<div class="lx-head2"><div><span class="eyebrow">Shop by concern</span><h2 data-split class="lx-h2">Start with <em>what changed.</em></h2></div><p class="lx-lead">Lashes, skin, brows and lids change with time. Pick what you want to work on.</p></div>
+<div class="lx-concerns"><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="lx-con" href="shop.html" onClick="{{ c.go }}"><span class="lx-con-n">{{ c.n }}</span><span class="lx-con-i"><sc-for list="{{ c.imgs }}" as="i" hint-placeholder-count="2"><img src="{{ i }}" alt=""></sc-for></span><span class="lx-con-t">{{ c.name }}</span><span class="lx-con-s">{{ c.sub }}</span><span class="lx-con-f">{{ c.count }}<span class="arr">→</span></span></a></sc-for></div>
 </section>
 
-<section class="wrap sec" data-tint="#f7efe9" aria-label="Shade finder">
-<div class="sfp">
-<div class="sfp-t">
+<section class="lx-finder" aria-label="Shade finder">
+<div class="lx-finder-t">
 <span class="eyebrow">Shade finder</span>
-<h2 data-split class="h2" style="margin-top:16px">Your shades, <em>in four questions.</em></h2>
-<p class="lead" style="margin-top:16px">Skin tone, undertone, hair colour and the lash look you like. We suggest a foundation, brow and mascara shade, and keep them selected on every product page.</p>
-<div class="row gap8 wrapf" style="margin-top:24px"><button class="btn" onClick="{{ openFinder }}">Find my shades</button><a class="btn line" href="product.html" onClick="{{ fsView }}">See the swatches</a></div>
-<p class="mute" style="font-size:14px;margin:16px 0 0">About 30 seconds. Saved on this device only.</p>
+<h2 data-split class="lx-h2">Your shades, <em>in four questions.</em></h2>
+<p class="lx-lead">Skin tone, undertone, hair colour and the lash look you like. We suggest a foundation, brow and mascara shade, and keep them selected on every product page.</p>
+<div class="lx-cta"><button class="btn" onClick="{{ openFinder }}">Find my shades</button><a class="btn line" href="product.html" onClick="{{ fsView }}">See every swatch</a></div>
+<p class="lx-note">About 30 seconds. Saved on this device only.</p>
 </div>
-<div class="sfp-v" aria-label="Illustration: the three Foundation Stick shades on five skin tones"><sc-for list="{{ sfTones }}" as="t" hint-placeholder-count="5"><div class="tone" style="--skin: {{ t.skin }}"><span class="smear" style="--c: {{ t.hex }}"></span><span class="tn">{{ t.name }}</span></div></sc-for><span class="sfp-l">Illustration · not a photo</span></div>
-</div>
+<div class="lx-finder-v" aria-label="Illustration: the Foundation Stick shade that suits each of five skin tones"><sc-for list="{{ sfTones }}" as="t" hint-placeholder-count="5"><div class="lx-tone" style="--skin: {{ t.skin }}"><img src="{{ t.sw }}" alt=""><span><b>{{ t.name }}</b>{{ t.shade }}</span></div></sc-for><span class="lx-cap">Illustration · not a photo</span></div>
 </section>
 
-<section class="kinetic" aria-hidden="true">
-<div class="kt-row"><span>Love your face</span><i>✦</i><span class="o">love yourself</span><i>✦</i><span>Love your face</span><i>✦</i><span class="o">love yourself</span><i>✦</i></div>
-<div class="kt-row r2"><span class="o">Beauty has no</span><span class="e">expiration date</span><i>✦</i><span class="o">Beauty has no</span><span class="e">expiration date</span><i>✦</i></div>
-</section>
-
-<section class="wrap sec" data-tint="#f3ecf6" aria-label="New: Changing Foundation Stick">
-<div class="cell newb">
-<div class="ped newv"><span class="bar"></span><div class="spinbox"><dc-import name="Spin" src="assets/spin/foundation-stick.webp" auto="{{ true }}" label="Changing Foundation Stick, 360 degree view. Drag to turn." hint-size="100%,100%"></dc-import></div><span class="shelf"></span><span class="il">3D render · drag to turn</span></div>
-<div class="newt">
-<div class="row gap8"><span class="tag new">New</span><span class="lbl">Face · Changing Foundation Stick</span></div>
-<h2 data-split class="h2" style="margin-top:16px">The stick that makes mature skin <em>glow again.</em></h2>
-<p class="lead" style="margin-top:14px">One swipe, then blend with your fingertips. Choose from three shade families.</p>
-<div class="cells" style="margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><span class="lbl">Price</span><span class="big">$39<span class="was" style="font-size:16px">$59</span></span><span class="mute" style="font-size:13px">Save 35%</span></div><div><span class="lbl">Reviews</span><span class="big">4,624</span><span class="stars"><i>★★★★★</i></span></div></div>
-<div class="opts" style="margin-top:16px"><sc-for list="{{ fsShades }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" onClick="{{ s.pick }}"><span class="bar" style="background: {{ s.hex }}"></span>{{ s.name }}</button></sc-for></div>
-<div class="row gap8 wrapf" style="margin-top:18px"><button class="btn" onClick="{{ fsAdd }}">+ Add · $39</button><a class="btn line" href="product.html" onClick="{{ fsView }}">Try the shades on <span class="arr">→</span></a></div>
+<section class="wrap lx-sec" id="routine" aria-label="Build your routine">
+<div class="lx-head2"><div><span class="eyebrow">Build your routine</span><h2 data-split class="lx-h2">Three steps. <em>One routine.</em></h2></div><p class="lx-lead">One product for lashes, one for brows or lids and one for skin. Three different products take 10% off in this concept.</p></div>
+<div class="lx-rt">
+<div class="lx-rt-slots"><sc-for list="{{ slots }}" as="s" hint-placeholder-count="3"><div class="{{ s.cls }}"><span class="lx-slot-n">{{ s.n }}</span><span class="lbl">{{ s.k }}</span><div class="lx-slot-v"><sc-if value="{{ s.has }}" hint-placeholder-val="{{ true }}"><img src="{{ s.img }}" alt="{{ s.name }}"></sc-if><sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><span class="lx-slot-e">Choose a product</span></sc-if></div><span class="lx-slot-l">{{ s.led }}</span></div></sc-for></div>
+<div class="lx-rt-pick">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="3"><div class="lx-rt-row"><span class="lbl">{{ s.n }} · {{ s.k }}</span><div class="lx-chips"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><button class="{{ o.cls }}" onClick="{{ o.pick }}">{{ o.name }} <small>{{ o.price }}</small></button></sc-for></div></div></sc-for>
+<div class="lx-sum">
+<div><span>Subtotal</span><span>{{ rtSub }}</span></div>
+<div class="ok"><span>Routine −10% · concept</span><span>{{ rtDisc }}</span></div>
+<div class="tot"><span>Routine total</span><span class="price">{{ rtTotal }}</span></div>
+</div>
+<button class="btn block" onClick="{{ rtAdd }}" disabled="{{ rtNone }}">Add routine to bag</button>
+<p class="lx-note">Prefer a ready set? <a class="u" href="product.html" onClick="{{ trioView }}">Daily Routine Trio</a> is $55 on the original store, was $79.</p>
 </div>
 </div>
 </section>
 
-<section class="wrap sec" aria-label="Shop by collection">
-<div class="sec-head"><div><span class="eyebrow">Shop by collection</span><h2 data-split class="h2" style="margin-top:14px">Eyes, face, <em>bundles.</em></h2></div><p class="lead">The same collections as the original store, plus the bundles that save the most.</p></div>
-<div class="colls"><sc-for list="{{ colls }}" as="c" hint-placeholder-count="4"><a class="cell coll" href="shop.html" onClick="{{ c.go }}">
-<div class="cell-h"><span class="lbl">{{ c.n }}</span><span class="lbl">{{ c.count }}</span></div>
-<div class="ped coll-v"><span class="bar"></span><sc-for list="{{ c.imgs }}" as="i" hint-placeholder-count="3"><img class="p" src="{{ i }}" alt=""></sc-for><sc-if value="{{ c.none }}" hint-placeholder-val="{{ false }}"><span class="soon">On the original store</span></sc-if><span class="shelf"></span></div>
-<div class="row between" style="padding:16px 18px"><span><span class="h3">{{ c.name }}</span><br><span class="mute" style="font-size:13.5px">{{ c.sub }}</span></span><span class="arr" style="font-size:22px">→</span></div>
-</a></sc-for></div>
+<section class="lx-manifesto" id="story" aria-label="Our story, our promise">
+<span class="eyebrow">Our story, our promise</span>
+<div class="lockup" aria-label="facce plus love makes facelove"><span class="w1">facce</span><span class="op">+</span><span class="w2">love</span><span class="op eq">=</span><span class="w3">face<i>love</i><b></b></span></div>
+<p data-split class="lx-quote">Beauty doesn't have an <em>expiration date.</em></p>
+<p class="lx-lead">The name joins facce, Italian for faces, with love. Facelove makes makeup for mature skin, lashes and eyes: comfortable to wear, easy to use, and made to bring out natural beauty rather than chase youth.</p>
+<div class="lx-promises"><sc-for list="{{ promises }}" as="r" hint-placeholder-count="3"><div><span class="lx-pn">{{ r.n }}</span><b>{{ r.k }}</b><span>{{ r.v }}</span></div></sc-for></div>
 </section>
 
-<section class="wrap sec" id="routine" data-tint="#f6f1f3" aria-label="Build your routine">
-<div class="sec-head"><div><span class="eyebrow">Build your routine</span><h2 data-split class="h2" style="margin-top:14px">Three steps. <em>One routine.</em></h2></div><p class="lead">Pick one product for lashes, one for brows or lids and one for skin. Three different products take 10% off in this concept.</p></div>
-<div class="rt">
-<div class="cell rt-shelf">
-<div class="cell-h"><span class="lbl">Your vanity</span><span class="{{ rtTagCls }}">{{ rtTag }}</span></div>
-<div class="rt-slots"><sc-for list="{{ slots }}" as="s" hint-placeholder-count="3"><div class="{{ s.cls }}"><span class="lbl">{{ s.n }} · {{ s.k }}</span><div class="rt-img"><sc-if value="{{ s.has }}" hint-placeholder-val="{{ true }}"><img src="{{ s.img }}" alt="{{ s.name }}"></sc-if><sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><span class="ghost-sil"></span></sc-if></div><span class="rt-led">{{ s.led }}</span></div></sc-for></div>
-<div class="rt-rail"></div>
-</div>
-<div class="cell rt-pick">
-<sc-for list="{{ slots }}" as="s" hint-placeholder-count="3"><div class="rt-row"><span class="lbl">{{ s.n }} · {{ s.k }}</span><div class="row gap8 wrapf" style="margin-top:8px"><sc-for list="{{ s.opts }}" as="o" hint-placeholder-count="3"><button class="{{ o.cls }}" onClick="{{ o.pick }}">{{ o.name }} · {{ o.price }}</button></sc-for></div></div></sc-for>
-<div class="rt-sum">
-<div class="row between" style="font-size:14px"><span class="mute">Subtotal</span><span class="num">{{ rtSub }}</span></div>
-<div class="row between" style="font-size:14px;color:var(--ok)"><span>Routine −10% · concept</span><span class="num">{{ rtDisc }}</span></div>
-<div class="row between" style="margin-top:6px"><span class="lbl">Routine total</span><span class="price" style="font-size:40px">{{ rtTotal }}</span></div>
-<button class="btn block" style="margin-top:12px" onClick="{{ rtAdd }}" disabled="{{ rtNone }}">Add routine to bag</button>
-<p class="mute" style="font-size:12.5px;margin:10px 0 0">Prefer a ready set? <a class="u" href="product.html" onClick="{{ trioView }}">Daily Routine Trio</a> is $55 on the original store, was $79.</p>
-</div>
-</div>
-</div>
+<section class="wrap lx-sec" aria-label="Customer reviews">
+<div class="lx-head2"><div><span class="eyebrow">Customer reviews</span><h2 data-split class="lx-h2">Counted on the <em>original store.</em></h2></div><p class="lx-lead">Review counts from facelove-cosmetics.com. The review texts belong to their writers and stay there.</p></div>
+<div class="lx-proof cells"><sc-for list="{{ revs }}" as="r" hint-placeholder-count="4"><a href="product.html" onClick="{{ r.go }}"><img src="{{ r.img }}" alt=""><span class="big">{{ r.n }}</span><span class="stars"><i>★★★★★</i>reviews</span><b>{{ r.name }}</b><span class="lx-tlink">See the product <span class="arr">→</span></span></a></sc-for></div>
 </section>
 
-<section class="wrap sec" id="story" data-tint="#f7ecef" aria-label="Our story, our promise">
-<div class="story cell">
-<div class="story-q"><span class="eyebrow">Our story, our promise</span><div class="lockup" aria-label="facce plus love makes facelove"><span class="w1">facce</span><span class="op">+</span><span class="w2">love</span><span class="op eq">=</span><span class="w3">face<i>love</i><b></b></span></div><p class="serif" style="font-size:clamp(34px,4vw,60px);line-height:1.04;margin:18px 0 0">“Beauty doesn't have an <em style="color:var(--plum)">expiration date.</em>”</p></div>
-<div class="story-t">
-<p class="lead" style="max-width:none">The name joins <b>facce</b>, Italian for faces, with love. Facelove makes makeup for mature skin, lashes and eyes: comfortable to wear, easy to use, and made to bring out natural beauty rather than chase youth.</p>
-<div class="rows4"><sc-for list="{{ promises }}" as="r" hint-placeholder-count="3"><div><span class="num acc">{{ r.n }}</span><b>{{ r.k }}</b><span class="mute">{{ r.v }}</span></div></sc-for></div>
-<a class="btn line" href="help.html" style="margin-top:20px;align-self:flex-start">About us · help center <span class="arr">→</span></a>
-</div>
-</div>
-</section>
-
-<section class="wrap sec" aria-label="Customer reviews">
-<div class="sec-head"><div><span class="eyebrow">Customer reviews</span><h2 data-split class="h2" style="margin-top:14px">Counted on the <em>original store.</em></h2></div><p class="lead">These are the review counts on facelove-cosmetics.com. The review texts belong to their writers and stay there.</p></div>
-<div class="cells"><sc-for list="{{ revs }}" as="r" hint-placeholder-count="4"><a href="product.html" onClick="{{ r.go }}" style="display:flex;flex-direction:column;gap:6px"><span class="lbl">{{ r.cat }}</span><span class="big">{{ r.n }}</span><span class="stars"><i>★★★★★</i>reviews</span><span style="font-weight:600;margin-top:6px">{{ r.name }}</span><span class="link" style="margin-top:6px">See the product</span></a></sc-for></div>
-</section>
-
-<section class="wrap sec" aria-label="Why shop with us">
-<div class="cells c3 trust"><sc-for list="{{ trust }}" as="t" hint-placeholder-count="3"><div><span class="num acc" style="font-size:12px">{{ t.n }}</span><span class="h3" style="margin-top:6px">{{ t.k }}</span><span class="mute" style="font-size:14px">{{ t.v }}</span></div></sc-for></div>
-</section>
-
-<section class="sec" aria-label="Club and games" style="padding-bottom:0">
-<div class="band"><div class="wrap clubband">
-<div style="position:relative"><span class="eyebrow">Facelove club · concept</span><h2 data-split class="h2" style="margin-top:16px;color:#fff">Try your <em>luck.</em></h2><p class="lead" style="margin-top:16px">Flip the cards and find three of a kind, like the pop-up on the real store. Every order and every game adds Lovepoints.</p>
-<div class="row gap8 wrapf" style="margin-top:24px"><a class="btn gold" href="play-match.html">Play Match the Glow</a><a class="btn ghost" href="club.html">Open the club</a></div>
-<div class="row gap16 wrapf" style="margin-top:26px"><sc-for list="{{ games }}" as="g" hint-placeholder-count="4"><a class="mono" href="{{ g.h }}" style="font-size:11px;color:var(--champ)">{{ g.t }} →</a></sc-for></div></div>
+<section class="lx-club" aria-label="Club and games">
+<div class="wrap lx-club-in">
+<div><span class="eyebrow">Facelove club · concept</span><h2 data-split class="lx-h2">Try your <em>luck.</em></h2><p class="lx-lead">Flip the cards and find three of a kind, like the pop-up on the real store. Every order and every game adds Lovepoints.</p>
+<div class="lx-cta"><a class="btn gold" href="play-match.html">Play Match the Glow</a><a class="btn line" href="club.html">Open the club</a></div>
+<div class="lx-games"><sc-for list="{{ games }}" as="g" hint-placeholder-count="4"><a href="{{ g.h }}">{{ g.t }} <span class="arr">→</span></a></sc-for></div></div>
 <div class="mini-match" aria-hidden="true"><sc-for list="{{ mm }}" as="m" hint-placeholder-count="9"><span class="{{ m.cls }}"><img src="{{ m.img }}" alt=""></span></sc-for></div>
-</div></div>
-</section>
-
-<section class="wrap sec" data-tint="#f6f1f3" aria-label="Newsletter">
-<div class="cell news accent-top">
-<div><span class="eyebrow">Newsletter</span><h2 data-split class="h2" style="margin-top:14px;font-size:clamp(30px,3.2vw,48px)">Subscribe to our <em>newsletter.</em></h2><p class="lead" style="margin-top:10px">Tips for mature skin, new launches and sales first. Concept form: nothing is sent.</p></div>
-<div class="col gap8"><div class="row gap8"><input class="inp" type="email" placeholder="Your email" aria-label="Email" value="{{ email }}" onChange="{{ onEmail }}"><button class="btn" onClick="{{ subscribe }}">{{ subTxt }}</button></div><sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><span class="err">Email is invalid or already taken.</span></sc-if></div>
 </div>
 </section>
 
-<section class="wrap sec" data-tint="#f2ecf7" aria-label="Our mission" style="padding-bottom:20px">
-<div class="mission"><span class="eyebrow">Our mission</span><p data-split class="serif">Confidence should never come with an <em>age limit.</em></p><p class="lead" style="margin:0 auto">To help women feel confident, beautiful and comfortable at every stage of life, and to celebrate what makes each one unique.</p></div>
+<section class="wrap lx-sec lx-mission" aria-label="Our mission">
+<span class="eyebrow">Our mission</span>
+<p data-split class="lx-quote">Confidence should never come with an <em>age limit.</em></p>
+<p class="lx-lead">To help women feel confident, beautiful and comfortable at every stage of life, and to celebrate what makes each one unique.</p>
+<div class="lx-trust"><sc-for list="{{ trust }}" as="t" hint-placeholder-count="3"><div><b>{{ t.k }}</b><span>{{ t.v }}</span></div></sc-for></div>
 </section>
 
 <dc-import name="Footer" hint-size="100%,900px"></dc-import>
 <div class="toasts" aria-live="polite"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0"><div class="toast"><img src="{{ t.img }}" alt=""><div><b>{{ t.title }}</b><small>{{ t.sub }}</small></div></div></sc-for></div>
 <sc-if value="{{ flyOn }}" hint-placeholder-val="{{ false }}"><img class="flyer" src="{{ flyImg }}" alt="" style="left: {{ flyX }}px; top: {{ flyY }}px; transform: scale({{ flyS }})"></sc-if>
-<div class="concept"><b>■</b> Unofficial concept by Ignacio Gauna · not affiliated with Facelove</div>
 </div>

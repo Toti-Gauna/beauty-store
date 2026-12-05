@@ -22,10 +22,10 @@ const comfort = () => { try { return !!JSON.parse(localStorage.getItem('fl3_pref
 const calm = () => reducedQuery.matches || comfort();
 let lenis: Lenis | null = null;
 
-const REVEAL = ['.sec-head > *', '.cell', '.pc', '.coll', '.cells > *', '.rows4 > div', '.ft .rows > div', '.tl > div', '.empty',
+const REVEAL = ['.lx-head2 > *', '.lx-card', '.lx-con', '.lx-slot', '.lx-promises > div', '.lx-trust > div', '.lx-feat-t > *', '.lx-finder-t > *', '.sec-head > *', '.cell', '.pc', '.coll', '.cells > *', '.rows4 > div', '.ft .rows > div', '.tl > div', '.empty',
   '.mission > *', '.earn > div', '.tiers .t', '.medal', '.gc', '.cl-shop > div', '.streak > div', '.door', '.cl-ref', '.cl-tip',
   '.a-p', '.a-td', '.acc-i', '.up', '.rb', '.hist', '.mcard', '.colls > *'].join(',');
-const SKIP = '.hero, .hero *, .hd, .hd *, .tk *, .sheet *, .modal *, .ld, .ld *, .a-drawer *, .a-pal *, .bnav *, .cmpbar *, .sbar *, .toast';
+const SKIP = '.hero, .hero *, .hd, .hd *, .tk *, .lx-bar *, .lx-ft *, .sheet *, .modal *, .ld, .ld *, .a-drawer *, .a-pal *, .bnav *, .cmpbar *, .sbar *, .toast';
 
 export function startMotion(page: string) {
   const root = document.documentElement;
@@ -166,6 +166,13 @@ function tilt(el: HTMLElement) {
 
 /* ---------- home: kinetic band, lock-up, tints, hero entrance ---------- */
 function home() {
+  const hv = document.querySelector<HTMLElement>('.lx-hero-v');
+  if (hv && fine) {
+    const items = Array.from(hv.querySelectorAll<HTMLElement>('.lx-p, .lx-sw')).map((el, i) => ({ d: el.classList.contains('lx-sw') ? 8 : 16 + i * 3, x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }) }));
+    hv.addEventListener('pointermove', e => { const r = hv.getBoundingClientRect(); const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5; items.forEach(it => { it.x(dx * it.d); it.y(dy * it.d); }); });
+    hv.addEventListener('pointerleave', () => items.forEach(it => { it.x(0); it.y(0); }));
+  }
+  document.querySelectorAll<HTMLElement>('.lx-feat-sw').forEach(el => gsap.fromTo(el, { yPercent: 18 }, { yPercent: -18, ease: 'none', scrollTrigger: { trigger: el.parentElement!, start: 'top bottom', end: 'bottom top', scrub: true } }));
   const band = document.querySelector('.kinetic');
   if (band) {
     gsap.fromTo('.kinetic .kt-row', { xPercent: (i: number) => (i ? -18 : 0) }, { xPercent: (i: number) => (i ? 0 : -18), ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });

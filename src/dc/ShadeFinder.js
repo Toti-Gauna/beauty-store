@@ -46,7 +46,7 @@ class Component extends DCLogic {
       q: { k: q.k, t: q.t, help: q.help, opts: q.list.map((o, i) => ({ name: o[0], sub: o[1], hex: o[2], sel: s.a[s.step] === i ? 'true' : 'false', cls: 'sf-o' + (s.a[s.step] === i ? ' on' : ''), pick: () => this.setState(st => { const a = st.a.slice(); a[st.step] = i; return { a, step: st.step + 1 }; }) })) },
       back: () => this.setState({ step: Math.max(0, s.step - 1) }), noBack: s.step === 0,
       skin: r ? r.skin : '#e6c0a4',
-      res: res.map(x => ({ cls: x.id === 'foundation-stick' ? 'smear' : 'smear line', k: x.k, name: x.name, shade: x.shade, hex: x.hex, img: x.img, why: x.why, view: () => { try { localStorage.setItem('fl3_pdp', x.id); } catch (e) {} } })),
+      res: res.map(x => ({ sw: 'assets/sw/' + x.id + '-' + (x.id === 'foundation-stick' ? r.fs : x.id === 'browgenius' ? r.bg : r.ev) + '.webp', k: x.k, name: x.name, shade: x.shade, hex: x.hex, img: x.img, why: x.why, view: () => { try { localStorage.setItem('fl3_pdp', x.id); } catch (e) {} } })),
       addTxt: 'Add all three · $' + res.reduce((a, x) => a + x.price, 0),
       addAll: () => {
         let cart = []; try { cart = JSON.parse(localStorage.getItem('fl3_cart') || '[]'); } catch (e) {}

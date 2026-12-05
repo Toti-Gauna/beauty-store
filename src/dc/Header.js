@@ -11,7 +11,7 @@ class Component extends DCLogic {
       .map(p => ({ id: p[0], name: p[1], sub: p[2], cat: p[3], price: p[4], img: B + p[5], shade: p[6] }));
     this.by = {}; this.P.forEach(p => { this.by[p.id] = p; });
     let prefs = {}; try { prefs = JSON.parse(localStorage.getItem('fl3_prefs') || '{}'); } catch (e) {}
-    this.state = { cart: this.read('fl3_cart', []), favs: this.read('fl3_favs', []), recent: this.read('fl3_recent', []), comfort: !!prefs.comfort, up: false, mega: false, search: false, bag: false, menu: false, q: '', qi: 0, bump: false };
+    this.state = { cart: this.read('fl3_cart', []), favs: this.read('fl3_favs', []), recent: this.read('fl3_recent', []), comfort: !!prefs.comfort, up: false, mega: false, search: false, bag: false, menu: false, q: '', qi: 0, bump: false, mi: 0 };
     this.setQ = el => { if (el) setTimeout(() => { try { el.focus(); } catch (e) {} }, 40); };
   }
   read(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
@@ -21,8 +21,9 @@ class Component extends DCLogic {
     this.onOpen = e => { const d = e && e.detail; if (d === 'bag') this.setState({ bag: true, mega: false, search: false }); if (d === 'search') this.setState({ search: true, q: '' }); };
     this.onScroll = () => { const u = window.scrollY > 60; if (u !== this.state.up) this.setState({ up: u }); };
     window.addEventListener('fl:cart', this.onCart); window.addEventListener('fl:favs', this.onFav); window.addEventListener('fl:open', this.onOpen); window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.mt = setInterval(() => { if (!document.hidden) this.setState(st => ({ mi: (st.mi + 1) % 4 })); }, 5200);
   }
-  componentWillUnmount() { window.removeEventListener('fl:cart', this.onCart); window.removeEventListener('fl:favs', this.onFav); window.removeEventListener('fl:open', this.onOpen); window.removeEventListener('scroll', this.onScroll); clearTimeout(this.bt); }
+  componentWillUnmount() { window.removeEventListener('fl:cart', this.onCart); window.removeEventListener('fl:favs', this.onFav); window.removeEventListener('fl:open', this.onOpen); window.removeEventListener('scroll', this.onScroll); clearTimeout(this.bt); clearInterval(this.mt); }
   saveCart(cart) { try { localStorage.setItem('fl3_cart', JSON.stringify(cart)); } catch (e) {} this.setState({ cart }); window.dispatchEvent(new CustomEvent('fl:cart', { detail: { count: cart.reduce((a, c) => a + c.q, 0) } })); }
   pdp(id) { try { localStorage.setItem('fl3_pdp', id); } catch (e) {} }
   remember(t) { t = t.trim(); if (!t) return; const r = [t].concat(this.state.recent.filter(x => x !== t)).slice(0, 5); try { localStorage.setItem('fl3_recent', JSON.stringify(r)); } catch (e) {} this.setState({ recent: r }); }
@@ -46,7 +47,12 @@ class Component extends DCLogic {
     const T = [['Concept', ' · unofficial, nothing is charged ·', true, false], ['Cyber Monday', ' up to 60% off', false, false], ['Free shipping', ' on every order', false, false], ['Best seller', ' Everlove Mascara · $29, was $60', false, false], ['New', ' Changing Foundation Stick', false, false], ['Club', ' Lovepoints on every order · concept', false, false], ['Game', ' Match the Glow ·', false, true]];
     const tick = T.concat(T).map(t => ({ k: t[0], v: t[1], reset: t[2], play: t[3] }));
     const col = (title, cat) => { const items = this.P.filter(p => p.cat === cat); return { title, n: String(items.length), empty: items.length === 0, all: setCat(cat), items: items.map(p => ({ name: p.name, sub: '$' + p.price + ' · ' + p.sub, img: p.img, href: 'product.html', go: () => this.pdp(p.id) })) }; };
+    const MSG = [{ t: 'Cyber Monday · up to 60% off bundles and best sellers. ', shop: true }, { t: 'Free shipping on every order.' }, { t: 'Not sure of your shade? ', finder: true }, { t: 'Unofficial concept by Ignacio Gauna. Nothing is charged.' }];
+    const msgCur = MSG[s.mi % MSG.length];
     return {
+      msg: { t: msgCur.t, finder: !!msgCur.finder, shop: !!msgCur.shop }, msgCls: 'lx-msg k' + (s.mi % 2),
+      msgPrev: () => { clearInterval(this.mt); this.setState({ mi: (s.mi + MSG.length - 1) % MSG.length }); }, msgNext: () => { clearInterval(this.mt); this.setState({ mi: (s.mi + 1) % MSG.length }); },
+      countN: String(count),
       fixCls: 'hfix' + (s.up ? ' up' : ''), tick,
       reset: () => { ['fl3_cart', 'fl3_favs', 'fl3_club', 'fl3_lastorder', 'fl3_recent', 'fl3_best_ninja', 'fl3_best_match', 'fl3_best_scratch', 'fl3_best_lift', 'fl3_best_drop'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); this.saveCart([]); this.setState({ favs: [], recent: [], menu: false }); window.dispatchEvent(new CustomEvent('fl:favs')); },
       shopCls: (a === 'shop' || a === 'product' ? 'on' : '') + (s.mega ? ' open' : ''), megaP: s.mega ? 'true' : 'false', mega: s.mega,

@@ -4,7 +4,7 @@
 <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ true }}">
 <section class="wrap" style="padding-top:26px">
 <nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><span>Collections</span><i></i><b>{{ catTitle }}</b></nav>
-<div class="sec-head" style="margin-top:22px"><div><span class="eyebrow">{{ catEyebrow }}</span><h1 class="h1" style="margin-top:14px;font-size:clamp(44px,5.4vw,84px)">{{ catTitle }}</h1></div><p class="lead">{{ catLead }}</p></div>
+<div class="lx-head2" style="margin-top:26px"><div><span class="eyebrow">{{ catEyebrow }}</span><h1 class="lx-h2" style="font-size:clamp(56px,6.4vw,112px)">{{ catTitle }}</h1></div><p class="lx-lead">{{ catLead }}</p></div>
 <div class="cells cat-cells"><sc-for list="{{ catCells }}" as="c" hint-placeholder-count="5"><button class="{{ c.cls }}" onClick="{{ c.pick }}"><span class="lbl">{{ c.n }}</span><span class="h3">{{ c.name }}</span><span class="mute" style="font-size:13px">{{ c.sub }}</span></button></sc-for></div>
 </section>
 <section class="wrap cat" style="padding-top:28px">
@@ -21,13 +21,15 @@
 <p class="lbl" style="margin:14px 0 12px;color:var(--plum)">{{ sortNote }}</p>
 <sc-if value="{{ isLips }}" hint-placeholder-val="{{ false }}"><div class="empty"><p class="h3" style="margin:0 0 8px">Lips is on the original store.</p><p style="margin:0 0 16px">This concept covers eyes, face and bundles. The lip products stay on facelove-cosmetics.com.</p><button class="btn sm" onClick="{{ clearAll }}">Show all products</button></div></sc-if>
 <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div class="empty"><p style="margin:0 0 14px">No products match these filters.</p><button class="btn sm" onClick="{{ clearAll }}">Clear filters</button></div></sc-if>
-<div class="pgrid g3"><sc-for list="{{ items }}" as="p" hint-placeholder-count="9"><article class="{{ p.cls }}">
-<div class="cell-h"><span class="lbl">{{ p.cat }}</span><span class="{{ p.tagCls }}">{{ p.tag }}</span></div>
-<div class="ped" style="aspect-ratio:1/1;border-bottom:1px solid var(--line)"><span class="bar"></span><a href="product.html" onClick="{{ p.view }}" aria-label="{{ p.name }}"><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"></a><span class="shelf"></span><button class="{{ p.cmpCls }}" onClick="{{ p.cmp }}" aria-pressed="{{ p.cmpP }}"><i>{{ p.cmpMark }}</i>Compare</button><button class="qv-b" onClick="{{ p.qv }}">Quick view</button></div>
-<div class="pb"><a href="product.html" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span><span class="stars"><i>{{ p.stars }}</i>{{ p.rev }}</span>
-<div class="pr"><span class="price">{{ p.price }}</span><span class="was">{{ p.was }}</span></div>
-<span class="swr"><sc-for list="{{ p.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for><span class="mute" style="font-size:12px;margin-left:4px">{{ p.swTxt }}</span></span>
-<div class="act"><button class="btn sm" onClick="{{ p.add }}">+ Add</button><button class="{{ p.favCls }}" onClick="{{ p.fav }}" aria-label="{{ p.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div></div>
+<div class="lx-grid g3"><sc-for list="{{ items }}" as="p" hint-placeholder-count="9"><article class="{{ p.cls }}">
+<div class="lx-cm"><a class="lx-cm-a" href="product.html" onClick="{{ p.view }}" aria-label="{{ p.name }}"><img class="alt" src="{{ p.alt }}" alt=""><img class="p" src="{{ p.img }}" alt="{{ p.name }}"></a>
+<sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ true }}"><span class="{{ p.tagCls }}">{{ p.tag }}</span></sc-if>
+<button class="{{ p.favCls }}" onClick="{{ p.fav }}" aria-label="{{ p.favAria }}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+<div class="lx-cm-tools"><button class="{{ p.cmpCls }}" onClick="{{ p.cmp }}" aria-pressed="{{ p.cmpP }}"><i>{{ p.cmpMark }}</i>Compare</button><button class="qv-b" onClick="{{ p.qv }}">Quick view</button></div>
+<button class="lx-qa" onClick="{{ p.add }}"><span>Quick add</span><b aria-hidden="true">+</b></button></div>
+<div class="lx-cb"><a href="product.html" onClick="{{ p.view }}" class="nm">{{ p.name }}</a><span class="sub">{{ p.sub }}</span>
+<div class="lx-cp"><span class="price">{{ p.price }}</span><span class="was">{{ p.was }}</span></div>
+<div class="lx-cs"><span class="swr"><sc-for list="{{ p.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for><small>{{ p.swTxt }}</small></span><sc-if value="{{ p.hasRev }}" hint-placeholder-val="{{ true }}"><span class="stars"><i>★</i>{{ p.revN }}</span></sc-if></div></div>
 </article></sc-for></div>
 </div>
 </section>

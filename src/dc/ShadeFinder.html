@@ -15,7 +15,7 @@
 <sc-if value="{{ isRes }}" hint-placeholder-val="{{ false }}">
 <span class="eyebrow">Your match</span>
 <h2 class="h2 sf-q">Your starting <em>shades.</em></h2>
-<div class="sf-arm" style="--skin: {{ skin }}" aria-label="Illustration of your three shades swatched on your skin tone"><sc-for list="{{ res }}" as="r" hint-placeholder-count="3"><span class="{{ r.cls }}" style="--c: {{ r.hex }}"></span></sc-for><span class="sf-arm-l">Illustration on your tone · not a photo</span></div>
+<div class="sf-arm" style="--skin: {{ skin }}" aria-label="Illustration of your three shades swatched on your skin tone"><sc-for list="{{ res }}" as="r" hint-placeholder-count="3"><img class="sf-sw" src="{{ r.sw }}" alt=""></sc-for><span class="sf-arm-l">Illustration on your tone · not a photo</span></div>
 <div class="sf-res"><sc-for list="{{ res }}" as="r" hint-placeholder-count="3"><div class="sf-card"><img src="{{ r.img }}" alt=""><div class="col gap4" style="min-width:0"><span class="lbl">{{ r.k }}</span><b>{{ r.name }}</b><span class="row gap8" style="font-size:15px"><i class="sw" style="background: {{ r.hex }}"></i>{{ r.shade }}</span><small class="mute">{{ r.why }}</small></div><a class="btn line sm" href="product.html" onClick="{{ r.view }}">View</a></div></sc-for></div>
 <div class="row gap8 wrapf" style="margin-top:18px"><button class="btn" onClick="{{ addAll }}">{{ addTxt }}</button><button class="btn line" onClick="{{ restart }}">Start again</button></div>
 <p class="mute" style="font-size:13.5px;margin:14px 0 0">A starting point from your answers, not a guarantee: colours vary between screens and in daylight. Your match is saved on this device and preselected on product pages and in the try-on studio.</p>

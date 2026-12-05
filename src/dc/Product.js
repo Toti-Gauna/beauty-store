@@ -109,7 +109,9 @@ class Component extends DCLogic {
     const mi = canMatch && s.match && s.match[p.id] != null ? s.match[p.id] : null;
     const TONES = [['Fair', '#f1d6c4'], ['Light', '#e6c0a4'], ['Medium', '#cf9f7e'], ['Tan', '#a8744f'], ['Deep', '#6e4630']];
     const line = p.id === 'everlove' || p.id === 'browgenius';
+    const toneSw = ['everlove', 'browgenius', 'foundation-stick', 'shine-define'].indexOf(p.id) >= 0;
     const hl = { everlove: ['Smudge-proof volume', 'Made for mature lashes', 'Three shades: black, brown and royal blue'] }[p.id] || [p.copy, 'For ' + p.forTxt.charAt(0).toLowerCase() + p.forTxt.slice(1), p.shades.length > 1 ? p.shades.length + ' shades to choose from' : 'Free shipping on every order'];
+    const hasSw = ['everlove', 'browgenius', 'foundation-stick', 'shine-define'].indexOf(p.id) >= 0;
     const views = [['360', '360°'], ['front', 'Front'], ['alt', 'Detail']];
     const ACC = [['How to use', p.how.map((h, i) => (i + 1) + '. ' + h)], ['Ingredients', ['The full ingredient list is on the product page of facelove-cosmetics.com. This concept does not copy it.']], ['Shipping and returns', ['Free shipping on every order.', 'Returns follow the Return and Refund Policy of the original store.']]];
     return {
@@ -117,14 +119,15 @@ class Component extends DCLogic {
       p: { name: p.name, sub: p.sub, cat: p.cat, eyebrow: p.cat + ' · ' + (p.id === 'foundation-stick' ? 'New' : p.was ? 'Save ' + save + '%' : p.sub), hasWas: !!p.was, wasTxt: p.was ? this.money(p.was) : '', save, priceTxt: this.money(p.price), hasRev: !!p.rev, revTxt: p.rev ? p.rev.toLocaleString('en-US') : '', isEv },
       toCat: () => { try { localStorage.setItem('fl3_open', 'cat:' + p.cat); } catch (x) {} },
       picker: this.P.map(q => ({ name: q.name, img: q.front[0], cls: 'pk' + (q.id === p.id ? ' on' : ''), sel: q.id === p.id ? 'true' : 'false', pick: switchTo(q.id) })),
-      shades: p.shades.map((c, i) => ({ name: c[0], hex: c[1], cls: 'opt' + (i === si ? ' on' : '') + (mi === i ? ' match' : ''), sel: i === si ? 'true' : 'false', pick: () => this.setState({ shade: i }) })), shadeName: p.shades[si][0],
+      shades: p.shades.map((c, i) => ({ name: c[0], hex: c[1], sw: hasSw ? 'assets/sw/' + p.id + '-' + i + '.webp' : '', hasSw, noSw: !hasSw, cls: 'lx-shade' + (i === si ? ' on' : '') + (mi === i ? ' match' : ''), sel: i === si ? 'true' : 'false', pick: () => this.setState({ shade: i }) })), shadeName: p.shades[si][0],
       canMatch, hasMatch: mi != null, noMatch: canMatch && mi == null, matchTxt: mi != null ? 'Your match: ' + p.shades[mi][0] : '', openFinder: () => window.dispatchEvent(new CustomEvent('fl:finder')),
       highlights: hl.map(t => ({ t })),
       hasTones: p.shades.length > 1 && p.cat !== 'Bundles', toneHead: TONES.map(t => t[0]),
-      toneRows: p.shades.map((c, i) => ({ name: c[0], hex: c[1], match: mi === i, cls: 'tones-r' + (i === si ? ' on' : ''), pick: () => this.setState({ shade: i }), cells: TONES.map(t => ({ skin: t[1], hex: c[1], cls: line ? 'smear line' : 'smear' })) })), toneSkin: s.match && s.match.skin ? s.match.skin : '',
+      toneRows: p.shades.map((c, i) => ({ name: c[0], hex: c[1], match: mi === i, cls: 'tones-r' + (i === si ? ' on' : ''), pick: () => this.setState({ shade: i }), cells: TONES.map(t => ({ skin: t[1], hex: c[1], cls: line ? 'smear line' : 'smear', sw: toneSw ? 'assets/sw/' + p.id + '-' + i + '.webp' : '', hasSw: toneSw, noSw: !toneSw })) })), toneSkin: s.match && s.match.skin ? s.match.skin : '',
       specs: [['Shades', String(p.shades.length)], ['Reviews', p.rev ? p.rev.toLocaleString('en-US') : '—'], ['Format', { Eyes: p.id === 'ironboost' ? 'Serum' : p.id === 'browgenius' ? 'Pencil' : p.id === 'shine-define' ? 'Stick' : 'Mascara', Face: p.id === 'foundation-stick' ? 'Stick' : p.id === 'dream-primer' ? 'Primer' : 'Liquid', Bundles: 'Bundle' }[p.cat]], ['Shipping', 'Free']].map(c => ({ k: c[0], v: c[1] })),
       is360: s.view === '360', isImg: s.view !== '360', stageImg: s.view === 'alt' ? alt : front, viewLbl: s.view === '360' ? 'Drag to turn' : s.view === 'alt' ? 'Detail' : 'Front',
-      vtabs: views.map((v, i) => ({ n: '0' + (i + 1), name: v[1], cls: 'vt' + (s.view === v[0] ? ' on' : ''), go: () => this.setState({ view: v[0] }) })),
+      hasStageSw: hasSw, stageSw: hasSw ? 'assets/sw/' + p.id + '-' + si + '.webp' : '', swCap: hasSw ? ' · swatch illustrated' : '',
+      vtabs: views.map((v, i) => ({ img: v[0] === 'alt' ? alt : front, n: '0' + (i + 1), name: v[1], cls: 'vt' + (s.view === v[0] ? ' on' : ''), go: () => this.setState({ view: v[0] }) })),
       spinSrc, spinLabel: '360 degree view of ' + p.name + '. Drag to turn.', frontImg: front,
       toggleOpen: () => this.setState({ opened: !s.opened, view: '360' }), openP: s.opened ? 'true' : 'false', openLbl: s.opened ? 'Close the cap' : 'Open the cap · see the wand',
       qty: String(s.qty), qMinus: () => this.setState({ qty: Math.max(1, s.qty - 1) }), qPlus: () => this.setState({ qty: Math.min(9, s.qty + 1) }), lineTotal: this.money(p.price * s.qty),
