@@ -9,7 +9,7 @@
  * - magnetic buttons, card tilt, contextual cursor label, scroll progress, ticker that speeds up with scroll
  * Everything is skipped with "reduce motion" or the store's comfort mode.
  */
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -83,25 +83,33 @@ export function startMotion(page: string) {
     watch(page, true);
     return;
   }
-  const smooth = /^(Main|Gifts|Club)$/.test(page);
-  if (smooth) {
-    lenis = new Lenis({
-      lerp: 0.16,
-      wheelMultiplier: 1,
-      anchors: { offset: -110 },
-      prevent: (n: HTMLElement) =>
-        !!n.closest?.('.sheet, .modal, .msgs, .chat, .a-drawer, .a-pal, .a-log, .a-feed, .mega, [data-lenis-prevent]')
+  // smooth wheel scrolling only helps a mouse; on touch screens Lenis is pure startup cost
+  const smooth = fine && /^(Main|Gifts|Club)$/.test(page);
+  // Lenis is only downloaded where it is used (mouse and trackpad)
+  if (smooth)
+    import('lenis').then(({ default: L }) => {
+      lenis = new L({
+        lerp: 0.16,
+        wheelMultiplier: 1,
+        anchors: { offset: -110 },
+        prevent: (n: HTMLElement) =>
+          !!n.closest?.('.sheet, .modal, .msgs, .chat, .a-drawer, .a-pal, .a-log, .a-feed, .mega, [data-lenis-prevent]')
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis?.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
     });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis?.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-  progress();
-  tickerSpeed();
-  watch(page, false);
-  if (page === 'Main') home();
-  if (page === 'Product' && fine) loupe();
-  footerWord();
+  // the rest is not needed for the first paint: run each step in its own task,
+  // so the main thread never blocks long enough to delay a tap
+  later([
+    () => watch(page, false),
+    progress,
+    tickerSpeed,
+    () => page === 'Main' && home(),
+    () => page === 'Product' && fine && loupe(),
+    footerWord,
+    () => ScrollTrigger.refresh()
+  ]);
   window.addEventListener('fl:prefs', () => {
     if (comfort()) {
       root.classList.add('calm');
@@ -109,6 +117,21 @@ export function startMotion(page: string) {
       lenis = null;
     }
   });
+}
+
+/* run setup steps one per task, yielding to the browser between them */
+function later(steps: Array<() => unknown>) {
+  const idle: (cb: () => void) => void =
+    'requestIdleCallback' in window
+      ? cb => (window as any).requestIdleCallback(cb, { timeout: 300 })
+      : cb => setTimeout(cb, 16);
+  const next = () => {
+    const step = steps.shift();
+    if (!step) return;
+    step();
+    idle(next);
+  };
+  idle(next);
 }
 
 /* ---------- page transitions ---------- */
@@ -282,7 +305,6 @@ function watch(page: string, still: boolean) {
         if (n.nodeType === 1) scan(n as Element);
       });
   }).observe(document.getElementById('app')!, { childList: true, subtree: true });
-  if (!still) requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 function splitIn(el: HTMLElement) {
   if (el.dataset.splitDone) return;

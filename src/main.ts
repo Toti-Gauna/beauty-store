@@ -20,18 +20,15 @@ import { h, render } from 'preact';
 import './dc/ShadeFinder.js';
 import './dc/Header.js';
 import './dc/Footer.js';
-import './dc/Spin.js';
-import './dc/Silk.js';
-import { startMotion } from './motion';
 
 const pages: Record<string, () => Promise<{ default: any }>> = {
   Main: () => import('./dc/Main.js'),
   Shop: () => import('./dc/Shop.js'),
-  Product: () => import('./dc/Product.js'),
+  Product: () => import('./dc/Spin.js').then(() => import('./dc/Product.js')),
   Account: () => import('./dc/Account.js'),
   Gifts: () => import('./dc/Gifts.js'),
   Advisor: () => import('./dc/Advisor.js'),
-  Club: () => import('./pages/club'),
+  Club: () => import('./dc/Silk.js').then(() => import('./pages/club')),
   'Game-Ninja': () => import('./pages/ninja'),
   'Game-Match': () => import('./pages/match'),
   'Game-Scratch': () => import('./pages/scratch'),
@@ -47,5 +44,6 @@ const props = JSON.parse(app.dataset.props || '{}');
 pages[name]().then(mod => {
   app.textContent = '';
   render(h(mod.default, props), app);
-  requestAnimationFrame(() => startMotion(name));
+  // motion (GSAP, ScrollTrigger, Lenis) loads after the first render, in its own task
+  requestAnimationFrame(() => import('./motion').then(m => m.startMotion(name)));
 });
