@@ -784,3 +784,42 @@
     font-size: 22px;
   }
 }
+
+/* Product quick-add bar: only after the main button has scrolled away, slim on phones */
+.fl .gl-sbar b,
+.fl .gl-sbar span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 760px) {
+  .fl .gl-sbar {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100vw - 16px);
+    gap: 10px;
+    padding: 6px 6px 6px 8px !important;
+  }
+  .fl .gl-sbar img {
+    width: 40px;
+    height: 40px;
+  }
+  .fl .gl-sbar b {
+    font-size: 14px;
+  }
+  .fl .gl-sbar span {
+    font-size: 12px;
+  }
+  .fl .gl-sbar .gl-cta {
+    flex: none;
+    padding-left: 16px;
+  }
+}
+.fl .gl-sbar .gl-cta .ar {
+  display: grid;
+  place-items: center;
+}
+.fl .gl-sbar .gl-cta .ar svg {
+  display: block;
+  margin: 0;
+}

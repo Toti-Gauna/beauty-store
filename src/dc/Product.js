@@ -113,15 +113,18 @@ class Component extends DCLogic {
     window.addEventListener('fl:match', this.onMatch);
     this.onPrefs = e => this.setState({ comfort: !!e.detail.comfort });
     window.addEventListener('fl:prefs', this.onPrefs);
-    if ('IntersectionObserver' in window && this.cta) {
-      this.io = new IntersectionObserver(es => {
-        const e = es[0];
-        this.setState({
-          sticky: !e.isIntersecting && (e.boundingClientRect.top < 0 || matchMedia('(max-width: 860px)').matches)
-        });
+    // the quick-add bar shows once the main button has scrolled above the screen
+    this.onScrollBar = () => {
+      if (this.rafBar) return;
+      this.rafBar = requestAnimationFrame(() => {
+        this.rafBar = 0;
+        if (!this.cta) return;
+        const sticky = this.cta.getBoundingClientRect().bottom < 0;
+        if (sticky !== this.state.sticky) this.setState({ sticky });
       });
-      this.io.observe(this.cta);
-    }
+    };
+    window.addEventListener('scroll', this.onScrollBar, { passive: true });
+    this.onScrollBar();
     this.onResize = () => this.drawTo();
     window.addEventListener('resize', this.onResize);
     this.drawTo();
@@ -133,7 +136,7 @@ class Component extends DCLogic {
     window.removeEventListener('fl:prefs', this.onPrefs);
     window.removeEventListener('fl:match', this.onMatch);
     window.removeEventListener('resize', this.onResize);
-    if (this.io) this.io.disconnect();
+    window.removeEventListener('scroll', this.onScrollBar);
     clearTimeout(this.ft);
   }
   money(n) {
