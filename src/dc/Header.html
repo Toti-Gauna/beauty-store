@@ -18,6 +18,7 @@
 <button class="ib mburger gl-menu" aria-label="Open menu" onClick="{{ openMenu }}"><i></i></button>
 </div>
 </div>
+<nav class="gl-strip" aria-label="Shop categories"><div class="gl-strip-in"><sc-for list="{{ strip }}" as="l" hint-placeholder-count="5"><a class="{{ l.cls }}" href="{{ l.href }}" onClick="{{ l.go }}" aria-current="{{ l.cur }}">{{ l.label }}</a></sc-for></div></nav>
 <sc-if value="{{ mega }}" hint-placeholder-val="{{ false }}">
 <div class="mega gl-mega" role="region" aria-label="Shop menu"><div class="gl-mega-in">
 <div class="lx-mcol"><span class="lbl">Shop by concern</span><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="lx-mi" href="shop.html" onClick="{{ c.go }}"><span>{{ c.name }}</span><small>{{ c.sub }}</small></a></sc-for><button class="lx-tlink" onClick="{{ openFinder }}">Find your shade <span class="arr">→</span></button></div>
@@ -64,8 +65,14 @@
 <div class="sheet-bg" onClick="{{ closeAll }}"></div>
 <aside class="sheet left" role="dialog" aria-label="Menu">
 <div class="sheet-h"><span class="logo" style="font-size:26px">face<i>love</i><b></b></span><button class="btn line xs" onClick="{{ closeAll }}">Close</button></div>
-<div class="sheet-b mmenu"><button class="mm-sf" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span><b>{{ finderTxt }}</b><small>Four questions, three matched shades</small></span></button><sc-for list="{{ mlinks }}" as="l" hint-placeholder-count="8"><a href="{{ l.href }}" onClick="{{ l.go }}">{{ l.label }}<small>{{ l.k }}</small></a></sc-for>
-<div class="row gap8 wrapf" style="margin-top:18px"><button class="chip" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}">Comfort mode · {{ comfortTxt }}</button><button class="chip" onClick="{{ reset }}">Reset demo</button></div></div>
+<div class="sheet-b mmenu">
+<a class="mm-acc" href="account.html"><span class="mm-acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span class="mm-acc-t"><b>Your account</b><small>{{ accSub }}</small></span><span class="mm-go" aria-hidden="true"></span></a>
+<button class="mm-sf" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span><b>{{ finderTxt }}</b><small>Your match in four questions</small></span><span class="mm-go" aria-hidden="true"></span></button>
+<div class="mm-sec"><span class="mm-lbl">Shop</span><sc-for list="{{ mShop }}" as="l" hint-placeholder-count="4"><a class="{{ l.cls }}" href="{{ l.href }}" onClick="{{ l.go }}"><span>{{ l.label }}</span><small>{{ l.k }}</small></a></sc-for></div>
+<div class="mm-sec"><span class="mm-lbl">Shop by concern</span><sc-for list="{{ mNeeds }}" as="l" hint-placeholder-count="4"><a class="mm-row" href="shop.html" onClick="{{ l.go }}"><span>{{ l.label }}</span><span class="mm-go" aria-hidden="true"></span></a></sc-for></div>
+<div class="mm-sec"><span class="mm-lbl">More from facelove</span><sc-for list="{{ mMore }}" as="l" hint-placeholder-count="5"><a class="{{ l.cls }}" href="{{ l.href }}"><span>{{ l.label }}</span><small>{{ l.k }}</small></a></sc-for></div>
+<button class="mm-comfort" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}"><span><b>Comfort mode</b><small>Larger text and calmer motion</small></span><i class="mm-sw" aria-hidden="true"></i></button>
+</div>
 </aside>
 </sc-if>
 
