@@ -43,14 +43,14 @@
 </section>
 
 <section class="wrap gl-sec" id="giftcard" aria-label="Gift card">
-<div class="gl-chap"><span>(05) Gift card</span><span>Concept · nothing is sent</span></div>
+<div class="gl-chap"><span>(05) Gift card</span><span>Nothing is sent</span></div>
 <div class="gl-gc">
 <div class="gl-gc-card"><span class="gl-brand"><span>facelove<i></i></span></span><span class="mono">Gift card</span><b>{{ cardAmt }}</b><span class="gl-gc-to">For {{ cardName }}</span><em>“{{ cardNote }}”</em></div>
 <div class="gl-gc-f"><h2 class="gl-h2">When you can't <em>choose.</em></h2>
 <div class="gl-q light"><span class="mono">Amount</span><div class="gl-opts"><sc-for list="{{ amts }}" as="a" hint-placeholder-count="3"><button class="{{ a.cls }}" onClick="{{ a.pick }}">{{ a.v }}</button></sc-for></div></div>
 <label class="gl-q light"><span class="mono">Recipient name</span><input class="gl-in" value="{{ cardTo }}" onChange="{{ setTo }}" placeholder="Her name"></label>
 <label class="gl-q light"><span class="mono">Message</span><input class="gl-in" value="{{ cardMsg }}" onChange="{{ setMsg }}" placeholder="Love your face, love yourself."></label>
-<p class="mono gl-fine">Preview only. A real store would issue the card through its checkout; this concept sends and charges nothing.</p></div>
+<p class="mono gl-fine">Preview only: a real store would issue the card at checkout. Nothing is sent or charged here.</p></div>
 </div>
 </section>
 
