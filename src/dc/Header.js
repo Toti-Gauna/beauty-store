@@ -31,6 +31,7 @@ class Component extends DCLogic {
       recent: this.read('fl3_recent', []),
       comfort: !!prefs.comfort,
       up: false,
+      dn: false,
       mega: false,
       search: false,
       bag: false,
@@ -48,6 +49,17 @@ class Component extends DCLogic {
           } catch (e) {}
         }, 40);
     };
+  }
+  // The shop shelf opened from the header in the last few seconds (the page that just loaded), else 'All'
+  shelf() {
+    if (this.shelfC) return this.shelfC;
+    let c = 'All';
+    try {
+      const v = JSON.parse(sessionStorage.getItem('fl3_hdcat') || 'null');
+      if (v && Date.now() - v.t < 15000) c = v.c;
+    } catch (e) {}
+    this.shelfC = c;
+    return c;
   }
   read(k, d) {
     try {
@@ -71,9 +83,21 @@ class Component extends DCLogic {
       if (d === 'bag') this.setState({ bag: true, mega: false, search: false });
       if (d === 'search') this.setState({ search: true, q: '' });
     };
+    // Phone category row: slides away while reading down, comes back on any scroll up.
+    // The anchor is where the current scroll direction began, so small jitters never toggle it.
+    this.lastY = window.scrollY;
+    this.anchorY = this.lastY;
     this.onScroll = () => {
-      const u = window.scrollY > 60;
-      if (u !== this.state.up) this.setState({ up: u });
+      const y = Math.max(0, window.scrollY),
+        st = this.state;
+      const u = y > 60;
+      if (y > this.lastY !== this.anchorY < this.lastY) this.anchorY = this.lastY;
+      this.lastY = y;
+      let dn = st.dn;
+      if (y < 80) dn = false;
+      else if (y - this.anchorY > 24) dn = true;
+      else if (this.anchorY - y > 24) dn = false;
+      if (u !== st.up || dn !== st.dn) this.setState({ up: u, dn });
     };
     window.addEventListener('fl:cart', this.onCart);
     window.addEventListener('fl:favs', this.onFav);
@@ -148,8 +172,11 @@ class Component extends DCLogic {
     const setCat = c => () => {
       try {
         localStorage.setItem('fl3_open', 'cat:' + c);
+        // remembered for a moment so the category row can mark the shelf it just opened
+        sessionStorage.setItem('fl3_hdcat', JSON.stringify({ c, t: Date.now() }));
       } catch (e) {}
     };
+    const shelf = this.shelf();
     const close = { mega: false, search: false, bag: false, menu: false };
     const finder = () => {
       this.setState(close);
@@ -227,7 +254,21 @@ class Component extends DCLogic {
           : ['#ecd0bd', '#d2a184', '#9a6646'];
       })(),
       chipTxt: this.read('fl3_match', null) ? 'Your shades' : 'Find your shade',
-      fixCls: 'hfix' + (s.up ? ' up' : ''),
+      fixCls: 'hfix' + (s.up ? ' up' : '') + (s.dn ? ' dn' : ''),
+      strip: [
+        ['Shop all', 'shop.html', setCat('All'), a === 'shop' && shelf === 'All'],
+        ['Eyes', 'shop.html', setCat('Eyes'), a === 'shop' && shelf === 'Eyes'],
+        ['Face', 'shop.html', setCat('Face'), a === 'shop' && shelf === 'Face'],
+        ['Bundles', 'shop.html', setCat('Bundles'), a === 'shop' && shelf === 'Bundles'],
+        ['Gifts', 'gifts.html', null, a === 'gifts'],
+        ['Club', 'club.html', null, a === 'club' || a === 'play']
+      ].map(l => ({
+        label: l[0],
+        href: l[1],
+        go: l[2] || (() => {}),
+        cls: 'gl-rowl' + (l[3] ? ' on' : ''),
+        cur: l[3] ? 'page' : undefined
+      })),
       tick,
       reset: () => {
         [
@@ -363,19 +404,27 @@ class Component extends DCLogic {
         } catch (e) {}
       },
       menuOn: s.menu,
-      mlinks: [
-        ['Shop all', 'shop.html', '10', setCat('All')],
-        ['Eyes', 'shop.html', '4', setCat('Eyes')],
-        ['Face', 'shop.html', '3', setCat('Face')],
-        ['Bundles', 'shop.html', '3', setCat('Bundles')],
-        ['Thinning lashes', 'shop.html', 'Concern', setNeed('Lashes')],
-        ['Glow for mature skin', 'shop.html', 'Concern', setNeed('Glow')],
-        ['Gifts & drops', 'gifts.html', 'New', null],
-        ['Build a routine', 'index.html#routine', '−10%', null],
-        ['Help & advisor', 'help.html', 'FAQ', null],
-        ['Your account', 'account.html', 'Profile', null],
-        ['Track your order', 'account.html#orders', 'Order', null]
-      ].map(l => ({ label: l[0], href: l[1], k: l[2], go: l[3] || (() => {}) })),
+      accSub: s.favs.length ? s.favs.length + ' saved · orders, points' : 'Orders, favourites, points',
+      mShop: [
+        ['Shop all', String(this.P.length), setCat('All')],
+        ['Eyes', String(this.P.filter(p => p.cat === 'Eyes').length), setCat('Eyes')],
+        ['Face', String(this.P.filter(p => p.cat === 'Face').length), setCat('Face')],
+        ['Bundles', String(this.P.filter(p => p.cat === 'Bundles').length), setCat('Bundles')]
+      ].map((l, i) => ({
+        label: l[0],
+        href: 'shop.html',
+        k: l[1],
+        go: l[2],
+        cls: 'mm-cat' + (i === 0 && a === 'shop' ? ' on' : '')
+      })),
+      mNeeds: CONCERNS.map(c => ({ label: c[0], go: setNeed(c[1]) })),
+      mMore: [
+        ['Gifts & drops', 'gifts.html', 'New', a === 'gifts'],
+        ['Facelove Club', 'club.html', 'Points', a === 'club' || a === 'play'],
+        ['Build a routine', 'index.html#routine', '−10%', false],
+        ['Help & advisor', 'help.html', 'FAQ', a === 'help'],
+        ['Track your order', 'account.html#orders', '', false]
+      ].map(l => ({ label: l[0], href: l[1], k: l[2], cls: 'mm-row' + (l[3] ? ' on' : '') })),
       bHome: a === 'home' ? 'on' : '',
       bShop: a === 'shop' || a === 'product' ? 'on' : '',
       bClub: a === 'club' || a === 'play' ? 'on' : '',
