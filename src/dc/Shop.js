@@ -78,6 +78,11 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
+    // Escape closes Quick view and the compare table
+    this.onEsc = e => {
+      if (e.key === 'Escape' && (this.state.qv || this.state.cmpModal)) this.setState({ qv: null, cmpModal: false });
+    };
+    window.addEventListener('keydown', this.onEsc);
     // nothing to pay for: an empty bag never reaches the checkout
     if (this.state.view === 'checkout' && !this.state.cart.length) {
       try {
@@ -124,6 +129,7 @@ class Component extends DCLogic {
     el.style.setProperty('--fade-r', max > 2 && el.scrollLeft < max - 2 ? '40px' : '0px');
   }
   componentWillUnmount() {
+    window.removeEventListener('keydown', this.onEsc);
     window.removeEventListener('fl:cart', this.onCart);
     window.removeEventListener('fl:prefs', this.onPrefs);
     window.removeEventListener('fl:favs', this.onFavs);

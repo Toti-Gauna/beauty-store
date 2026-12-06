@@ -33,7 +33,7 @@
 <sc-if value="{{ searchOn }}" hint-placeholder-val="{{ false }}">
 <div class="sheet-bg" onClick="{{ closeAll }}"></div>
 <div class="modal" role="dialog" aria-label="Search">
-<div class="search-in"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><input ref="{{ setQ }}" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ qKey }}" placeholder="Search products, shades, concerns" aria-label="Search"><button class="btn line xs" onClick="{{ closeAll }}">Esc</button></div>
+<div class="search-in"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><input ref="{{ setQ }}" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ qKey }}" placeholder="Search products, shades, concerns" aria-label="Search"><button class="btn line xs" onClick="{{ closeAll }}">Close</button></div>
 <div style="overflow:auto;padding:18px;display:flex;flex-direction:column;gap:18px">
 <sc-if value="{{ noQ }}" hint-placeholder-val="{{ true }}"><div class="col gap8"><span class="lbl">Popular searches</span><div class="row gap8 wrapf"><sc-for list="{{ popular }}" as="p" hint-placeholder-count="5"><button class="chip" onClick="{{ p.use }}">{{ p.t }}</button></sc-for></div></div>
 <sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}"><div class="col gap8"><span class="lbl">Recent</span><div class="row gap8 wrapf"><sc-for list="{{ recent }}" as="p" hint-placeholder-count="3"><button class="chip" onClick="{{ p.use }}">{{ p.t }}</button></sc-for></div></div></sc-if></sc-if>

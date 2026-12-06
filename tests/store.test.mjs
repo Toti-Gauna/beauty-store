@@ -176,3 +176,26 @@ test('Escape closes the menu, search and bag', async () => {
     assert.equal(await p.$(`[role=dialog][aria-label="${label}"]`), null, label + ' stays open after Escape');
   }
 });
+
+test('Escape closes Quick view', async () => {
+  const p = await site.page(390);
+  await open(p, site.base + 'shop.html');
+  await p.evaluate(() => document.querySelector('.qv-b').click());
+  await p.waitForSelector('[role=dialog][aria-label="Quick view"]', { visible: true });
+  await p.keyboard.press('Escape');
+  await wait(300);
+  assert.equal(await p.$('[role=dialog][aria-label="Quick view"]'), null);
+});
+
+test('home stays short on a phone: first price within 1.5 screens, at most 7 screens', async () => {
+  const p = await site.page(390);
+  await open(p, site.base + 'index.html');
+  const r = await p.evaluate(() => {
+    const price = [...document.querySelectorAll('b, span, s, strong')].find(
+      e => /^\$\d/.test(e.textContent.trim()) && e.getClientRects().length
+    );
+    return { price: price.getBoundingClientRect().top + scrollY, h: document.documentElement.scrollHeight };
+  });
+  assert.ok(r.price <= 1266, 'first price at ' + r.price);
+  assert.ok(r.h <= 5908, 'home is ' + r.h + ' px tall');
+});

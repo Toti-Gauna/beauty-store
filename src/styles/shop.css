@@ -330,7 +330,7 @@
     z-index: 2;
     margin: 6px -18px -22px !important;
     padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(180deg, rgba(243, 240, 236, 0), var(--bg) 22%);
+    background: linear-gradient(180deg, rgba(243, 240, 236, 0), var(--bg) 12px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;

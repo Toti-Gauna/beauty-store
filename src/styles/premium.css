@@ -49,12 +49,41 @@
   }
 }
 
-/* Rendering cost: sections below the first screen skip layout and paint until they come near */
+/* Rendering cost: sections below the first screen skip layout and paint until they come near.
+   The reserved heights match each section's real size, so the page length doesn't jump. */
 .fl .hm-concerns,
 .fl .hm-finder,
 .fl .hm-gifts,
 .fl .hm-story,
 .fl .gl-ft {
   content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+}
+.fl .hm-concerns {
+  contain-intrinsic-size: auto 470px;
+}
+.fl .hm-finder {
+  contain-intrinsic-size: auto 310px;
+}
+.fl .hm-gifts {
+  contain-intrinsic-size: auto 430px;
+}
+.fl .hm-story {
+  contain-intrinsic-size: auto 460px;
+}
+.fl .gl-ft {
+  contain-intrinsic-size: auto 1300px;
+}
+@media (max-width: 760px) {
+  .fl .hm-concerns {
+    contain-intrinsic-size: auto 310px;
+  }
+  .fl .hm-finder {
+    contain-intrinsic-size: auto 300px;
+  }
+  .fl .hm-story {
+    contain-intrinsic-size: auto 560px;
+  }
+  .fl .gl-ft {
+    contain-intrinsic-size: auto 1890px;
+  }
 }
