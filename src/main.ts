@@ -6,6 +6,7 @@ import './styles/refine.css';
 import './styles/atelier.css';
 import './styles/glow.css';
 import './styles/vanity.css';
+import './styles/premium.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/instrument-serif/latin-400.css';
@@ -17,7 +18,6 @@ import './dc/Header.js';
 import './dc/Footer.js';
 import './dc/Spin.js';
 import './dc/Silk.js';
-import './dc/Orb.js';
 import { startMotion } from './motion';
 
 const pages: Record<string, () => Promise<{ default: any }>> = {

@@ -152,14 +152,6 @@
     inset 0 0 40px rgba(255, 226, 184, 0.35),
     inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
-.gl-mirror-orb {
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  top: 2%;
-  aspect-ratio: 1;
-  opacity: 0.9;
-}
 .gl-mirror-shine {
   position: absolute;
   inset: -20% -40%;
@@ -246,27 +238,6 @@
   50% {
     filter: brightness(1.18);
   }
-}
-.gl-mirror .gl-pin {
-  z-index: 6;
-}
-.gl-mirror .gl-pin.p1 {
-  left: 8%;
-  top: 30%;
-}
-.gl-mirror .gl-pin.p2 {
-  left: 54%;
-  top: 22%;
-}
-.gl-mirror .gl-pin.p3 {
-  left: 10%;
-  top: 52%;
-}
-.gl-mirror .gl-chipcard {
-  left: -16%;
-  top: auto;
-  bottom: 6%;
-  z-index: 7;
 }
 .m-ready:not(.intro):not(.calm) .gl-mirror {
   opacity: 0;
@@ -427,9 +398,6 @@
     width: min(440px, 84vw);
     margin: 10px auto 0;
   }
-  .gl-mirror .gl-chipcard {
-    left: -6%;
-  }
 }
 @media (max-width: 860px) {
   .gl-mirror {
@@ -446,10 +414,6 @@
     width: 11px;
     height: 11px;
     margin: -5.5px 0 0 -5.5px;
-  }
-  .gl-mirror .gl-chipcard {
-    left: -4%;
-    bottom: 3%;
   }
   .gl-stage {
     aspect-ratio: 4/4.6;
@@ -492,18 +456,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-@media (max-width: 860px) {
-  .gl-mirror .gl-chipcard {
-    display: none;
-  }
-  .gl-mirror .gl-pin.p2 {
-    left: 40%;
-    top: 18%;
-  }
-  .gl-mirror .gl-pin b {
-    font-size: 12px;
-  }
 }
 
 /* ── Signature transition: pearl iris out of the click point, lid lift on arrival ── */
@@ -1390,17 +1342,8 @@ main:focus {
   background: #151217;
   color: #c9a7ff;
 }
-/* mobile: one fixed bar. The capsule scrolls away, the bottom bar stays */
+/* mobile tweaks */
 @media (max-width: 860px) {
-  .hfix {
-    position: absolute;
-  }
-  .hfix.up {
-    transform: none;
-  }
-  .gl-hr .srch {
-    display: none;
-  }
   .gl-concept {
     font-size: 12px;
     padding: 2px 7px;
@@ -1424,11 +1367,6 @@ main:focus {
     font: 600 11px/18px var(--disp);
     letter-spacing: 0;
     text-align: center;
-  }
-}
-@media (max-width: 860px) {
-  .gl-hr .bagb {
-    display: none;
   }
 }
 
@@ -1461,10 +1399,6 @@ main:focus {
 .gl-turn.pin {
   height: 250vh;
 }
-.gl-cycle {
-  min-width: 27ch;
-  color: #e6d8ff;
-}
 @media (max-width: 1200px) {
   .gl-best-g {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1489,11 +1423,6 @@ main:focus {
   }
   .gl-hero .gl-h1 {
     font-size: clamp(44px, 13vw, 64px);
-  }
-}
-@media (max-width: 860px) {
-  .gl-mirror .gl-pin b {
-    display: none;
   }
 }
 /* catalogue: four across, shorter cards, names and prices in the first screen */

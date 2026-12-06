@@ -15,7 +15,7 @@ renders made for this concept. Every page is `noindex`, and each product page po
 
 | Page | What it shows |
 | --- | --- |
-| `index.html` | Vanity-mirror hero, live shade finder, best sellers, shop by concern, a 360° Everlove spotlight turned by the scroll, gifts and drops, ratings, story |
+| `index.html` | A hero that says what the store is (makeup for mature skin) with the three hero products and what each one does, four illustrated cards (thinning lashes, uneven tone, sparse brows, fine lines), live shade finder, best sellers, a 360° Everlove spotlight turned by the scroll, gifts and drops, ratings, story |
 | `shop.html` | All ten products with sort, filters, compare (up to 3) and quick view |
 | `product-<id>.html` | One static page per product with its own title, description, preview image and structured data. 360° viewer, shades, swatches, how to use, try-on, a link to the real reviews |
 | `cart.html`, `checkout.html` | Bag with routine discount and the concept code `CONCEPT10`, three-step checkout that never asks for card data. An empty bag never reaches the checkout |
@@ -26,6 +26,7 @@ renders made for this concept. Every page is `noindex`, and each product page po
 
 ## Ops panel
 
+- **Look**: one sans for everything, white cards on a warm canvas, neutral buttons with ink for the main action, status colours checked for contrast (`src/styles/admin-premium.css`).
 - **Structure**: sidebar grouped by job (Overview, Commerce, Growth, Care, System) that collapses to an icon rail; ⌘K jumps to modules,
   runs actions and answers questions from the knowledge base with its source, or says no approved source covers it.
 - **Knowledge RAG**: retrieval runs in the browser (BM25 over 14 documents, `src/dc/ragcore.js`). Three live evaluations:
@@ -63,7 +64,8 @@ handle, creates a cart and returns Shopify's hosted checkout URL. It is off unle
 - `npm run check`: Prettier and the TypeScript check. CI runs check, build and tests before every deploy.
 - `scripts/prune-css.py` removes selectors whose classes no longer exist in the source (631 removed in the last pass, verified by
   pixel comparison of every page).
-- Measured on a throttled phone (4× CPU, 1.6 Mbps): home LCP about 2.2 s; the orb is a still frame on touch and low-power devices.
+- Measured on a throttled phone (4× CPU, 1.6 Mbps): home LCP about 1.9 s.
+- The header holds at every width: full navigation on desktop, menu plus search and bag on tablets, and the classic menu · wordmark · search · bag bar on phones. It stays visible and compacts on scroll.
 
 ```bash
 npm install

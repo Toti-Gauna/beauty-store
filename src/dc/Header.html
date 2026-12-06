@@ -3,7 +3,7 @@
 <div class="{{ fixCls }} gl-fix">
 <header class="hd gl-hd">
 <div class="gl-cap">
-<a href="index.html" class="gl-brand" aria-label="facelove home"><span>facelove<i></i></span></a><a class="gl-concept" href="#concept" title="Unofficial concept by Ignacio Gauna. Not Facelove. Nothing is charged.">concept</a>
+<div class="gl-id"><a href="index.html" class="gl-brand" aria-label="facelove home"><span>facelove<i></i></span></a><a class="gl-concept" href="#concept" title="Unofficial concept by Ignacio Gauna. Not Facelove. Nothing is charged.">concept</a></div>
 <nav class="nav gl-nav" aria-label="Main">
 <button class="{{ shopCls }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaP }}">Shop<span class="chev"></span></button>
 <button class="nav-sf" onClick="{{ openFinder }}">Shade finder</button>
@@ -14,7 +14,7 @@
 <button class="gl-ib srch" onClick="{{ openSearch }}" aria-label="Search the store"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg></button>
 <button class="gl-ib hide-m" onClick="{{ toggleComfort }}" aria-pressed="{{ comfortP }}" aria-label="Larger text and calmer motion" title="Larger text, calmer motion"><span class="gl-aa">{{ aa }}</span></button>
 <a class="gl-ib hide-m" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg><sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}"><span class="dot">{{ favCount }}</span></sc-if></a>
-<button class="{{ bagCls }}" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><span class="lx-bag-t">Bag</span><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span class="lx-bag-n">{{ countN }}</span></sc-if></button>
+<button class="{{ bagCls }}" onClick="{{ openBag }}" aria-label="{{ bagAria }}"><svg class="bag-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><span class="lx-bag-t">Bag</span><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}"><span class="lx-bag-n">{{ countN }}</span></sc-if></button>
 <button class="ib mburger gl-menu" aria-label="Open menu" onClick="{{ openMenu }}"><i></i></button>
 </div>
 </div>
@@ -22,7 +22,7 @@
 <div class="mega gl-mega" role="region" aria-label="Shop menu"><div class="gl-mega-in">
 <div class="lx-mcol"><span class="lbl">Shop by concern</span><sc-for list="{{ concerns }}" as="c" hint-placeholder-count="4"><a class="lx-mi" href="shop.html" onClick="{{ c.go }}"><span>{{ c.name }}</span><small>{{ c.sub }}</small></a></sc-for><button class="lx-tlink" onClick="{{ openFinder }}">Find your shade <span class="arr">→</span></button></div>
 <sc-for list="{{ megaCols }}" as="c" hint-placeholder-count="3"><div class="lx-mcol"><span class="lbl">{{ c.title }}</span><sc-for list="{{ c.items }}" as="m" hint-placeholder-count="4"><a class="lx-mi" href="{{ m.href }}" onClick="{{ m.go }}"><span>{{ m.name }}</span><small>{{ m.sub }}</small></a></sc-for><a class="lx-tlink" href="shop.html" onClick="{{ c.all }}">Shop all {{ c.title }} <span class="arr">→</span></a></div></sc-for>
-<a class="lx-mfeat" href="shop.html" onClick="{{ shopAll }}"><span class="lx-mfeat-v"><img src="assets/img/back-to-basics_0_front.webp" alt=""></span><span class="lbl">Cyber Monday</span><span class="lx-mfeat-t">Up to <em>60% off</em></span><span class="lx-mfeat-s">Bundles and best sellers, free shipping on every order.</span></a>
+<a class="lx-mfeat" href="shop.html" onClick="{{ shopAll }}"><span class="lx-mfeat-v"><img src="assets/img/back-to-basics_0_front.webp" alt=""></span><span class="lbl">Holiday sale</span><span class="lx-mfeat-t">Up to <em>60% off</em></span><span class="lx-mfeat-s">Bundles and best sellers, free shipping on every order.</span></a>
 </div></div>
 </sc-if>
 </header>
