@@ -1,1 +1,352 @@
 /* Shop page: catalogue grid, filters, quick view and compare. */
+
+/* Rows that scroll sideways: snap to each chip and fade on the side with more to show.
+   Shop.js keeps --fade-l and --fade-r in step with the scroll position. */
+@media (max-width: 860px) {
+  .fl .gl-hscroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l, 0px),
+      #000 calc(100% - var(--fade-r, 40px)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l, 0px),
+      #000 calc(100% - var(--fade-r, 40px)),
+      transparent 100%
+    );
+  }
+  .fl .gl-hscroll::-webkit-scrollbar {
+    display: none;
+  }
+  .fl .gl-hscroll > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* collection tabs: one pill per collection, running edge to edge */
+  .fl .gl-ph > .gl-seg.gl-hscroll {
+    gap: 8px;
+    margin: 22px calc(var(--gx) * -1) 0;
+    padding: 2px var(--gx);
+    max-width: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    scroll-padding-inline: var(--gx);
+  }
+  .fl .gl-ph > .gl-seg.gl-hscroll:not(.dark) .gl-seg-b {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .fl .gl-ph > .gl-seg.gl-hscroll:not(.dark) .gl-seg-b.on {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: none;
+  }
+  .fl .gl-ph > .gl-seg.gl-hscroll.dark .gl-seg-b {
+    background: var(--ink);
+  }
+  .fl .gl-ph > .gl-seg.gl-hscroll.dark .gl-seg-b.on {
+    background: var(--glow);
+  }
+  .fl .gl-ph > .gl-seg.gl-hscroll .gl-seg-b {
+    height: 44px;
+    padding: 0 18px;
+  }
+  .fl .gl-ph > .gl-seg.gl-hscroll .gl-seg-b:active,
+  .fl .gl-fbar .gl-fchip:active {
+    transform: scale(0.97);
+  }
+
+  /* filters: concern chips run edge to edge, search and sort share the row below */
+  .fl .gl-cat {
+    padding-top: 14px;
+  }
+  .fl .gl-fbar {
+    gap: 10px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .fl .gl-fbar-l.gl-hscroll {
+    gap: 8px;
+    width: auto;
+    margin: 0 calc(var(--gx) * -1);
+    padding: 2px var(--gx);
+    scroll-padding-inline: var(--gx);
+    align-items: center;
+  }
+  .fl .gl-fbar-l > .mono {
+    margin-right: 2px;
+  }
+  .fl .gl-fbar .gl-fchip {
+    height: 44px;
+    padding: 0 16px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .fl .gl-fbar .gl-fchip.on {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: none;
+  }
+  .fl .gl-fbar-sep {
+    margin: 0 2px;
+  }
+  .fl .gl-fbar-r {
+    gap: 8px;
+  }
+  .fl .gl-fsearch {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 48px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .fl .gl-fsearch:focus-within {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .fl .gl-fsearch input {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .fl .gl-fsearch input::placeholder {
+    color: var(--mute);
+  }
+  .fl .gl-fsort {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 48px;
+  }
+  .fl .gl-fsort select {
+    min-width: 0;
+    max-width: 100%;
+    height: 38px;
+    text-overflow: ellipsis;
+  }
+  .fl .gl-fnote {
+    margin: 14px 0 16px;
+  }
+}
+@media (max-width: 420px) {
+  /* the sort pill keeps its accessible name on the select; the visible word gives way to the search field */
+  .fl .gl-fsort {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .fl .gl-fsort > .mono {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .fl .gl-fsort select {
+    max-width: 46vw;
+  }
+  .fl .gl-fsearch {
+    padding: 0 14px;
+  }
+}
+
+/* Product cards: the tools column shows quick view too (the old store rule kept it at opacity 0) */
+.fl .gl-pc-tools .qv-b {
+  opacity: 1;
+  transform: none;
+}
+.fl .gl-pc-tools .qv-b:hover,
+.fl .gl-pc-tools .cmp:hover {
+  background: var(--glow);
+  color: var(--ink);
+}
+.fl .gl-pc-tools .qv-ic {
+  display: none;
+}
+.fl .gl-pc:focus-within .gl-pc-tools {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phones and tablets: quick view is a real, always visible control */
+@media (max-width: 860px) {
+  .fl .gl-pc-tools {
+    display: flex;
+    top: 52px;
+    left: auto;
+    right: 8px;
+    opacity: 1;
+    transform: none;
+    align-items: flex-end;
+  }
+  .fl .gl-pc-tools .qv-b {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--ink);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 8px 18px -12px rgba(21, 18, 23, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+      transform 0.2s var(--ease),
+      background 0.2s;
+  }
+  .fl .gl-pc-tools .qv-b:active {
+    transform: scale(0.92);
+    background: var(--glow2);
+  }
+  .fl .gl-pc-tools .qv-ic {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+  .fl .gl-pc-tools .qv-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .fl .gl-pc-tools .cmp {
+    order: 2;
+    height: 34px;
+  }
+  /* price and add button stay inside narrow cards */
+  .fl .gl-pc-f {
+    gap: 6px;
+  }
+  .fl .gl-pc-f > div {
+    min-width: 0;
+  }
+  .fl .gl-pc .gl-rc-pr {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .fl .gl-pc .gl-add {
+    flex: none;
+  }
+  .fl .gl-pc:active {
+    transform: scale(0.985);
+  }
+}
+@media (max-width: 400px) {
+  .fl .gl-pc .gl-rc-pr b {
+    font-size: 21px;
+  }
+  .fl .gl-pc .gl-rc-pr s {
+    font-size: 13px;
+  }
+  .fl .gl-pc-b .nm {
+    font-size: 17px;
+  }
+}
+
+/* Compare is a desktop tool */
+@media (max-width: 759.98px) {
+  .fl .gl-pc-tools .cmp,
+  .fl .gl-cmpbar {
+    display: none !important;
+  }
+}
+
+/* While the compare bar shows, the grid keeps room so the last names are never under it */
+.fl.cmp-on .gl-cat {
+  padding-bottom: 120px;
+}
+
+/* Quick view on phones: a bottom sheet with the close button always in reach */
+@media (max-width: 760px) {
+  .fl .gl-qv {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: 90svh;
+    border-radius: 28px 28px 0 0;
+    overflow: hidden;
+    animation: glQvUp 0.42s var(--ease);
+  }
+  .fl .gl-qv .qv {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .fl .gl-qv .sheet-h .gl-ib {
+    width: 44px;
+    height: 44px;
+  }
+  .fl .gl-qv-v {
+    position: relative;
+    min-height: 0;
+    height: clamp(160px, 26svh, 230px);
+    margin: 0 16px;
+  }
+  .fl .gl-qv-v img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: 84%;
+    width: auto;
+    max-width: 80%;
+    object-fit: contain;
+  }
+  .fl .gl-qv-b {
+    padding: 14px 18px 22px;
+  }
+  .fl .gl-qv .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fl .gl-qv .gl-ctas {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 6px -18px -22px !important;
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(243, 240, 236, 0), var(--bg) 22%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .fl .gl-qv .gl-ctas .gl-cta {
+    justify-content: center;
+    min-height: 52px;
+  }
+}
+@keyframes glQvUp {
+  from {
+    transform: translate(-50%, 40px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}

@@ -59,8 +59,13 @@ class Component extends DCLogic {
         skin: match ? match['foundation-stick'] : 1,
         skinI: 60
       },
-      split: 0.5
+      split: 0.5,
+      spun: false
     };
+    this.coarse = false;
+    try {
+      this.coarse = window.matchMedia('(pointer: coarse)').matches;
+    } catch (e) {}
     this.setCta = el => {
       this.cta = el;
     };
@@ -95,10 +100,6 @@ class Component extends DCLogic {
       if (d) d.setAttribute('content', p.copy);
     } catch (e) {}
   }
-  componentDidUpdate() {
-    const p = this.byId[this.state.pid];
-    if (p && document.title.indexOf(p.name) !== 0) this.syncMeta(p);
-  }
   componentDidMount() {
     if (this.byId[this.state.pid]) this.syncMeta(this.byId[this.state.pid]);
     this.onMatch = () => {
@@ -125,18 +126,40 @@ class Component extends DCLogic {
     };
     window.addEventListener('scroll', this.onScrollBar, { passive: true });
     this.onScrollBar();
-    this.onResize = () => this.drawTo();
+    // the shade row scrolls sideways on phones: fade only the side that has more to show
+    this.onEdgeScroll = e => {
+      const el = e && e.target;
+      if (el && el.classList && el.classList.contains('lx-shades')) this.edge(el);
+    };
+    document.addEventListener('scroll', this.onEdgeScroll, { capture: true, passive: true });
+    this.onResize = () => {
+      this.drawTo();
+      this.edges();
+    };
     window.addEventListener('resize', this.onResize);
     this.drawTo();
+    this.edges();
   }
   componentDidUpdate() {
+    const p = this.byId[this.state.pid];
+    if (p && document.title.indexOf(p.name) !== 0) this.syncMeta(p);
     this.drawTo();
+    this.edges();
+  }
+  edges() {
+    document.querySelectorAll('.gl-buy .lx-shades').forEach(el => this.edge(el));
+  }
+  edge(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    el.style.setProperty('--fade-l', el.scrollLeft > 2 ? '28px' : '0px');
+    el.style.setProperty('--fade-r', max > 2 && el.scrollLeft < max - 2 ? '36px' : '0px');
   }
   componentWillUnmount() {
     window.removeEventListener('fl:prefs', this.onPrefs);
     window.removeEventListener('fl:match', this.onMatch);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('scroll', this.onScrollBar);
+    document.removeEventListener('scroll', this.onEdgeScroll, { capture: true });
     clearTimeout(this.ft);
   }
   money(n) {
@@ -653,7 +676,12 @@ class Component extends DCLogic {
       is360: s.view === '360',
       isImg: s.view !== '360',
       stageImg: s.view === 'alt' ? alt : front,
-      viewLbl: s.view === '360' ? 'Drag to turn' : s.view === 'alt' ? 'Detail' : 'Front',
+      viewLbl:
+        s.view === '360' ? (this.coarse ? 'Swipe to turn' : 'Drag to turn') : s.view === 'alt' ? 'Detail' : 'Front',
+      stageCls: 'gl-stage' + (s.view === '360' ? ' is-spin' : '') + (s.spun ? ' spun' : ''),
+      stageDown: e => {
+        if (!s.spun && e.target && e.target.closest && e.target.closest('.spinbox')) this.setState({ spun: true });
+      },
       hasStageSw: hasSw,
       stageSw: hasSw ? 'assets/sw/' + p.id + '-' + si + '.webp' : '',
       swCap: hasSw ? ' · swatch illustrated' : '',
