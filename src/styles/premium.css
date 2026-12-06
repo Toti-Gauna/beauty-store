@@ -8,3 +8,43 @@
 .fl {
   --mono: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
 }
+
+/* Footer: the one place that explains the concept, with a reset for this device */
+.fl .gl-about {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px 40px;
+  padding-top: 28px;
+  padding-bottom: 32px;
+  border-top: 1px solid rgba(243, 240, 236, 0.12);
+}
+.fl .gl-about-h {
+  margin: 0;
+  font: 600 13px/1.4 var(--disp);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3f0ec;
+}
+.fl .gl-about-p {
+  margin: 0;
+  max-width: 76ch;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(243, 240, 236, 0.72);
+}
+.fl .gl-about-reset {
+  color: #f3f0ec;
+  border-color: rgba(243, 240, 236, 0.35);
+  min-height: 44px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .fl .gl-about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .fl .gl-about-reset {
+    justify-self: start;
+  }
+}

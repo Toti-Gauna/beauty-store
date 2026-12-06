@@ -144,27 +144,27 @@ class Component extends DCLogic {
       ['+20', 'points'],
       ['Tip', 'Curl, then coat'],
       ['+20', 'points'],
-      ['Free ship', 'upgrade · concept'],
+      ['Free ship', 'upgrade'],
       ['2×', 'points day'],
       ['+20', 'points'],
       ['Tip', 'Brows up first'],
-      ['Mini', 'mirror · concept'],
+      ['Mini', 'mirror'],
       ['+20', 'points'],
       ['Tip', 'Shade on the jaw'],
       ['+50', 'points'],
-      ['Swatch', 'card · concept'],
+      ['Swatch', 'card'],
       ['+20', 'points'],
       ['Tip', 'Primer, then wait'],
       ['2×', 'points day'],
       ['+20', 'points'],
-      ['Gift', 'wrap · concept'],
+      ['Gift', 'wrap'],
       ['+20', 'points'],
       ['Tip', 'Two thin coats'],
       ['+50', 'points'],
-      ['Pouch', 'concept'],
+      ['Pouch', 'gift'],
       ['+20', 'points'],
       ['Tip', 'Tap, don’t rub'],
-      ['Mystery', 'concept']
+      ['Mystery', 'gift']
     ];
     const doors = prizes.map((p, i) => {
       const n = i + 1,
@@ -256,15 +256,11 @@ class Component extends DCLogic {
         d: r[2],
         off,
         cls: got ? 'got' : '',
-        btn: got ? 'Redeemed · concept' : off ? r[0] - s.pts + ' pts to go' : 'Redeem',
+        btn: got ? 'Redeemed' : off ? r[0] - s.pts + ' pts to go' : 'Redeem',
         redeem: () => {
           if (got || off) return;
           this.save({ pts: s.pts - r[0], got: s.got.concat([r[3]]) });
-          this.toast(
-            'Reward redeemed',
-            r[1] + ' · concept, nothing ships',
-            r[3] === 'mini' ? this.IMG.sd : this.IMG.ev
-          );
+          this.toast('Reward redeemed', r[1] + ' · nothing ships', r[3] === 'mini' ? this.IMG.sd : this.IMG.ev);
         }
       };
     });
@@ -287,7 +283,7 @@ class Component extends DCLogic {
       toNext:
         cur === 2
           ? 'TOP TIER · PLUM'
-          : (nextAt - s.pts).toLocaleString('en-US') + ' PTS TO ' + T[cur + 1][0].toUpperCase() + ' · DEMO BALANCE',
+          : (nextAt - s.pts).toLocaleString('en-US') + ' PTS TO ' + T[cur + 1][0].toUpperCase() + '',
       checkTxt: s.checked ? 'Checked in today ✓' : 'Check in · +10 pts',
       checkIn: () => {
         if (s.checked) {
@@ -332,7 +328,7 @@ class Component extends DCLogic {
       })),
       shop,
       week,
-      streakTxt: streak + (streak === 1 ? ' DAY' : ' DAYS') + ' IN A ROW · DEMO WEEK',
+      streakTxt: streak + (streak === 1 ? ' DAY' : ' DAYS') + ' IN A ROW',
       tip: tp[0],
       tipHref: tp[1],
       tipLink: tp[2],
@@ -345,12 +341,12 @@ class Component extends DCLogic {
       copyTxt: s.copied ? 'Copied' : 'Copy link',
       copy: () => {
         try {
-          navigator.clipboard && navigator.clipboard.writeText('facelove-cosmetics.com/?ref=IGNACIO-LOVE (concept)');
+          navigator.clipboard && navigator.clipboard.writeText('facelove-cosmetics.com/?ref=IGNACIO-LOVE (preview)');
         } catch (e) {}
         this.setState({ copied: true });
         setTimeout(() => this.setState({ copied: false }), 1800);
       },
-      refTxt: 'Referral link preview only · no tracking in this concept',
+      refTxt: 'Referral link preview only · no tracking',
       toasts: s.toasts
     };
   }

@@ -6,7 +6,7 @@ import tpl from './Footer.html?raw';
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { mk: 'USD', email: '', done: false, err: false };
+    this.state = { mk: 'USD', email: '', done: false, err: false, wiped: false };
   }
   renderVals() {
     const s = this.state,
@@ -26,11 +26,22 @@ class Component extends DCLogic {
       ['NZD', 'New Zealand (NZD $)']
     ];
     return {
+      resetTxt: s.wiped ? 'Cleared · reloading' : 'Reset this device',
+      // clears everything this concept saved in the browser, then reloads
+      resetDevice: () => {
+        try {
+          Object.keys(localStorage)
+            .filter(k => k.indexOf('fl3_') === 0)
+            .forEach(k => localStorage.removeItem(k));
+        } catch (e) {}
+        this.setState({ wiped: true });
+        setTimeout(() => location.reload(), 400);
+      },
       rows: [
         ['01', 'Shipping', 'Free on every order'],
         ['02', 'Support', 'Help center and beauty advisor'],
-        ['03', 'Payment', 'Not active in this concept'],
-        ['04', 'Club', 'Lovepoints and games · concept']
+        ['03', 'Payment', 'Not active · nothing is charged'],
+        ['04', 'Club', 'Lovepoints and games']
       ].map(r => ({ n: r[0], k: r[1], v: r[2] })),
       markets: M.map(m => ({ v: m[0], t: m[1] })),
       mk: s.mk,

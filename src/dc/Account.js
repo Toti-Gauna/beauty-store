@@ -134,7 +134,7 @@ class Component extends DCLogic {
       toNext:
         tier === 'Plum'
           ? 'Top tier'
-          : (tier === 'Pearl' ? 1000 : 2500) - s.pts + ' pts to ' + (tier === 'Pearl' ? 'Lilac' : 'Plum') + ' · demo',
+          : (tier === 'Pearl' ? 1000 : 2500) - s.pts + ' pts to ' + (tier === 'Pearl' ? 'Lilac' : 'Plum') + '',
       hasOrder,
       noOrder: !hasOrder,
       hello: hasOrder ? 'Welcome' : 'Your',
@@ -142,7 +142,7 @@ class Component extends DCLogic {
       openFinder: () => window.dispatchEvent(new CustomEvent('fl:finder')),
       stats: [
         hasOrder ? ['Orders', '1', 'Placed on this device', 'orders'] : ['Orders', '0', 'No orders yet', 'orders'],
-        ['Lovepoints', s.pts.toLocaleString('en-US'), tier + ' member · concept', null],
+        ['Lovepoints', s.pts.toLocaleString('en-US'), tier + ' member', null],
         ['Favorites', String(s.favs.length), 'Saved on this device', 'favs'],
         hasOrder
           ? ['Next rebuy', (s.every[lines[0].id] || 90) + ' days', this.P[lines[0].id][0], 'rebuy']
@@ -169,7 +169,7 @@ class Component extends DCLogic {
       tFavs: s.tab === 'favs',
       tGift: s.tab === 'gift',
       tSettings: s.tab === 'settings',
-      orderNo: s.last ? s.last.no + ' · concept' : '',
+      orderNo: s.last ? s.last.no : '',
       stName: names[Math.min(4, s.step)],
       stTag: 'tag ' + (s.step >= 4 ? 'ok' : 'new'),
       dotX: Math.round(bx(k, 140, 300, 520, 700)),
@@ -179,8 +179,8 @@ class Component extends DCLogic {
         sub:
           i === 0
             ? s.last
-              ? 'Concept order, nothing charged'
-              : 'Demo order'
+              ? 'Nothing was charged'
+              : ''
             : i === 2
               ? 'Carrier scan received'
               : i === 4

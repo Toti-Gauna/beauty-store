@@ -24,7 +24,7 @@
 <div class="col gap12" style="padding:18px">
 <div class="tl"><sc-for list="{{ tl }}" as="t" hint-placeholder-count="5"><div class="{{ t.cls }}"><i>{{ t.mark }}</i><span>{{ t.name }}<small>{{ t.sub }}</small></span><span class="t">{{ t.when }}</span></div></sc-for></div>
 <div class="row gap8 wrapf"><button class="btn sm" onClick="{{ advance }}" disabled="{{ atEnd }}">Simulate next scan</button><button class="btn line sm" onClick="{{ resetTrk }}">Reset</button></div>
-<p class="mute" style="font-size:12.5px;margin:0">Scans come from the carrier tracking job in the ops panel. Demo data.</p>
+<p class="mute" style="font-size:12.5px;margin:0">Simulated tracking: scans come from the carrier job in the ops panel.</p>
 </div>
 </div>
 <div class="cell-h" style="border-top:1px solid var(--line)"><span class="lbl">In this order</span><span class="lbl">{{ orderTotal }}</span></div>
@@ -37,7 +37,7 @@
 <div class="cell"><div class="cell-h"><span class="lbl">Rebuy · reminders</span><span class="lbl">From your last order</span></div>
 <sc-if value="{{ noRebuy }}" hint-placeholder-val="{{ false }}"><p style="padding:18px;margin:0">Rebuy reminders start after your first order.</p></sc-if>
 <sc-for list="{{ rebuy }}" as="r" hint-placeholder-count="3"><div class="rb"><img src="{{ r.img }}" alt=""><div class="col gap4" style="min-width:0"><b style="font-weight:600">{{ r.name }}</b><span class="mute" style="font-size:12.5px">{{ r.shade }} · bought {{ r.ago }}</span><div class="seg" style="margin-top:6px;max-width:320px"><sc-for list="{{ r.seg }}" as="g" hint-placeholder-count="6"><i class="{{ g }}"></i></sc-for></div><div class="row gap8 wrapf" style="margin-top:8px"><span class="lbl">Remind me every</span><sc-for list="{{ r.every }}" as="e" hint-placeholder-count="3"><button class="{{ e.cls }}" onClick="{{ e.pick }}">{{ e.d }} days</button></sc-for></div></div><div class="col gap8" style="align-items:flex-end"><span class="{{ r.tagCls }}">{{ r.due }}</span><button class="btn sm" onClick="{{ r.again }}">Reorder · {{ r.price }}</button></div></div></sc-for>
-<p class="mute" style="font-size:12.5px;padding:0 18px 16px;margin:0">The reminder rhythm is yours to choose. Nothing is sent in this concept.</p></div>
+<p class="mute" style="font-size:12.5px;padding:0 18px 16px;margin:0">The reminder rhythm is yours to choose. Reminders are not sent.</p></div>
 </sc-if>
 
 <sc-if value="{{ tFavs }}" hint-placeholder-val="{{ false }}">
@@ -55,7 +55,7 @@
 <div class="row gap8"><div class="fld grow"><label for="gto">For</label><input id="gto" class="inp" value="{{ to }}" onChange="{{ setTo }}" placeholder="Her name"></div></div>
 <div class="fld"><label for="gnote">Note</label><textarea id="gnote" class="inp" maxlength="160" onChange="{{ setNote }}" placeholder="Love your face, at every age."></textarea></div>
 <div class="row gap8 wrapf"><button class="btn" onClick="{{ wrapIt }}">{{ wrapLbl }} · {{ giftTotal }}</button><button class="btn line" onClick="{{ peek }}">{{ peekLbl }}</button></div>
-<sc-if value="{{ shared }}" hint-placeholder-val="{{ false }}"><div class="cell flat" style="padding:14px;box-shadow:inset 4px 0 0 var(--ok)"><b>Surprise link ready for {{ toName }}</b><div class="num mute" style="font-size:12px;margin-top:4px">facelove.gift/concept-preview · no real link</div></div></sc-if>
+<sc-if value="{{ shared }}" hint-placeholder-val="{{ false }}"><div class="cell flat" style="padding:14px;box-shadow:inset 4px 0 0 var(--ok)"><b>Surprise link ready for {{ toName }}</b><div class="num mute" style="font-size:12px;margin-top:4px">Preview only · no real link</div></div></sc-if>
 </div>
 </div>
 </sc-if>

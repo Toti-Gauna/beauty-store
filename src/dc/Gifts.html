@@ -3,21 +3,21 @@
 <main id="main" tabindex="-1">
 
 <section class="wrap gl-ph">
-<div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Gifts and limited</b></nav><span class="mono">Free gift box in the bag · concept</span></div>
+<div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><b>Gifts and limited</b></nav><span class="mono">Free gift box in the bag</span></div>
 <div class="gl-chap"><span>(01) Gifts and limited</span><span>Holiday 2026</span></div>
 <div class="gl-ph-g"><h1 class="gl-h2 xl">Give the <em>glow</em><i class="gl-dot"></i></h1><p class="gl-lead">Limited drops, a gift finder, ready-to-give sets and a gift card. Every gift ships free with a box and a note.</p></div>
 </section>
 
 <section class="gl-dark gl-limited" id="limited" aria-label="Limited drops">
 <div class="wrap gl-sec">
-<div class="gl-chap"><span>(02) Limited drops</span><span>Concept drops · demo stock</span></div>
+<div class="gl-chap"><span>(02) Limited drops</span><span>Small batches</span></div>
 <div class="gl-lim-h"><h2 class="gl-h2">Small batches. <em>Once.</em></h2>
-<div class="gl-cd" role="timer" aria-label="Time until the concept drop"><span class="mono">Drops Dec 15 · 10:00 ET · concept date</span><div class="gl-cd-g"><sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div><b>{{ c.v }}</b><small>{{ c.k }}</small></div></sc-for></div></div></div>
+<div class="gl-cd" role="timer" aria-label="Time until the concept drop"><span class="mono">Drops Dec 15 · 10:00 ET</span><div class="gl-cd-g"><sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div><b>{{ c.v }}</b><small>{{ c.k }}</small></div></sc-for></div></div></div>
 <div class="gl-drops"><sc-for list="{{ drops }}" as="d" hint-placeholder-count="3"><article class="{{ d.cls }}">
 <div class="gl-rc-h"><span><b>{{ d.name }}</b><span>{{ d.inc }}</span></span><span class="mono">{{ d.k }}</span></div>
 <div class="gl-rc-v"><img src="{{ d.img }}" alt=""></div>
 <p class="gl-drop-t">{{ d.txt }}</p>
-<div class="gl-drop-stock"><div class="row between"><span class="mono">Demo stock · {{ d.units }}</span><span class="mono">Not yet released</span></div><i><b style="width: {{ d.pct }}%"></b></i></div>
+<div class="gl-drop-stock"><div class="row between"><span class="mono">{{ d.units }} units</span><span class="mono">Not yet released</span></div><i><b style="width: {{ d.pct }}%"></b></i></div>
 <div class="gl-rc-f"><div class="gl-rc-pr"><b>{{ d.price }}</b><s>{{ d.value }}</s></div><button class="{{ d.joinCls }}" onClick="{{ d.join }}">{{ d.joinTxt }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div>
 </article></sc-for></div>
 <p class="mono gl-fine">Concept drops built from real products. Not on the original store, prices are a proposal and nothing is reserved or charged. "Notify me" is saved on this device only.</p>
@@ -45,7 +45,7 @@
 <section class="wrap gl-sec" id="giftcard" aria-label="Gift card">
 <div class="gl-chap"><span>(05) Gift card</span><span>Concept · nothing is sent</span></div>
 <div class="gl-gc">
-<div class="gl-gc-card"><span class="gl-brand"><span>facelove<i></i></span></span><span class="mono">Gift card · concept</span><b>{{ cardAmt }}</b><span class="gl-gc-to">For {{ cardName }}</span><em>“{{ cardNote }}”</em></div>
+<div class="gl-gc-card"><span class="gl-brand"><span>facelove<i></i></span></span><span class="mono">Gift card</span><b>{{ cardAmt }}</b><span class="gl-gc-to">For {{ cardName }}</span><em>“{{ cardNote }}”</em></div>
 <div class="gl-gc-f"><h2 class="gl-h2">When you can't <em>choose.</em></h2>
 <div class="gl-q light"><span class="mono">Amount</span><div class="gl-opts"><sc-for list="{{ amts }}" as="a" hint-placeholder-count="3"><button class="{{ a.cls }}" onClick="{{ a.pick }}">{{ a.v }}</button></sc-for></div></div>
 <label class="gl-q light"><span class="mono">Recipient name</span><input class="gl-in" value="{{ cardTo }}" onChange="{{ setTo }}" placeholder="Her name"></label>

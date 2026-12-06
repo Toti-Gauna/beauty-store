@@ -60,7 +60,7 @@ class Component extends DCLogic {
       },
       {
         k: ['allergy', 'allergic', 'ingredient', 'ingredients', 'sensitive', 'pregnant', 'irritation', 'alergia'],
-        t: 'I do not have ingredient lists in this concept, so I will not guess. Please check the full list on the product page of the original store, and talk to your doctor if you have a known allergy.',
+        t: 'I do not have ingredient lists here, so I will not guess. Please check the full list on the product page of the original store, and talk to your doctor if you have a known allergy.',
         p: []
       }
     ];
@@ -79,12 +79,12 @@ class Component extends DCLogic {
       [
         'Orders',
         'Can I change my address after ordering?',
-        'In this concept, support can pause an order that has not been packed yet. On the real store, write to support as soon as possible.'
+        'Here, support can pause an order that has not been packed yet. On the real store, write to support as soon as possible.'
       ],
       [
         'Returns',
         'What is the return policy?',
-        'Returns and refunds follow the Return and Refund Policy published on facelove-cosmetics.com. This concept does not restate its terms.'
+        'Returns and refunds follow the Return and Refund Policy published on facelove-cosmetics.com. I do not restate its terms here.'
       ],
       [
         'Payment',
@@ -99,12 +99,12 @@ class Component extends DCLogic {
       [
         'Products',
         'Where can I find the ingredients?',
-        'On the product pages of the original store. This concept does not copy ingredient lists.'
+        'On the product pages of the original store. Ingredient lists are not copied here.'
       ],
       [
         'Club',
         'What are Lovepoints?',
-        'A concept loyalty program: points for orders, reviews and short games, with three tiers. Values are demo values.'
+        'A loyalty program with points, three tiers and short games. Here only daily check-ins and advent doors add points.'
       ]
     ];
     let prefs = {};
