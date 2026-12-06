@@ -1,26 +1,32 @@
-<div class="fl gl {{ rootCls }}">
+<div class="fl gl hm {{ rootCls }}">
 <dc-import name="Header" active="home" hint-size="100%,96px"></dc-import>
 <main id="main" tabindex="-1">
 
 
-<section class="gl-hero hero pm-hero" aria-label="Facelove concept store">
-<div class="gl-meta wrap"><span class="mono">(01) Makeup for mature skin</span><span class="mono hide-s">Holiday sale · up to 60% off</span><span class="mono"><i class="gl-pip"></i>Unofficial concept · not Facelove</span></div>
-<div class="pm-hero-in wrap">
-<div class="pm-hero-t">
+<section class="gl-hero hero pm-hero hm-hero" aria-label="Facelove concept store">
+<div class="gl-meta hm-meta wrap"><span class="mono">Holiday sale · up to 60% off</span><span class="mono hide-s">Free shipping on every order</span><span class="mono"><i class="gl-pip"></i>Unofficial concept · not Facelove</span></div>
+<div class="hm-hero-in wrap">
+<div class="hm-hero-t">
 <p class="pm-kicker">Love your face, love yourself</p>
-<h1 class="gl-h1"><span class="ln">Makeup made</span><span class="ln">for <em>mature</em></span><span class="ln">skin<i class="gl-dot"></i></span></h1>
-<p class="gl-lead">Mascara that lifts thinning lashes, a foundation stick that adapts to your tone, and brows and primer for skin that has changed. Ten products, from $19.</p>
-<div class="gl-ctas"><a class="gl-cta btn" href="shop.html" onClick="{{ shopAll }}">Shop the collection<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a><button class="gl-cta ghost" onClick="{{ openFinder }}">Find your shade<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div>
-<ul class="pm-proof"><li><b>4.9★</b><span>Changing Foundation Stick</span></li><li><b>4.8★</b><span>Everlove Mascara</span></li><li><b>Free</b><span>shipping, every order</span></li></ul>
+<h1 class="gl-h1"><span class="ln">Makeup made</span><span class="ln">for <em>mature</em> skin<i class="gl-dot"></i></span></h1>
+<p class="gl-lead">Mascara, foundation, brows and primer for skin that has changed. Ten products from $19, free shipping on every order.</p>
+<div class="gl-ctas"><a class="gl-cta btn" href="shop.html" onClick="{{ shopAll }}">Shop all products<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a><button class="gl-cta ghost" onClick="{{ openFinder }}">Find your shade<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></div>
+<ul class="hm-picks" aria-label="Most loved">
+<sc-for list="{{ heroPicks }}" as="h" hint-placeholder-count="3"><li class="{{ h.cls }}">
+<a class="hm-pk-v" href="{{ h.href }}" onClick="{{ h.view }}" tabindex="-1" aria-hidden="true"><img src="{{ h.img }}" alt="" fetchpriority="high"></a>
+<div class="hm-pk-t"><span class="hm-pk-k">{{ h.k }}</span><a href="{{ h.href }}" onClick="{{ h.view }}"><b>{{ h.name }}</b></a><span class="hm-pk-pr"><b>{{ h.price }}</b><s>{{ h.was }}</s></span></div>
+<button class="hm-add" onClick="{{ h.add }}" aria-label="Add {{ h.name }} to bag"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
+</li></sc-for>
+</ul>
 </div>
-<div class="gl-mirror pm-mirror" aria-hidden="true">
+<div class="gl-mirror pm-mirror hm-mirror" aria-hidden="true">
 <div class="gl-mirror-frame">
 <sc-for list="{{ gBulbs }}" as="b" hint-placeholder-count="19"><i class="gl-bulb" style="{{ b.st }}"></i></sc-for>
 <div class="gl-mirror-glass">
 <span class="gl-mirror-shine"></span>
 <div class="gl-mirror-shelf"></div>
 <img class="gl-mp p2" src="assets/img/everlove_0_front.webp" alt="">
-<img class="gl-mp p1" src="assets/img/foundation-stick_1_front.webp" alt="" fetchpriority="high">
+<img class="gl-mp p1" src="assets/img/foundation-stick_1_front.webp" alt="">
 <img class="gl-mp p3" src="assets/img/browgenius_2_front.webp" alt="">
 <span class="pm-pin q1"><i></i>Adapts to your skin tone</span>
 <span class="pm-pin q2"><i></i>Lifts thinning lashes</span>
@@ -31,125 +37,82 @@
 </div>
 </section>
 
-<section class="wrap gl-sec pm-fix" id="fixes" aria-label="What each product is for">
-<div class="gl-chap"><span>(02) Made for what changes</span><span>Four concerns, four products</span></div>
-<div class="pm-fix-h"><h2 class="gl-h2">Skin changes. <em>Your makeup</em> should too.</h2><p class="gl-lead">Each product answers one thing that changes with age. This is what it does, in the brand's own words.</p></div>
-<div class="pm-fix-g">
-<a class="pm-card v-ink" href="product-everlove.html">
-<div class="pm-card-h"><span>01</span><h3>Thinning lashes</h3></div>
-<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-lash"><defs><clipPath id="pmWipe"><rect class="pm-wipe" x="0" y="0" width="320" height="180"></rect></clipPath></defs>
-<path class="pm-eye" d="M40 108 Q160 28 280 108 Q160 150 40 108Z"></path><circle class="pm-iris" cx="160" cy="102" r="26"></circle><circle class="pm-pupil" cx="160" cy="102" r="11"></circle>
-<g class="pm-l0"><path d="M70 92 l-6 -10"></path><path d="M95 78 l-4 -11"></path><path d="M122 68 l-2 -11"></path><path d="M150 63 l0 -11"></path><path d="M178 63 l1 -11"></path><path d="M206 68 l3 -11"></path><path d="M232 78 l5 -10"></path><path d="M254 92 l7 -9"></path></g>
-<g class="pm-l1" clip-path="url(#pmWipe)"><path d="M70 92 q-14 -14 -16 -30"></path><path d="M95 78 q-10 -16 -9 -34"></path><path d="M122 68 q-6 -18 -3 -37"></path><path d="M150 63 q-2 -19 2 -38"></path><path d="M178 63 q3 -19 9 -37"></path><path d="M206 68 q8 -17 15 -34"></path><path d="M232 78 q12 -14 20 -30"></path><path d="M254 92 q14 -10 24 -24"></path></g>
-<line class="pm-wipe-l" x1="0" y1="20" x2="0" y2="160"></line>
-<text x="40" y="168">Before</text><text x="280" y="168" text-anchor="end">After</text></svg></div>
-<div class="pm-card-f"><img src="assets/img/everlove_0_front.webp" alt=""><div><b>Everlove Mascara</b><small>Lifts and defines thinning lashes. Never stiff or flaky.</small></div><span class="pm-pr">$29</span></div>
-</a>
-<a class="pm-card v-glow" href="product-foundation-stick.html">
-<div class="pm-card-h"><span>02</span><h3>Uneven tone</h3></div>
-<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-tone">
-<g><circle cx="44" cy="80" r="26" fill="#f1d6c4"></circle><circle cx="102" cy="80" r="26" fill="#e2b99c"></circle><circle cx="160" cy="80" r="26" fill="#c99470"></circle><circle cx="218" cy="80" r="26" fill="#9a6646"></circle><circle cx="276" cy="80" r="26" fill="#6e4630"></circle></g>
-<g class="pm-sw"><rect x="28" y="72" width="32" height="16" rx="8" style="--to:#f1d6c4"></rect><rect x="86" y="72" width="32" height="16" rx="8" style="--to:#e2b99c"></rect><rect x="144" y="72" width="32" height="16" rx="8" style="--to:#c99470"></rect><rect x="202" y="72" width="32" height="16" rx="8" style="--to:#9a6646"></rect><rect x="260" y="72" width="32" height="16" rx="8" style="--to:#6e4630"></rect></g>
-<text x="160" y="150" text-anchor="middle">One stick. It shifts to match each tone.</text></svg></div>
-<div class="pm-card-f"><img src="assets/img/foundation-stick_1_front.webp" alt=""><div><b>Changing Foundation Stick</b><small>A flawless shade match in seconds. Instantly adapts to your skin tone.</small></div><span class="pm-pr">$39</span></div>
-</a>
-<a class="pm-card v-paper" href="product-browgenius.html">
-<div class="pm-card-h"><span>03</span><h3>Sparse brows</h3></div>
-<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-brow">
-<path class="pm-brow-o" d="M34 122 Q110 40 200 50 Q262 58 292 96 Q244 78 198 78 Q118 78 34 122Z"></path>
-<g class="pm-base"><path d="M90 98 l16 -18"></path><path d="M150 76 l20 -12"></path><path d="M214 66 l20 -2"></path></g>
-<g class="pm-hairs"><path d="M50 112 l16 -18"></path><path d="M66 104 l17 -19"></path><path d="M84 96 l18 -19"></path><path d="M103 88 l19 -18"></path><path d="M122 81 l20 -16"></path><path d="M142 75 l21 -14"></path><path d="M163 70 l21 -11"></path><path d="M184 67 l21 -8"></path><path d="M205 66 l21 -5"></path><path d="M226 68 l20 -1"></path><path d="M246 73 l19 3"></path><path d="M264 81 l17 6"></path></g>
-<text x="160" y="160" text-anchor="middle">Hair-like strokes where the brow has thinned.</text></svg></div>
-<div class="pm-card-f"><img src="assets/img/browgenius_2_front.webp" alt=""><div><b>BrowGenius</b><small>A precise brow pencil to fill sparse areas with natural, hair-like strokes.</small></div><span class="pm-pr">$22</span></div>
-</a>
-<a class="pm-card v-slate" href="product-dream-primer.html">
-<div class="pm-card-h"><span>04</span><h3>Fine lines</h3></div>
-<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-lines"><defs><linearGradient id="pmGloss" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".5" stop-color="#fff" stop-opacity=".55"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient></defs>
-<rect x="24" y="30" width="272" height="100" rx="20" class="pm-skin"></rect>
-<g class="pm-fl"><path d="M50 62 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0"></path><path d="M50 82 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0"></path><path d="M50 102 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0"></path></g>
-<rect class="pm-gloss" x="-80" y="30" width="80" height="100" fill="url(#pmGloss)"></rect>
-<text x="160" y="158" text-anchor="middle">A smoother base, so makeup sits on top.</text></svg></div>
-<div class="pm-card-f"><img src="assets/img/dream-primer_0_front.webp" alt=""><div><b>Dream Skin Primer</b><small>Preps skin so makeup goes on smoother and lasts longer.</small></div><span class="pm-pr">$30</span></div>
-</a>
-</div>
-</section>
-
-<section class="gl-dark gl-match" id="match" aria-label="Find your shade">
-<div class="wrap gl-sec">
-<div class="gl-chap"><span>(03) Shade finder</span><span>Live in your browser</span></div>
-<div class="gl-match-g">
-<div class="gl-match-l">
-<h2 class="gl-h2">Tell us your skin. <em>Watch it match.</em></h2>
-<p class="gl-lead">Four answers pick a starting shade of the Foundation Stick, BrowGenius and Everlove. Nothing leaves your browser.</p>
-<sc-for list="{{ gQs }}" as="g" hint-placeholder-count="4"><div class="gl-q"><span class="mono">{{ g.label }}</span><div class="gl-opts" role="radiogroup" aria-label="{{ g.label }}"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="5"><button class="{{ o.cls }}" role="radio" aria-checked="{{ o.sel }}" onClick="{{ o.pick }}"><i style="background: {{ o.hex }}"></i>{{ o.name }}</button></sc-for></div></div></sc-for>
-</div>
-<div class="gl-match-r">
-<div class="gl-arm" style="--skin: {{ gArm }}"><sc-for list="{{ gRes }}" as="r" hint-placeholder-count="3"><img src="{{ r.sw }}" alt=""></sc-for><span class="mono">Illustration on your tone</span></div>
-<div class="gl-res"><sc-for list="{{ gRes }}" as="r" hint-placeholder-count="3"><a class="gl-res-i" href="{{ r.href }}" onClick="{{ r.view }}"><img src="{{ r.img }}" alt=""><span><span class="mono">{{ r.k }}</span><b>{{ r.name }}</b><span class="gl-res-s"><i style="background: {{ r.hex }}"></i>{{ r.shade }}</span></span><span class="gl-res-p">{{ r.price }}</span></a></sc-for></div>
-<div class="gl-ctas"><button class="gl-cta glow" onClick="{{ gAddAll }}">Add all three · {{ gResTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><button class="gl-cta ghost" onClick="{{ gSave }}">{{ gSaveTxt }}</button></div>
-<p class="mono gl-fine">A starting point from your answers, not a guarantee · colours vary by screen</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="wrap gl-sec gl-best" id="best" aria-label="Best sellers"><span id="routine"></span>
-<div class="gl-best-h">
-<div class="gl-chap"><span>(04) Best sellers</span><span>Ten products</span></div>
-<h2 class="gl-h2">Ten products. <em>One</em> routine.</h2>
-<p class="gl-lead">Every card is a product from the original store at its real price. Any three different products take 10% off in the bag.</p>
-<a class="gl-cta ghost" href="shop.html" onClick="{{ shopAll }}">Shop all<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+<section class="wrap hm-sec gl-best" id="best" aria-label="Best sellers"><span id="routine"></span>
+<div class="hm-head">
+<div><h2 class="gl-h2 hm-h2">Best <em>sellers</em></h2><p class="hm-sub">Real prices from the original store. Any three different products take 10% off in the bag.</p></div>
+<a class="hm-more" href="shop.html" onClick="{{ shopAll }}">Shop all<span aria-hidden="true">→</span></a>
 </div>
 <div class="gl-best-g"><sc-for list="{{ gRail }}" as="c" hint-placeholder-count="10"><article class="{{ c.cls }}">
-<div class="gl-rc-h"><a href="{{ c.href }}" onClick="{{ c.view }}"><b>{{ c.name }}</b><span>{{ c.sub }}</span></a><span class="mono">{{ c.n }}</span></div>
-<a class="gl-rc-v" href="{{ c.href }}" onClick="{{ c.view }}" aria-label="{{ c.name }}"><img src="{{ c.img }}" alt="{{ c.name }}"></a>
+<div class="gl-rc-h"><a href="{{ c.href }}" onClick="{{ c.view }}"><b>{{ c.name }}</b><span>{{ c.sub }}</span></a></div>
+<a class="gl-rc-v" href="{{ c.href }}" onClick="{{ c.view }}" aria-label="{{ c.name }}"><img src="{{ c.img }}" alt="{{ c.name }}" loading="lazy"></a>
 <div class="gl-rc-f">
-<div><div class="gl-rc-pr"><b>{{ c.price }}</b><s>{{ c.was }}</s><sc-if value="{{ c.hasSave }}" hint-placeholder-val="{{ true }}"><span class="gl-tag">{{ c.save }}</span></sc-if></div><span class="gl-rc-s"><span class="swr"><sc-for list="{{ c.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for></span>{{ c.shadesTxt }} · {{ c.rev }}</span></div>
+<div><div class="gl-rc-pr"><b>{{ c.price }}</b><s>{{ c.was }}</s><sc-if value="{{ c.hasSave }}" hint-placeholder-val="{{ true }}"><span class="gl-tag">{{ c.save }}</span></sc-if></div><span class="gl-rc-s"><span class="swr"><sc-for list="{{ c.sws }}" as="w" hint-placeholder-count="3"><i class="sw" style="background: {{ w }}"></i></sc-for></span>{{ c.meta }}</span></div>
 <button class="gl-add" onClick="{{ c.add }}" aria-label="Add {{ c.name }} to bag"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
 </div>
 </article></sc-for></div>
 </section>
 
-<section class="gl-turn st-0" id="turn" aria-label="Everlove Mascara, turned by your scroll">
-<div class="gl-turn-in">
-<span class="gl-turn-word" aria-hidden="true">Everlove</span>
-<div class="gl-turn-top"><span class="gl-turn-k"><i class="gl-turn-dot"></i>Spotlight · turn it with your scroll</span><span class="gl-turn-n"><b class="gl-turn-i">01</b> / 03</span></div>
-<div class="gl-turn-stage"><div class="gl-turn-halo" aria-hidden="true"></div><div class="gl-turn-spr" data-bg="assets/spin/everlove.webp" role="img" aria-label="Everlove Mascara, rotating as you scroll"></div><span class="gl-turn-deg" aria-hidden="true">000°</span></div>
-<div class="gl-turn-copy">
-<article class="gl-turn-c on"><span class="gl-turn-ck">01 · The formula</span><h3>For lashes that have <em>changed</em> with age.</h3><p>Lifts and defines thinning lashes. Never stiff or flaky.</p></article>
-<article class="gl-turn-c"><span class="gl-turn-ck">02 · The ritual</span><h3>Wiggle from the base. <em>Build</em> while wet.</h3><p>Use the tip of the brush for lower and corner lashes.</p></article>
-<article class="gl-turn-c"><span class="gl-turn-ck">03 · Shades</span><h3>Intense Black, Balm Brown, <em>Royal Blue.</em></h3><div class="gl-turn-sw"><sc-for list="{{ turnSw }}" as="w" hint-placeholder-count="3"><figure><img src="{{ w.img }}" alt="" loading="lazy"><figcaption><i style="{{ w.dot }}"></i>{{ w.name }}</figcaption></figure></sc-for></div></article>
+<section class="wrap hm-sec hm-concerns" id="fixes" aria-label="Shop by concern">
+<div class="hm-head">
+<div><h2 class="gl-h2 hm-h2">Shop by <em>concern</em></h2><p class="hm-sub">Each product answers one thing that changes with age.</p></div>
 </div>
-<div class="gl-turn-buy"><div class="gl-turn-pr"><b>$29</b><s>$60</s><small>Rated 4.8 on facelove-cosmetics.com</small></div><button class="gl-cta glow" onClick="{{ turnAdd }}">Add to bag<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button><a class="gl-turn-more" href="product-everlove.html" onClick="{{ turnPdp }}">See every detail →</a></div>
-<div class="gl-turn-bar" aria-hidden="true"><i></i></div>
+<div class="hm-cc-g">
+<a class="pm-card hm-cc v-ink" href="shop.html" onClick="{{ cc.lash.go }}">
+<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-lash" aria-hidden="true"><defs><clipPath id="pmWipe"><rect class="pm-wipe" x="0" y="0" width="320" height="180"></rect></clipPath></defs>
+<path class="pm-eye" d="M40 108 Q160 28 280 108 Q160 150 40 108Z"></path><circle class="pm-iris" cx="160" cy="102" r="26"></circle><circle class="pm-pupil" cx="160" cy="102" r="11"></circle>
+<g class="pm-l0"><path d="M70 92 l-6 -10"></path><path d="M95 78 l-4 -11"></path><path d="M122 68 l-2 -11"></path><path d="M150 63 l0 -11"></path><path d="M178 63 l1 -11"></path><path d="M206 68 l3 -11"></path><path d="M232 78 l5 -10"></path><path d="M254 92 l7 -9"></path></g>
+<g class="pm-l1" clip-path="url(#pmWipe)"><path d="M70 92 q-14 -14 -16 -30"></path><path d="M95 78 q-10 -16 -9 -34"></path><path d="M122 68 q-6 -18 -3 -37"></path><path d="M150 63 q-2 -19 2 -38"></path><path d="M178 63 q3 -19 9 -37"></path><path d="M206 68 q8 -17 15 -34"></path><path d="M232 78 q12 -14 20 -30"></path><path d="M254 92 q14 -10 24 -24"></path></g>
+<line class="pm-wipe-l" x1="0" y1="20" x2="0" y2="160"></line></svg></div>
+<div class="hm-cc-t"><h3>Thinning lashes</h3><span>{{ cc.lash.count }} · from {{ cc.lash.from }}</span></div>
+</a>
+<a class="pm-card hm-cc v-glow" href="shop.html" onClick="{{ cc.glow.go }}">
+<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-tone" aria-hidden="true">
+<g><circle cx="44" cy="90" r="26" fill="#f1d6c4"></circle><circle cx="102" cy="90" r="26" fill="#e2b99c"></circle><circle cx="160" cy="90" r="26" fill="#c99470"></circle><circle cx="218" cy="90" r="26" fill="#9a6646"></circle><circle cx="276" cy="90" r="26" fill="#6e4630"></circle></g>
+<g class="pm-sw"><rect x="28" y="82" width="32" height="16" rx="8" style="--to:#f1d6c4"></rect><rect x="86" y="82" width="32" height="16" rx="8" style="--to:#e2b99c"></rect><rect x="144" y="82" width="32" height="16" rx="8" style="--to:#c99470"></rect><rect x="202" y="82" width="32" height="16" rx="8" style="--to:#9a6646"></rect><rect x="260" y="82" width="32" height="16" rx="8" style="--to:#6e4630"></rect></g></svg></div>
+<div class="hm-cc-t"><h3>Dull, uneven tone</h3><span>{{ cc.glow.count }} · from {{ cc.glow.from }}</span></div>
+</a>
+<a class="pm-card hm-cc v-paper" href="shop.html" onClick="{{ cc.brow.go }}">
+<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-brow" aria-hidden="true">
+<path class="pm-brow-o" d="M34 122 Q110 40 200 50 Q262 58 292 96 Q244 78 198 78 Q118 78 34 122Z"></path>
+<g class="pm-base"><path d="M90 98 l16 -18"></path><path d="M150 76 l20 -12"></path><path d="M214 66 l20 -2"></path></g>
+<g class="pm-hairs"><path d="M50 112 l16 -18"></path><path d="M66 104 l17 -19"></path><path d="M84 96 l18 -19"></path><path d="M103 88 l19 -18"></path><path d="M122 81 l20 -16"></path><path d="M142 75 l21 -14"></path><path d="M163 70 l21 -11"></path><path d="M184 67 l21 -8"></path><path d="M205 66 l21 -5"></path><path d="M226 68 l20 -1"></path><path d="M246 73 l19 3"></path><path d="M264 81 l17 6"></path></g></svg></div>
+<div class="hm-cc-t"><h3>Sparse brows and lids</h3><span>{{ cc.brow.count }} · from {{ cc.brow.from }}</span></div>
+</a>
+<a class="pm-card hm-cc v-slate" href="shop.html" onClick="{{ cc.lines.go }}">
+<div class="pm-viz"><svg viewBox="0 0 320 180" class="pm-lines" aria-hidden="true"><defs><linearGradient id="pmGloss" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".5" stop-color="#fff" stop-opacity=".55"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient></defs>
+<rect x="24" y="40" width="272" height="100" rx="20" class="pm-skin"></rect>
+<g class="pm-fl"><path d="M50 72 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0"></path><path d="M50 92 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0"></path><path d="M50 112 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0"></path></g>
+<rect class="pm-gloss" x="-80" y="40" width="80" height="100" fill="url(#pmGloss)"></rect></svg></div>
+<div class="hm-cc-t"><h3>Fine lines</h3><span>{{ cc.lines.count }} · from {{ cc.lines.from }}</span></div>
+</a>
 </div>
 </section>
 
-<section class="wrap gl-sec gl-teasers" aria-label="Limited drops and gifts">
-<div class="gl-chap" style="grid-column:1/-1"><span>(05) Gifts and drops</span><span>Holiday 2026</span></div>
-<a class="gl-teaser dark" href="gifts.html#limited"><span class="mono">Limited drop · Dec 15 · concept</span><b>Holiday Glow Box.<br><em>Three icons, once.</em></b><img src="assets/img/back-to-basics_0_front.webp" alt=""><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
-<a class="gl-teaser glow" href="gifts.html#finder"><span class="mono">Gifts · free box and note</span><b>Who is it for?<br><em>Three taps to a gift.</em></b><img src="assets/img/daily-trio_0_front.webp" alt=""><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
-</section>
-
-<section class="gl-dark gl-stats" aria-label="Ratings on the original store">
-<div class="wrap gl-sec">
-<div class="gl-chap"><span>(06) Loved on the original store</span><span>Ratings, 5 Dec 2026</span></div>
-<div class="gl-stats-g">
-<div class="gl-stats-v"><div class="gl-ring"></div><div class="spinbox"><dc-import name="Spin" src="assets/spin/foundation-stick.webp" lazy="{{ true }}" auto="{{ true }}" label="Changing Foundation Stick, 360 degree view. Drag to turn." hint-size="100%,100%"></dc-import></div><span class="mono gl-capt">Drag to turn · concept render</span></div>
-<div class="gl-stats-r"><h2 class="gl-h2">Closer than <em>you think.</em></h2>
-<div class="gl-st"><sc-for list="{{ gStats }}" as="x" hint-placeholder-count="4"><a href="{{ x.href }}" onClick="{{ x.go }}"><b>{{ x.n }}</b><span>{{ x.name }}<small>{{ x.s }}</small></span></a></sc-for><div><b>Free</b><span>Shipping<small>on every order</small></span></div></div>
-<p class="mono gl-fine">Counts as listed on facelove-cosmetics.com, December 2026. The review texts stay with their writers.</p></div>
-</div>
+<section class="wrap hm-sec hm-finder" aria-label="Shade finder">
+<div class="hm-fd">
+<div class="hm-fd-t"><span class="mono">Shade finder · four questions</span><h2>Not sure of <em>your shade?</em></h2><p>Answer four questions and get a starting shade for the Foundation Stick, BrowGenius and Everlove. Nothing leaves your browser.</p></div>
+<div class="hm-fd-tones" aria-hidden="true"><sc-for list="{{ sfTones }}" as="t" hint-placeholder-count="5"><i style="{{ t.st }}"></i></sc-for></div>
+<button class="gl-cta hm-fd-b" onClick="{{ openFinder }}">Find your shade<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button>
 </div>
 </section>
 
-<section class="wrap gl-sec gl-story" id="story" aria-label="Our story">
-<div class="gl-chap"><span>(07) Our story</span><span>facce + love</span></div>
-<div class="gl-story-g">
-<h2 class="gl-h2">Beauty has no <em>expiration date.</em></h2>
-<div><p class="gl-lead">The name joins facce, Italian for faces, with love. Facelove makes makeup for mature skin, lashes and eyes: comfortable to wear, easy to use, and made to bring out natural beauty rather than chase youth.</p>
-<div class="gl-promises"><sc-for list="{{ promises }}" as="r" hint-placeholder-count="3"><div><span class="mono">{{ r.n }}</span><b>{{ r.k }}</b><span>{{ r.v }}</span></div></sc-for></div></div>
+<section class="wrap hm-sec hm-gifts" aria-label="Gifts and limited drops">
+<div class="hm-head">
+<div><h2 class="gl-h2 hm-h2">Holiday <em>gifts</em></h2></div>
+<a class="hm-more" href="gifts.html">All gifts<span aria-hidden="true">→</span></a>
 </div>
+<div class="gl-teasers">
+<a class="gl-teaser dark" href="gifts.html#limited"><span class="mono">Limited drop · Dec 15 · concept</span><b>Holiday Glow Box.<br><em>Three icons, once.</em></b><img src="assets/img/back-to-basics_0_front.webp" alt="" loading="lazy"><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+<a class="gl-teaser glow" href="gifts.html#finder"><span class="mono">Gifts · free box and note</span><b>Who is it for?<br><em>Three taps to a gift.</em></b><img src="assets/img/daily-trio_0_front.webp" alt="" loading="lazy"><span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+</div>
+</section>
+
+<section class="wrap hm-sec gl-story hm-story" id="story" aria-label="Our story">
+<div class="hm-st">
+<h2 class="gl-h2 hm-h2">Beauty has no <em>expiration date.</em></h2>
+<p class="gl-lead">The name joins facce, Italian for faces, with love. Facelove makes makeup for mature skin, lashes and eyes: comfortable to wear, easy to use, and made to bring out natural beauty rather than chase youth.</p>
+</div>
+<div class="hm-promises"><sc-for list="{{ promises }}" as="r" hint-placeholder-count="3"><div><b>{{ r.k }}</b><span>{{ r.v }}</span></div></sc-for></div>
 </section>
 
 </main>
