@@ -28,7 +28,7 @@
 <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}"><button class="matchbar ask" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span class="grow">Not sure which shade?<small>Find your match in four questions</small></span><span aria-hidden="true">→</span></button></sc-if>
 <div class="lx-addrow" ref="{{ setCta }}"><div class="step gl-step-pill"><button onClick="{{ qMinus }}" aria-label="One less">−</button><b>{{ qty }}</b><button onClick="{{ qPlus }}" aria-label="One more">+</button></div><button class="gl-cta grow btn" onClick="{{ addMain }}">Add to bag · {{ lineTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button></div>
 <sc-if value="{{ p.isEv }}" hint-placeholder-val="{{ true }}"><button class="gl-cta ghost block" style="margin-top:10px" onClick="{{ toggleOpen }}" aria-pressed="{{ openP }}">{{ openLbl }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></sc-if>
-<p class="mono gl-fine">Free shipping · nothing is charged in this concept</p>
+<p class="mono gl-fine">Free shipping · nothing is charged here</p>
 </div>
 <div class="lx-acc"><sc-for list="{{ accs }}" as="a" hint-placeholder-count="3"><div class="{{ a.cls }}"><button onClick="{{ a.toggle }}" aria-expanded="{{ a.exp }}">{{ a.t }}<i></i></button><sc-if value="{{ a.on }}" hint-placeholder-val="{{ false }}"><div class="ab"><sc-for list="{{ a.body }}" as="b" hint-placeholder-count="2"><p style="margin:0 0 8px">{{ b }}</p></sc-for></div></sc-if></div></sc-for></div>
 </div>
