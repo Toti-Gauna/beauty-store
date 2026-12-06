@@ -99,11 +99,37 @@ class Component extends DCLogic {
     window.addEventListener('fl:cart', this.onCart);
     window.addEventListener('fl:prefs', this.onPrefs);
     window.addEventListener('fl:favs', this.onFavs);
+    // rows that scroll sideways on phones fade only on the side that still has more to show
+    this.onEdgeScroll = e => {
+      const el = e && e.target;
+      if (el && el.classList && el.classList.contains('gl-hscroll')) this.edge(el);
+    };
+    this.onEdges = () => {
+      if (this.rafEdge) return;
+      this.rafEdge = requestAnimationFrame(() => {
+        this.rafEdge = 0;
+        document.querySelectorAll('.gl-hscroll').forEach(el => this.edge(el));
+      });
+    };
+    document.addEventListener('scroll', this.onEdgeScroll, { capture: true, passive: true });
+    window.addEventListener('resize', this.onEdges);
+    this.onEdges();
+  }
+  componentDidUpdate() {
+    if (this.onEdges) this.onEdges();
+  }
+  edge(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    el.style.setProperty('--fade-l', el.scrollLeft > 2 ? '32px' : '0px');
+    el.style.setProperty('--fade-r', max > 2 && el.scrollLeft < max - 2 ? '40px' : '0px');
   }
   componentWillUnmount() {
     window.removeEventListener('fl:cart', this.onCart);
     window.removeEventListener('fl:prefs', this.onPrefs);
     window.removeEventListener('fl:favs', this.onFavs);
+    document.removeEventListener('scroll', this.onEdgeScroll, { capture: true });
+    window.removeEventListener('resize', this.onEdges);
+    cancelAnimationFrame(this.rafEdge);
   }
   saveCart(cart) {
     try {
@@ -286,7 +312,7 @@ class Component extends DCLogic {
     };
     const cm = s.cmp.map(id => this.by[id]);
     return {
-      rootCls: s.comfort ? 'comfort' : '',
+      rootCls: (s.comfort ? 'comfort' : '') + (s.cmp.length && s.view === 'catalog' ? ' cmp-on' : ''),
       hdActive: s.view === 'catalog' ? 'shop' : 'cart',
       isCatalog: s.view === 'catalog',
       isCart: s.view === 'cart',

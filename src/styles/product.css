@@ -49,3 +49,263 @@
     min-width: 0;
   }
 }
+
+/* 360 view: horizontal drag turns the product, vertical swipes still scroll the page */
+.fl .gl-stage,
+.fl .gl-stage .spinbox {
+  touch-action: pan-y;
+}
+.fl .gl-stage.is-spin .spinbox {
+  cursor: grab;
+}
+.fl .gl-stage.is-spin .gl-stage-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(21, 18, 23, 0.08);
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.fl .gl-spin-ic {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  animation: glSpinHint 2.4s var(--ease) infinite;
+}
+.fl .gl-spin-ic svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fl .gl-stage.spun .gl-stage-l {
+  opacity: 0.55;
+}
+.fl .gl-stage.spun .gl-spin-ic {
+  animation: none;
+}
+@keyframes glSpinHint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-3px);
+  }
+  60% {
+    transform: translateX(3px);
+  }
+}
+
+/* Phones: a shorter gallery, then name, price, shade and the add button within the first scroll */
+@media (max-width: 760px) {
+  .fl .gl-pdp {
+    padding-top: 12px !important;
+  }
+  .fl .gl-pdp .gl-meta-row {
+    margin-bottom: 12px;
+  }
+  .fl .gl-pdp .gl-meta-row > .mono {
+    display: none;
+  }
+  .fl .gl-pdp .bc {
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .fl .gl-pdp .bc > * {
+    flex: none;
+  }
+  .fl .gl-pdp .bc > b {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .fl .gl-pdp-g {
+    gap: 18px;
+  }
+  .fl .gl-stage {
+    aspect-ratio: auto;
+    height: clamp(272px, 80vw, 340px);
+    max-height: none;
+    border-radius: 999px 999px 28px 28px;
+  }
+  .fl .gl-stage .spinbox {
+    top: 30px;
+    bottom: 66px;
+    width: auto;
+    height: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .fl .gl-stage .lx-stage-img {
+    top: 4%;
+    bottom: 64px;
+    height: auto;
+    max-height: calc(100% - 76px);
+    max-width: 82%;
+    object-fit: contain;
+  }
+  .fl .gl-stage .lx-stage-sw {
+    bottom: 64px;
+    left: 18%;
+    width: 64%;
+  }
+  .fl .gl-stage .gl-views {
+    bottom: 10px;
+  }
+  .fl .gl-stage .gl-views .gl-seg-b {
+    height: 40px;
+    min-width: 64px;
+    justify-content: center;
+    padding: 0 14px;
+  }
+  .fl .gl-stage-l {
+    bottom: 60px;
+    font-size: 11px;
+  }
+  .fl .gl-stage.is-spin .gl-stage-l {
+    height: 28px;
+  }
+
+  .fl .gl-buy-h {
+    align-items: center;
+    gap: 12px;
+  }
+  .fl .gl-pname {
+    font-size: clamp(36px, 11vw, 46px);
+    line-height: 0.94;
+  }
+  .fl .gl-buy .fav {
+    width: 44px;
+    height: 44px;
+    margin-top: 0;
+  }
+  .fl .gl-buy > .gl-lead {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .fl .gl-rv {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .fl .gl-rv i {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .fl .gl-buy-pr {
+    flex-wrap: wrap;
+    margin: 14px 0 0;
+    row-gap: 6px;
+  }
+  .fl .gl-buy-pr b {
+    font-size: 48px;
+  }
+  .fl .gl-buy-pr s {
+    font-size: 17px;
+  }
+  /* the highlights move below the buy card; nothing is hidden */
+  .fl .gl-buy .gl-buy-card {
+    order: 1;
+    margin-top: 16px;
+  }
+  .fl .gl-buy .gl-hl {
+    order: 2;
+    margin-top: 18px;
+  }
+  .fl .gl-buy .lx-acc {
+    order: 3;
+  }
+  .fl .gl-buy-card .lx-shades-h {
+    margin: 2px 2px 8px;
+  }
+  .fl .gl-buy .lx-shades {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0 -14px;
+    padding: 12px 14px 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 14px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l, 0px),
+      #000 calc(100% - var(--fade-r, 0px)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l, 0px),
+      #000 calc(100% - var(--fade-r, 0px)),
+      transparent 100%
+    );
+  }
+  .fl .gl-buy .lx-shades::-webkit-scrollbar {
+    display: none;
+  }
+  .fl .gl-buy .lx-shade {
+    flex: none;
+    width: 96px;
+    min-height: 44px;
+    padding: 8px 6px 8px;
+    scroll-snap-align: start;
+    transition:
+      box-shadow 0.25s,
+      transform 0.2s var(--ease);
+  }
+  .fl .gl-buy .lx-shade:only-child {
+    width: auto;
+    min-width: 50%;
+    padding-inline: 14px;
+  }
+  .fl .gl-buy .lx-shade:active {
+    transform: scale(0.96);
+  }
+  .fl .gl-buy .lx-shade img,
+  .fl .gl-buy .lx-shade .lx-dot {
+    height: 30px;
+  }
+  .fl .gl-buy .lx-shade span {
+    font-size: 12px;
+  }
+  .fl .gl-buy-card .matchbar {
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .fl .gl-buy-card .matchbar small {
+    font-size: 12.5px;
+  }
+  .fl .gl-buy-card .lx-addrow {
+    margin-top: 12px;
+  }
+  .fl .gl-buy-card .lx-addrow .step {
+    height: 56px;
+  }
+}
+@media (max-width: 380px) {
+  .fl .gl-rv {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .fl .gl-rv i {
+    font-size: 10.5px;
+  }
+}

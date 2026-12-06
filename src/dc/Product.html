@@ -6,9 +6,9 @@
 <div class="gl-meta-row"><nav class="bc" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="shop.html" onClick="{{ toCat }}">{{ p.cat }}</a><i></i><b>{{ p.name }}</b></nav><span class="mono">{{ p.eyebrow }}</span></div>
 <div class="gl-pdp-g">
 <div class="gl-pdp-l">
-<div class="gl-stage">
+<div class="{{ stageCls }}" onPointerDown="{{ stageDown }}">
 <div class="gl-seg dark gl-views" role="tablist" aria-label="Views"><sc-for list="{{ vtabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }} gl-seg-b" role="tab" onClick="{{ t.go }}">{{ t.name }}</button></sc-for></div>
-<span class="mono gl-stage-l">{{ viewLbl }}</span>
+<span class="mono gl-stage-l"><sc-if value="{{ is360 }}" hint-placeholder-val="{{ true }}"><i class="gl-spin-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"></path></svg></i></sc-if>{{ viewLbl }}</span>
 <sc-if value="{{ hasStageSw }}" hint-placeholder-val="{{ true }}"><img class="lx-stage-sw" src="{{ stageSw }}" alt=""></sc-if>
 <sc-if value="{{ is360 }}" hint-placeholder-val="{{ true }}"><div class="spinbox"><dc-import name="Spin" src="{{ spinSrc }}" auto="{{ true }}" label="{{ spinLabel }}" hint-size="100%,100%"></dc-import></div></sc-if>
 <sc-if value="{{ isImg }}" hint-placeholder-val="{{ false }}"><img class="lx-stage-img" src="{{ stageImg }}" alt="{{ p.name }}"></sc-if>
