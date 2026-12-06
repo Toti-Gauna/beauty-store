@@ -1,0 +1,244 @@
+/* Header, panels and search: the bar at the top and everything that opens from it. */
+
+/* ---------- Header: always visible, compact on scroll ---------- */
+.fl .hfix,
+.fl .gl-fix {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 90;
+  transform: none !important;
+  padding: 14px var(--gx) 0;
+  transition: padding 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.fl .gl-fix.up {
+  padding-top: 8px;
+}
+.fl .gl-cap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 8px 0 24px;
+  transition:
+    height 0.35s cubic-bezier(0.2, 0.7, 0.1, 1),
+    box-shadow 0.35s;
+}
+.fl .gl-fix.up .gl-cap {
+  height: 56px;
+  box-shadow: 0 18px 40px -22px rgba(21, 18, 23, 0.55);
+}
+.fl .gl-cap > .gl-id {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.fl .gl-id .gl-concept {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.fl .gl-cap > .gl-nav {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+.fl .gl-cap > .gl-hr {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.fl .gl-hr .gl-menu {
+  display: none !important;
+}
+.fl .gl-chip-t {
+  white-space: nowrap;
+}
+.fl .gl-hd .bagb .bag-ic {
+  display: none;
+}
+.fl .gl-hd .bagb:not(:has(.lx-bag-n)) {
+  padding: 0 22px;
+}
+
+/* Tablet: the centre nav goes into the menu, the right side keeps search, account and bag */
+@media (max-width: 1179px) {
+  .fl .gl-cap {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fl .gl-cap > .gl-nav,
+  .fl .gl-hr .gl-chip,
+  .fl .gl-hr .gl-ib[aria-pressed] {
+    display: none;
+  }
+  .fl .gl-cap > .gl-hr {
+    grid-column: 2;
+  }
+  .fl .gl-hr .gl-menu {
+    display: grid !important;
+  }
+  .fl .gl-hr .srch {
+    display: grid !important;
+  }
+  .fl .gl-hd .bagb {
+    display: inline-flex !important;
+  }
+}
+
+/* Phone: the classic premium bar. Menu, wordmark in the middle, search and bag */
+@media (max-width: 760px) {
+  .fl .gl-fix {
+    padding: 8px 8px 0;
+  }
+  .fl .gl-fix.up {
+    padding-top: 6px;
+  }
+  .fl .gl-cap,
+  .fl .gl-fix.up .gl-cap {
+    grid-template-columns: 48px minmax(0, 1fr) 44px 48px;
+    height: 56px;
+    padding: 0 4px;
+    gap: 0;
+  }
+  .fl .gl-cap > .gl-hr {
+    display: contents;
+  }
+  .fl .gl-id .gl-concept,
+  .fl .gl-hr .gl-chip,
+  .fl .gl-hr .hide-m {
+    display: none !important;
+  }
+  .fl .gl-hr .gl-menu {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+  }
+  .fl .gl-cap > .gl-id {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .fl .gl-id .gl-brand {
+    font-size: 22px;
+  }
+  .fl .gl-hr .srch {
+    grid-column: 3;
+    grid-row: 1;
+    display: grid !important;
+    justify-self: center;
+  }
+  .fl .gl-hd .bagb {
+    grid-column: 4;
+    grid-row: 1;
+    display: grid !important;
+    place-items: center;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+  }
+  .fl .gl-hd .bagb .bag-ic {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .fl .gl-hd .bagb .lx-bag-t {
+    display: none;
+  }
+  .fl .gl-hd .bagb .lx-bag-n {
+    position: absolute;
+    top: 5px;
+    right: 3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--glow);
+    color: #151217;
+    font: 700 11px/18px var(--disp);
+    text-align: center;
+  }
+  .fl .hsp {
+    height: 72px;
+  }
+  /* one bar is enough: no bottom tab bar on phones */
+  .fl .bnav {
+    display: none !important;
+  }
+}
+
+/* ---------- Layers: every panel opens above the fixed header ----------
+   The header sits at 90. Panels, their scrims, the shade finder and toasts
+   go above it so a title or a Close button is never hidden under the bar. */
+.fl .sheet-bg {
+  z-index: 100;
+  -webkit-backdrop-filter: blur(3px);
+}
+.fl .sheet,
+.fl .modal {
+  z-index: 101;
+}
+.fl .sf-root {
+  z-index: 102;
+}
+.fl .toasts,
+.fl .flyer {
+  z-index: 110;
+}
+/* the capsule is solid: nothing reads through it while scrolling */
+.fl .gl-cap {
+  background: linear-gradient(180deg, #2b2430, #151217);
+}
+
+/* Phone: a solid bar from edge to edge instead of a floating pill */
+@media (max-width: 760px) {
+  .fl .gl-fix,
+  .fl .gl-fix.up {
+    padding: env(safe-area-inset-top, 0px) 0 0;
+    background: #151217;
+  }
+  .fl .gl-cap,
+  .fl .gl-fix.up .gl-cap {
+    border-radius: 0;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+    background: #151217;
+  }
+  .fl .gl-fix.up .gl-cap {
+    box-shadow: 0 10px 24px -14px rgba(21, 18, 23, 0.6);
+  }
+  .fl .hsp {
+    height: calc(56px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Search: the field shrinks so the Esc button always stays on screen */
+.fl .search-in input {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.fl .search-in > button {
+  flex: none;
+}
+@media (max-width: 760px) {
+  .fl .search-in input {
+    font-size: 22px;
+  }
+}
