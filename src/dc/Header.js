@@ -79,6 +79,13 @@ class Component extends DCLogic {
     window.addEventListener('fl:favs', this.onFav);
     window.addEventListener('fl:open', this.onOpen);
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    // Escape closes whichever panel is open: menu, search, bag or the mega menu
+    this.onKey = e => {
+      const st = this.state;
+      if (e.key === 'Escape' && (st.menu || st.search || st.bag || st.mega))
+        this.setState({ mega: false, search: false, bag: false, menu: false });
+    };
+    window.addEventListener('keydown', this.onKey);
     this.mt = setInterval(() => {
       if (!document.hidden) this.setState(st => ({ mi: (st.mi + 1) % 4 }));
     }, 5200);
@@ -88,6 +95,7 @@ class Component extends DCLogic {
     window.removeEventListener('fl:favs', this.onFav);
     window.removeEventListener('fl:open', this.onOpen);
     window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('keydown', this.onKey);
     clearTimeout(this.bt);
     clearInterval(this.mt);
   }

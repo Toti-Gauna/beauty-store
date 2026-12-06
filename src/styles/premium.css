@@ -823,3 +823,14 @@
   display: block;
   margin: 0;
 }
+
+/* Small phones (320 to 380 px): the add button gets its own full-width row */
+@media (max-width: 380px) {
+  .fl .lx-addrow {
+    flex-wrap: wrap;
+  }
+  .fl .lx-addrow .gl-cta {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}

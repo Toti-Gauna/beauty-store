@@ -160,3 +160,19 @@ test('quick view and compare open above the header on desktop', async () => {
   r = await closeOnTop(p, 'Compare products');
   assert.ok(r.ok, `Compare: Close is covered by "${r.on}"`);
 });
+
+test('Escape closes the menu, search and bag', async () => {
+  const p = await site.page(390);
+  for (const [btn, label] of [
+    ['.gl-hr .gl-menu', 'Menu'],
+    ['.gl-hr .srch', 'Search'],
+    ['.gl-hd .bagb', 'Your bag']
+  ]) {
+    await open(p, site.base + 'index.html');
+    await p.click(btn);
+    await p.waitForSelector(`[role=dialog][aria-label="${label}"]`, { visible: true });
+    await p.keyboard.press('Escape');
+    await wait(300);
+    assert.equal(await p.$(`[role=dialog][aria-label="${label}"]`), null, label + ' stays open after Escape');
+  }
+});
