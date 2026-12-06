@@ -93,12 +93,7 @@ class Component extends DCLogic {
         Math.pow(1 - t, 3) * a + 3 * Math.pow(1 - t, 2) * t * b + 3 * (1 - t) * t * t * c + t * t * t * d,
       k = s.step / 4;
     const lines =
-      s.last && Array.isArray(s.last.lines) && s.last.lines.length
-        ? s.last.lines.filter(l => this.P[l.id])
-        : [
-            { id: 'everlove', shade: 'Intense Black', q: 1 },
-            { id: 'browgenius', shade: 'Dark Brown', q: 1 }
-          ];
+      s.last && Array.isArray(s.last.lines) && s.last.lines.length ? s.last.lines.filter(l => this.P[l.id]) : [];
     const tier = s.pts >= 2500 ? 'Plum' : s.pts >= 1000 ? 'Lilac' : 'Pearl';
     const T = [
       ['orders', 'Orders & tracking'],
@@ -114,11 +109,9 @@ class Component extends DCLogic {
       ['Plum', '#5b2a5e', '#c9a7ff']
     ];
     const gtot = s.gift.reduce((a, id) => a + this.P[id][1], 0);
-    const RB = [
-      ['everlove', 74],
-      ['foundation-stick', 52],
-      ['ironboost', 58]
-    ];
+    const hasOrder = lines.length > 0 && !!s.last;
+    // rebuy reminders only exist for what was really ordered on this device
+    const RB = hasOrder ? lines.map(l => [l.id, 0]) : [];
     const setPref = k => () => {
       const v = !s[k];
       this.setState({ [k]: v });
@@ -142,11 +135,18 @@ class Component extends DCLogic {
         tier === 'Plum'
           ? 'Top tier'
           : (tier === 'Pearl' ? 1000 : 2500) - s.pts + ' pts to ' + (tier === 'Pearl' ? 'Lilac' : 'Plum') + ' · demo',
+      hasOrder,
+      noOrder: !hasOrder,
+      hello: hasOrder ? 'Welcome' : 'Your',
+      helloEm: hasOrder ? 'back' : 'account',
+      openFinder: () => window.dispatchEvent(new CustomEvent('fl:finder')),
       stats: [
-        ['Orders', '4', 'Since September · demo', 'orders'],
-        ['Lovepoints', s.pts.toLocaleString('en-US'), tier + ' member', null],
+        hasOrder ? ['Orders', '1', 'Placed on this device', 'orders'] : ['Orders', '0', 'No orders yet', 'orders'],
+        ['Lovepoints', s.pts.toLocaleString('en-US'), tier + ' member · concept', null],
         ['Favorites', String(s.favs.length), 'Saved on this device', 'favs'],
-        ['Next rebuy', '16 days', 'Everlove Mascara', 'rebuy']
+        hasOrder
+          ? ['Next rebuy', (s.every[lines[0].id] || 90) + ' days', this.P[lines[0].id][0], 'rebuy']
+          : ['Next rebuy', '—', 'After your first order', 'rebuy']
       ].map(c => ({
         k: c[0],
         v: c[1],
@@ -169,7 +169,7 @@ class Component extends DCLogic {
       tFavs: s.tab === 'favs',
       tGift: s.tab === 'gift',
       tSettings: s.tab === 'settings',
-      orderNo: s.last ? s.last.no + ' · concept' : 'FL-2481 · demo',
+      orderNo: s.last ? s.last.no + ' · concept' : '',
       stName: names[Math.min(4, s.step)],
       stTag: 'tag ' + (s.step >= 4 ? 'ok' : 'new'),
       dotX: Math.round(bx(k, 140, 300, 520, 700)),
@@ -201,11 +201,7 @@ class Component extends DCLogic {
         q: String(l.q),
         again: () => this.add(l.id, l.shade)
       })),
-      hist: [
-        ['FL-2402', 'Nov 12', 'Foundation Stick, BrowGenius', 61],
-        ['FL-2317', 'Oct 3', 'Everlove Mascara ×2', 58],
-        ['FL-2250', 'Sep 9', 'Daily Routine Trio', 55]
-      ].map(h => ({ no: h[0], when: h[1], items: h[2], total: money(h[3]) })),
+      noRebuy: RB.length === 0,
       rebuy: RB.map(r => {
         const p = this.P[r[0]],
           ev = s.every[r[0]],
@@ -215,7 +211,7 @@ class Component extends DCLogic {
           name: p[0],
           img: p[2],
           shade: p[4],
-          ago: String(r[1]),
+          ago: r[1] ? r[1] + ' days ago' : 'in your last order',
           price: money(p[1]),
           due: left > 0 ? 'Reminder in ' + left + ' days' : 'Due now',
           tagCls: 'tag ' + (left <= 7 ? 'warn' : 'line'),

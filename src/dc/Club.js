@@ -31,7 +31,6 @@ class Component extends DCLogic {
       doors: c.doors || [],
       got: c.got || [],
       tier: pts >= 2500 ? 2 : pts >= 1000 ? 1 : 0,
-      autoTier: true,
       copied: false,
       toasts: [],
       comfort: !!prefs.comfort,
@@ -56,7 +55,6 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onPrefs = e => this.setState({ comfort: !!e.detail.comfort, campaign: !!e.detail.campaign });
     window.addEventListener('fl:prefs', this.onPrefs);
-    this.cyc = setInterval(() => this.setState(s => (s.autoTier ? { tier: (s.tier + 1) % 3 } : null)), 3400);
     const t0 = performance.now();
     const run = t => {
       const k = Math.min(1, (t - t0) / 1400),
@@ -71,7 +69,6 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener('fl:prefs', this.onPrefs);
     window.removeEventListener('focus', this.onFocus);
-    clearInterval(this.cyc);
     cancelAnimationFrame(this.raf);
   }
   save(patch) {
@@ -307,7 +304,7 @@ class Component extends DCLogic {
       tierBtns: T.map((t, i) => ({
         name: t[0],
         cls: i === s.tier ? 'on' : '',
-        pick: () => this.setState({ tier: i, autoTier: false })
+        pick: () => this.setState({ tier: i })
       })),
       tilt,
       untilt: e => {

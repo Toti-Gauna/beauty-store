@@ -28,7 +28,7 @@
 <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}"><button class="matchbar ask" onClick="{{ openFinder }}"><i class="sf-ic" aria-hidden="true"></i><span class="grow">Not sure which shade?<small>Find your match in four questions</small></span><span aria-hidden="true">→</span></button></sc-if>
 <div class="lx-addrow" ref="{{ setCta }}"><div class="step gl-step-pill"><button onClick="{{ qMinus }}" aria-label="One less">−</button><b>{{ qty }}</b><button onClick="{{ qPlus }}" aria-label="One more">+</button></div><button class="gl-cta grow btn" onClick="{{ addMain }}">Add to bag · {{ lineTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button></div>
 <sc-if value="{{ p.isEv }}" hint-placeholder-val="{{ true }}"><button class="gl-cta ghost block" style="margin-top:10px" onClick="{{ toggleOpen }}" aria-pressed="{{ openP }}">{{ openLbl }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button></sc-if>
-<p class="mono gl-fine">Free shipping · +{{ points }} Lovepoints (concept) · nothing is charged in this concept</p>
+<p class="mono gl-fine">Free shipping · nothing is charged in this concept</p>
 </div>
 <div class="lx-acc"><sc-for list="{{ accs }}" as="a" hint-placeholder-count="3"><div class="{{ a.cls }}"><button onClick="{{ a.toggle }}" aria-expanded="{{ a.exp }}">{{ a.t }}<i></i></button><sc-if value="{{ a.on }}" hint-placeholder-val="{{ false }}"><div class="ab"><sc-for list="{{ a.body }}" as="b" hint-placeholder-count="2"><p style="margin:0 0 8px">{{ b }}</p></sc-for></div></sc-if></div></sc-for></div>
 </div>
@@ -70,7 +70,7 @@
 <div class="to-ctrl">
 <sc-for list="{{ toRows }}" as="r" hint-placeholder-count="4"><div class="to-row"><div class="row between"><span class="mono">{{ r.title }}</span><span class="gl-to-s">{{ r.shade }}</span></div><div class="row gap8" style="margin:10px 0"><sc-for list="{{ r.sws }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" style="background: {{ s.hex }}" aria-label="{{ s.name }}" onClick="{{ s.pick }}"></button></sc-for></div><label class="gl-range"><span>{{ r.lbl }}</span><input type="range" min="0" max="100" value="{{ r.val }}" onChange="{{ r.set }}" aria-label="{{ r.lbl }}"></label></div></sc-for>
 <button class="gl-cta block btn" onClick="{{ addLook }}">Add this look · {{ lookTotal }}<span class="ar"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span></button>
-<button class="gl-cta ghost block" style="margin-top:8px" onClick="{{ openCam }}">Use my camera<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button>
+<button class="gl-cta ghost block" style="margin-top:8px" onClick="{{ openCam }}">How camera try-on would work<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button>
 </div>
 </div>
 </div>

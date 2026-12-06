@@ -725,3 +725,62 @@
     top: 64%;
   }
 }
+
+/* ---------- Layers: every panel opens above the fixed header ----------
+   The header sits at 90. Panels, their scrims, the shade finder and toasts
+   go above it so a title or a Close button is never hidden under the bar. */
+.fl .sheet-bg {
+  z-index: 100;
+  -webkit-backdrop-filter: blur(3px);
+}
+.fl .sheet,
+.fl .modal {
+  z-index: 101;
+}
+.fl .sf-root {
+  z-index: 102;
+}
+.fl .toasts,
+.fl .flyer {
+  z-index: 110;
+}
+/* the capsule is solid: nothing reads through it while scrolling */
+.fl .gl-cap {
+  background: linear-gradient(180deg, #2b2430, #151217);
+}
+
+/* Phone: a solid bar from edge to edge instead of a floating pill */
+@media (max-width: 760px) {
+  .fl .gl-fix,
+  .fl .gl-fix.up {
+    padding: env(safe-area-inset-top, 0px) 0 0;
+    background: #151217;
+  }
+  .fl .gl-cap,
+  .fl .gl-fix.up .gl-cap {
+    border-radius: 0;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+    background: #151217;
+  }
+  .fl .gl-fix.up .gl-cap {
+    box-shadow: 0 10px 24px -14px rgba(21, 18, 23, 0.6);
+  }
+  .fl .hsp {
+    height: calc(56px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Search: the field shrinks so the Esc button always stays on screen */
+.fl .search-in input {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.fl .search-in > button {
+  flex: none;
+}
+@media (max-width: 760px) {
+  .fl .search-in input {
+    font-size: 22px;
+  }
+}

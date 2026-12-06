@@ -26,7 +26,9 @@ export const CATALOG = [
     shades: [
       ['Intense Black', '#18141a'],
       ['Balm Brown', '#5a3a2c'],
-      ['Royal Blue', '#24357a']
+      ['Royal Blue', '#24357a'],
+      ['Mulberry', '#5c2140'],
+      ['Christmas Wine · Limited', '#6b1d2b']
     ],
     need: ['Lashes'],
     rank: 1,
@@ -63,9 +65,8 @@ export const CATALOG = [
     ],
     alts: ['assets/img/foundation-stick_0_alt.webp'],
     shades: [
-      ['Fair / Light', '#ecd0bd'],
-      ['Natural / Medium', '#d2a184'],
-      ['Bronze / Caramel', '#9a6646']
+      // the real stick has no shades: the pigment shifts to the skin as it is blended
+      ['Adapts to your tone', '#d8b39a']
     ],
     need: ['Glow', 'Fine lines'],
     rank: 2,

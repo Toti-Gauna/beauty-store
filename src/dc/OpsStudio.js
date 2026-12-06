@@ -10,7 +10,7 @@ const P = {
     price: '$29',
     was: '$60',
     rev: 'rated 4.8 on the original store',
-    shades: 'Intense Black, Balm Brown and Royal Blue',
+    shades: 'Intense Black, Balm Brown, Royal Blue, Mulberry and Christmas Wine (limited)',
     how: 'Wiggle from the base to the tips, build while wet, tip of the brush for the corners',
     look: 'mascara wand coating fine, mature lashes'
   },
@@ -20,7 +20,7 @@ const P = {
     price: '$39',
     was: '$59',
     rev: 'rated 4.9 on the original store',
-    shades: 'Fair / Light, Natural / Medium and Bronze / Caramel',
+    shades: 'no shades: adapts to your tone as you blend',
     how: 'One swipe, then blend with your fingertips',
     look: 'cream foundation stick gliding over mature skin'
   },

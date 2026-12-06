@@ -25,7 +25,7 @@ export const DOCS = [
     id: 'fstick',
     title: 'Changing Foundation Stick',
     src: 'product-foundation-stick.html',
-    text: 'The Changing Foundation Stick costs $39, was $59, and is rated 4.9 on the original store. It is a creamy foundation stick that melts into mature skin for a fresh, lit-from-within finish. Shades: Fair / Light, Natural / Medium and Bronze / Caramel. Swipe on the centre of the face and blend outward with your fingertips.'
+    text: 'The Changing Foundation Stick costs $39, was $59, and is rated 4.9 on the original store. It is a creamy foundation stick that melts into mature skin for a fresh, lit-from-within finish. There is no shade to pick: the colour-changing pigment shifts toward your skin tone as you blend. It is made for light to medium skin tones. Swipe on the centre of the face and blend outward with your fingertips.'
   },
   {
     id: 'brow',
@@ -61,7 +61,7 @@ export const DOCS = [
     id: 'finder',
     title: 'Shade finder rules',
     src: 'index.html · Shade finder',
-    text: 'The shade finder asks skin tone, undertone, hair colour and lash look. Fair and Light skin start with Fair / Light, Medium with Natural / Medium, Tan and Deep with Bronze / Caramel; Light skin with a warm undertone moves to Natural / Medium. It is a starting point, not a guarantee, and customers should check the shade in daylight. The match is saved on the device.'
+    text: 'The shade finder asks skin tone, undertone, hair colour and lash look. The Changing Foundation Stick has no shades to pick because it adapts as you blend; it is made for light to medium skin, so Tan and Deep skin should test it on the jawline first. It is a starting point, not a guarantee, and customers should check the shade in daylight. The match is saved on the device.'
   },
   {
     id: 'promo',
@@ -79,7 +79,7 @@ export const DOCS = [
     id: 'club',
     title: 'Lovepoints club',
     src: 'club.html',
-    text: 'The Lovepoints club is a concept: orders and games add points, tiers are Pearl, Lilac and Plum, and an advent calendar opens a door a day. Game rewards are capped by the game odds guard. Points have no cash value in this concept.'
+    text: 'The Lovepoints club is a concept: in the live club orders and games would add points (here only check-ins and advent doors do), tiers are Pearl, Lilac and Plum, and an advent calendar opens a door a day. Game rewards are capped by the game odds guard. Points have no cash value in this concept.'
   },
   {
     id: 'tone',

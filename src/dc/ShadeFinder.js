@@ -26,11 +26,6 @@ const LASH = [
   ['Defined', 'Classic, everyday black', '#18141a', 0],
   ['A pop of colour', 'Blue that brightens the eyes', '#24357a', 2]
 ];
-const FS = [
-  ['Fair / Light', '#ecd0bd'],
-  ['Natural / Medium', '#d2a184'],
-  ['Bronze / Caramel', '#9a6646']
-];
 const BG = [
   ['Blonde', '#c7a47a'],
   ['Light Brown', '#8c6649'],
@@ -136,14 +131,14 @@ class Component extends DCLogic {
             k: 'Skin · Changing Foundation Stick',
             name: 'Changing Foundation Stick',
             id: 'foundation-stick',
-            shade: FS[r.fs][0],
-            hex: FS[r.fs][1],
+            shade: 'Adapts to your tone',
+            hex: r.skin,
             img: IMG.fs,
             price: 39,
             why:
-              'Matched to your skin depth' +
-              (s.a[1] === 2 && s.a[0] === 1 ? ' and warm undertone.' : '.') +
-              (s.a[0] === 4 ? ' The deepest family on the store; check it against your jawline.' : '')
+              s.a[0] >= 3
+                ? 'No shade to pick: it shifts as you blend. Made for light to medium skin, so try it on your jawline first.'
+                : 'No shade to pick: the pigment shifts toward your tone as you blend.'
           },
           {
             k: 'Brows · BrowGenius',

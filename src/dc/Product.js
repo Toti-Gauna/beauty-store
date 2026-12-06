@@ -457,7 +457,7 @@ class Component extends DCLogic {
     const isEv = p.id === 'everlove';
     const front = p.front[Math.min(si, p.front.length - 1)],
       alt = p.alt[Math.min(si, p.alt.length - 1)];
-    const spinSrc = isEv && (s.opened || si > 0) ? p.open[si] : p.spin;
+    const spinSrc = isEv && (s.opened || si > 0) ? p.open[Math.min(si, p.open.length - 1)] : p.spin;
     const T = s.to;
     const setTo = (k, v) => this.setState(st => ({ to: Object.assign({}, st.to, { [k]: v }) }));
     const row = (title, key, keyI, list, lbl) => ({
@@ -481,7 +481,17 @@ class Component extends DCLogic {
       row('Lashes · Everlove', 'lash', 'lashI', ev.shades, 'Coats'),
       row('Brows · BrowGenius', 'brow', 'browI', bg.shades, 'Fill'),
       row('Lids · Shine & Define', 'lid', 'lidI', sd.shades, 'Intensity'),
-      row('Skin · Foundation Stick', 'skin', 'skinI', fs.shades, 'Glow')
+      row(
+        'Skin · Foundation Stick',
+        'skin',
+        'skinI',
+        [
+          ['Light skin', '#ecd0bd'],
+          ['Medium skin', '#d2a184'],
+          ['Deep skin', '#9a6646']
+        ],
+        'Glow'
+      )
     ];
     const switchTo = id => e => {
       if (e && e.preventDefault) e.preventDefault();
@@ -523,7 +533,7 @@ class Component extends DCLogic {
         }[p.id] || Math.round((1 - p.price / p.was) * 100)
       : 0;
     const canMatch = ['everlove', 'browgenius', 'foundation-stick'].indexOf(p.id) >= 0;
-    const mi = canMatch && s.match && s.match[p.id] != null ? s.match[p.id] : null;
+    const mi = canMatch && s.match && s.match[p.id] != null ? Math.min(s.match[p.id], p.shades.length - 1) : null;
     const TONES = [
       ['Fair', '#f1d6c4'],
       ['Light', '#e6c0a4'],
@@ -706,7 +716,7 @@ class Component extends DCLogic {
         this.add('everlove', ev.shades[T.lash][0], 1, e);
         this.add('browgenius', bg.shades[T.brow][0], 1);
         this.add('shine-define', sd.shades[T.lid][0], 1);
-        this.add('foundation-stick', fs.shades[T.skin][0], 1);
+        this.add('foundation-stick', fs.shades[0][0], 1);
       },
       openCam: () => this.setState({ cam: true }),
       camOpen: s.cam,

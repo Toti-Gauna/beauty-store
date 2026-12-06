@@ -39,7 +39,7 @@ class Component extends DCLogic {
       slide: 0,
       play: false,
       tab: 'All',
-      sh: { everlove: 0, 'foundation-stick': 1 },
+      sh: { everlove: 0, 'foundation-stick': 0 },
       rt: { lash: 'everlove', brow: 'browgenius', face: 'foundation-stick' },
       favs,
       comfort: !!prefs.comfort,
@@ -288,8 +288,8 @@ class Component extends DCLogic {
       return {
         k: r[2],
         name: p.name,
-        shade: p.shades[r[1]][0],
-        hex: p.shades[r[1]][1],
+        shade: p.shades[Math.min(r[1], p.shades.length - 1)][0],
+        hex: r[0] === 'foundation-stick' ? SK[m.s][1] : p.shades[r[1]][1],
         sw: sw(r[0], r[1]),
         img: p.img,
         price: money(p.price),
@@ -382,7 +382,7 @@ class Component extends DCLogic {
       },
       gSaveTxt: s.saved ? 'Saved on this device ✓' : 'Save my shades',
       gAddAll: e => {
-        this.add('foundation-stick', by['foundation-stick'].shades[fsI][0], null, true);
+        this.add('foundation-stick', by['foundation-stick'].shades[0][0], null, true);
         this.add('browgenius', by.browgenius.shades[bgI][0], null, true);
         this.add('everlove', by.everlove.shades[evI][0], e);
       },
@@ -460,7 +460,7 @@ class Component extends DCLogic {
         eb: 'Face · new',
         t1: 'Changing Foundation',
         t2: 'Stick.',
-        lead: 'The stick that makes mature skin glow again. Three shade families.',
+        lead: 'The stick that makes mature skin glow again. It adapts to your tone as you blend.',
         isSale: false,
         p: fs,
         cells: [
@@ -538,7 +538,7 @@ class Component extends DCLogic {
       .filter(p => s.tab === 'All' || p.cat === s.tab)
       .slice(0, 8);
     const feats = [ev, fs].map((p, fi) => {
-      const si = s.sh[p.id];
+      const si = Math.min(s.sh[p.id] || 0, p.shades.length - 1);
       const on = s.favs.indexOf(p.id) >= 0;
       return {
         cls: 'lx-feat' + (fi ? ' rev' : ''),
@@ -648,7 +648,7 @@ class Component extends DCLogic {
         name: t[0],
         skin: t[1],
         sw: 'assets/sw/foundation-stick-' + t[2] + '.webp',
-        shade: fs.shades[t[2]][0]
+        shade: fs.shades[0][0]
       })),
       silkPal: ['#efe1d9', '#f8f3ee', '#ecdcd6', '#ffffff'],
       heroView: () => this.pdp('foundation-stick'),
@@ -686,7 +686,7 @@ class Component extends DCLogic {
       })),
       grid: list.map(cardOf),
       fsSw: 'assets/sw/foundation-stick-' + s.sh['foundation-stick'] + '.webp',
-      fsShadeName: fs.shades[s.sh['foundation-stick']][0],
+      fsShadeName: fs.shades[0][0],
       fsShades: fs.shades.map((x, i) => ({
         name: x[0],
         hex: x[1],
@@ -695,7 +695,7 @@ class Component extends DCLogic {
         cls: 'lx-shade' + (i === s.sh['foundation-stick'] ? ' on' : ''),
         pick: () => this.setState(st => ({ sh: Object.assign({}, st.sh, { 'foundation-stick': i }) }))
       })),
-      fsAdd: e => this.add('foundation-stick', fs.shades[s.sh['foundation-stick']][0], e),
+      fsAdd: e => this.add('foundation-stick', fs.shades[0][0], e),
       fsView: () => this.pdp('foundation-stick'),
       colls: [
         ['Eyes', 'Mascara, serum, shadow and brows', 'Eyes', ['shine-define', 'everlove', 'browgenius']],

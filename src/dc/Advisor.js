@@ -17,7 +17,7 @@ class Component extends DCLogic {
         'Changing Foundation Stick',
         39,
         B + 'assets/img/foundation-stick_1_front.webp',
-        'Natural / Medium'
+        'Adapts to your tone'
       ],
       'dream-primer': ['Dream Skin Primer', 30, B + 'assets/img/dream-primer_0_front.webp', 'Universal'],
       'daily-trio': ['Daily Routine Trio', 55, B + 'assets/img/daily-trio_0_front.webp', 'Shades at checkout']
@@ -25,7 +25,7 @@ class Component extends DCLogic {
     this.R = [
       {
         k: ['lash', 'lashes', 'mascara', 'thin', 'thinner', 'short', 'pestañas'],
-        t: 'For mature lashes, the store suggests Everlove Mascara: it is made for mature lashes and comes in Intense Black, Balm Brown and Royal Blue. Start at the base and wiggle the brush up to the tips; use the tip of the brush for corner lashes.\n\nIronBoost+ is the eyelash serum of the line, $25 instead of $35.',
+        t: 'For mature lashes, the store suggests Everlove Mascara: it is made for mature lashes and comes in Intense Black, Balm Brown, Royal Blue, Mulberry and a limited Christmas Wine. Start at the base and wiggle the brush up to the tips; use the tip of the brush for corner lashes.\n\nIronBoost+ is the eyelash serum of the line, $25 instead of $35.',
         p: ['everlove', 'ironboost']
       },
       {
@@ -35,7 +35,7 @@ class Component extends DCLogic {
       },
       {
         k: ['glow', 'dull', 'skin', 'foundation', 'base', 'wrinkle', 'wrinkles', 'lines', 'cakey', 'tired', 'piel'],
-        t: 'The Changing Foundation Stick is described as the stick that makes mature skin glow again: swipe on cheeks, forehead and chin, then blend outward. Shade families are Fair / Light, Natural / Medium and Bronze / Caramel.\n\nDream Skin Primer goes first if you like a smoother base.',
+        t: 'The Changing Foundation Stick is described as the stick that makes mature skin glow again: swipe on cheeks, forehead and chin, then blend outward. There is no shade to pick: it adapts to your tone as you blend, and it is made for light to medium skin.\n\nDream Skin Primer goes first if you like a smoother base.',
         p: ['dream-primer', 'foundation-stick']
       },
       {

@@ -112,3 +112,51 @@ test('accessibility: no critical or serious axe violations on the main pages', a
   }
   assert.deepEqual(bad, []);
 });
+
+// Every panel must open above the fixed header: its Close button is the element on top at its own centre.
+async function closeOnTop(p, label) {
+  await p.waitForSelector(`[role=dialog][aria-label="${label}"]`, { visible: true });
+  await wait(500);
+  return p.evaluate(label => {
+    const d = document.querySelector(`[role=dialog][aria-label="${label}"]`);
+    const b = d.querySelector('.sheet-h button, .search-in button');
+    const r = b.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { ok: !!hit && (hit === b || b.contains(hit)), on: hit ? hit.className.toString() : 'nothing' };
+  }, label);
+}
+
+test('panels open above the header on a phone', async () => {
+  const p = await site.page(390);
+  const panels = [
+    ['.gl-hr .gl-menu', 'Menu'],
+    ['.gl-hr .srch', 'Search'],
+    ['.gl-hd .bagb', 'Your bag']
+  ];
+  for (const [btn, label] of panels) {
+    await open(p, site.base + 'index.html');
+    await p.click(btn);
+    const r = await closeOnTop(p, label);
+    assert.ok(r.ok, `${label}: Close is covered by "${r.on}"`);
+  }
+  assert.deepEqual(p.errors, []);
+});
+
+test('quick view and compare open above the header on desktop', async () => {
+  const p = await site.page(1440);
+  await open(p, site.base + 'shop.html');
+  await p.evaluate(() => document.querySelector('.qv-b').click());
+  let r = await closeOnTop(p, 'Quick view');
+  assert.ok(r.ok, `Quick view: Close is covered by "${r.on}"`);
+  await p.evaluate(() => document.querySelector('[aria-label="Quick view"] .sheet-h button').click());
+  await wait(300);
+  await p.evaluate(() => {
+    const b = [...document.querySelectorAll('.gl-pc-tools button:first-child')];
+    b[0].click();
+    b[1].click();
+  });
+  await wait(300);
+  await p.evaluate(() => document.querySelector('.gl-cmpbar .gl-cta').click());
+  r = await closeOnTop(p, 'Compare products');
+  assert.ok(r.ok, `Compare: Close is covered by "${r.on}"`);
+});

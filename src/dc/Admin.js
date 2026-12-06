@@ -119,7 +119,7 @@ class Component extends DCLogic {
     ];
     const shadeOf = {
       everlove: 'Intense Black',
-      'foundation-stick': 'Natural / Medium',
+      'foundation-stick': 'Adapts to your tone',
       'shine-define': 'Champagne',
       browgenius: 'Dark Brown',
       ironboost: 'Clear'
@@ -313,7 +313,7 @@ class Component extends DCLogic {
           meta: 'United States · no order yet',
           msgs: [['I have very fair skin. Which shade of the Foundation Stick should I pick?', false]],
           draft:
-            'Hi Linda, for fair skin most people start with Fair / Light. The stick settles as you blend, so try a swipe along the jaw in daylight. If it is not right, write back and we will help you swap it.',
+            'Hi Linda, there is no shade to choose: the stick shifts toward your tone as you blend. Try a swipe along the jaw in daylight. If it is not right, write back and we will help you swap it.',
           src: ['Product page · shades', 'Shade guide']
         },
         {

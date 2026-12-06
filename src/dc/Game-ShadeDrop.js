@@ -7,9 +7,9 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.F = [
-      ['Fair / Light', '#ecd0bd'],
-      ['Natural / Medium', '#d2a184'],
-      ['Bronze / Caramel', '#9a6646']
+      ['Light', '#ecd0bd'],
+      ['Medium', '#d2a184'],
+      ['Deep', '#9a6646']
     ];
     let best = 0;
     try {

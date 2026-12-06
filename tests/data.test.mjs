@@ -35,3 +35,13 @@ test('knowledge base: core questions retrieve the right document, traps are refu
   // the paraphrase set is meant to show the limits of keyword search; it must not get worse
   assert.ok(e.hardHit >= 0.25, 'paraphrase hit@3 ' + e.hardHit);
 });
+
+test('shades match the official store (checked 2026-12-06)', () => {
+  const by = Object.fromEntries(CATALOG.map(p => [p.id, p]));
+  assert.deepEqual(
+    by.everlove.shades.map(s => s[0]),
+    ['Intense Black', 'Balm Brown', 'Royal Blue', 'Mulberry', 'Christmas Wine · Limited']
+  );
+  // the colour-changing stick has no shade selector on the real product page
+  assert.equal(by['foundation-stick'].shades.length, 1);
+});

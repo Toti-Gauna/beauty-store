@@ -168,7 +168,7 @@ class Component extends DCLogic {
       ['Free shipping', ' on every order', false, false],
       ['Best seller', ' Everlove Mascara · $29, was $60', false, false],
       ['New', ' Changing Foundation Stick', false, false],
-      ['Club', ' Lovepoints on every order · concept', false, false],
+      ['Club', ' Points, tiers and games · concept', false, false],
       ['Game', ' Match the Glow ·', false, true]
     ];
     const tick = T.concat(T).map(t => ({ k: t[0], v: t[1], reset: t[2], play: t[3] }));
